@@ -1,0 +1,337 @@
+﻿body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('/images/background-admin.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* SIDEBAR - Visible */
+.sidebar {
+    width: 220px;
+    background: rgba(16, 24, 47, 0.85);
+    backdrop-filter: blur(10px);
+    color: white;
+    height: 90vh;
+    margin: 20px;
+    border-radius: 20px;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    z-index: 100;
+}
+
+    /* MASQUER sidebar */
+    .sidebar.hidden {
+        display: none;
+    }
+
+    /* LOGO */
+    .sidebar .logo {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 40px;
+        color: #f0a500;
+        text-align: center;
+    }
+
+/* MENU ITEMS */
+.menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .menu li {
+        margin-bottom: 20px;
+    }
+
+    .menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 10px;
+        display: block;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+
+        .menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+/* CONTENU */
+.content {
+    margin-left: 260px;
+    padding: 40px;
+    flex-grow: 1;
+    transition: margin-left 0.4s ease;
+}
+
+/* Quand sidebar cachée, content devient full width */
+.sidebar.hidden + .content {
+    margin-left: 40px;
+}
+
+/* ✅ Zone blanche transparente */
+.transparent-panel {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(60px);
+    border-radius: 40px;
+    padding: 400px;
+    color: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+.glass-panel {
+    position: absolute;
+    top: 20px;
+    left: 110px;
+    right: 100px; /* ⬅️ réduit l’espace vide à droite (donc agrandit le bloc) */
+    bottom: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+
+.npi-table {
+    margin-left: -90px; /* ⬅️ Tu peux ajuster la valeur ici */
+    max-width: 95%; /* Pour éviter qu’il touche le bord droit */
+}
+
+
+/* TOGGLE BUTTON */
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 22px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 6px 12px;
+    z-index: 999;
+
+}
+/* pr slide bar effet floute ali tenzel aliha*/
+.menu li.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+/* effet msg du suppression */
+#modal-message {
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.ref-produit {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Cache complètement la sidebar */
+.hidden {
+    display: none !important;
+}
+
+
+
+/*  pr gestion utilisateur  */
+
+.utilisateur-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    color: black;
+    margin-top: 20px;
+}
+
+.utilisateur-table th,
+.utilisateur-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ccc; /* ✅ Ligne de séparation entre lignes */
+}
+
+.utilisateur-table tr:last-child td {
+    border-bottom: none; /* ❌ Supprimer la bordure de la dernière ligne */
+}
+
+.utilisateur-table thead {
+    background-color: rgba(0, 0, 0, 0.05);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+/* modaqle pr update*/
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+/* modal pop up pr gestion user*/
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .modal-content .close {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        cursor: pointer;
+        font-size: 22px;
+    }
+
+.success-loader {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    animation: fadeInOut 2.5s ease-out forwards;
+    text-align: center;
+}
+
+/* Animation d'apparition/disparition */
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+        display: none;
+    }
+}
+/* pr le modale du voir du proto backoffice gestion npi*/
+.menu li.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    border-left: 4px solid #00c3ff;
+    transition: all 0.3s ease-in-out;
+}
+
+    .menu li.active a {
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+
+
+.modal {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content {
+    background: linear-gradient(to bottom right, #ffe0b2, #ffcc80);
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    width: 500px;
+    max-width: 95%;
+    position: relative;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+    .modal-content h3 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+.modal-grid p {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    margin: 0;
+}
+
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 18px;
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-confirm, .btn-cancel {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+    .btn-confirm:hover {
+        color: green;
+    }
+
+    .btn-cancel:hover {
+        color: red;
+    }
+

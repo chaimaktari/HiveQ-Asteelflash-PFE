@@ -1,0 +1,382 @@
+﻿@page "{refProduit}"
+@model Examen.WEB.Pages.Production.AjouterDefautModel
+@{
+    ViewData["Title"] = "Déclaration de défauts";
+}
+
+<div class="defaut-container">
+    <header class="page-header">
+        <h1>Déclaration de défauts</h1>
+        <div class="ref-badge">Référence : @Model.RefProduit</div>
+    </header>
+
+    <div class="table-responsive">
+        <table id="defautTable" class="defaut-table">
+            <thead>
+                <tr>
+                    <th>Repère Topo</th>
+                    <th>Description</th>
+                    <th>Quantité</th>
+                    <th>Typologie</th>
+                    <th>Action</th>
+                    <th>Commentaire</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="defautBody">
+                <!-- Les lignes seront ajoutées dynamiquement -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-group">
+        <button type="button" id="addBtn" class="btn btn-primary">
+            <span class="btn-icon">➕</span> Ajouter une ligne
+        </button>
+        <button type="button" id="saveBtn" class="btn btn-success">
+            <span class="btn-icon">💾</span> Enregistrer
+        </button>
+    </div>
+
+    <div id="message" class="alert-message"></div>
+</div>
+
+<style>
+    :root {
+        --primary-color: #4361ee;
+        --secondary-color: #3f37c9;
+        --success-color: #4cc9f0;
+        --danger-color: #f94144;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+        --border-radius: 8px;
+        --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    .defaut-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .ref-badge {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        margin-bottom: 1.5rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+    }
+
+    .defaut-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    .defaut-table thead {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    .defaut-table th {
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .defaut-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e9ecef;
+        vertical-align: middle;
+    }
+
+    .defaut-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .defaut-table tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .defaut-table input,
+    .defaut-table select {
+        width: 100%;
+        padding: 0.5rem 0.8rem;
+        border: 1px solid #ced4da;
+        border-radius: var(--border-radius);
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+
+    .defaut-table input:focus,
+    .defaut-table select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+    }
+
+    .defaut-table input[type="number"] {
+        text-align: center;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.7rem 1.5rem;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .btn-icon {
+        margin-right: 0.5rem;
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-2px);
+    }
+
+    .btn-success {
+        background-color: var(--success-color);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #3aa8d8;
+        transform: translateY(-2px);
+    }
+
+    .btn-danger {
+        background-color: var(--danger-color);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #d13438;
+        transform: translateY(-2px);
+    }
+
+    .alert-message {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        display: none;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        display: block;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        display: block;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .defaut-table th,
+        .defaut-table td {
+            padding: 0.6rem;
+            font-size: 0.9rem;
+        }
+        
+        .button-group {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    const typologies = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Typologies));
+    const refProduit = "@Model.RefProduit";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // Ajouter une ligne par défaut
+        ajouterLigne();
+
+        // Gestion des événements
+        document.getElementById("addBtn").addEventListener("click", ajouterLigne);
+        document.getElementById("saveBtn").addEventListener("click", soumettreDefauts);
+        
+        // Gestion de la suppression de ligne
+        document.getElementById("defautTable").addEventListener("click", (e) => {
+            if (e.target.classList.contains("btn-delete")) {
+                e.preventDefault();
+                supprimerLigne(e.target.closest("tr"));
+            }
+        });
+    });
+
+    function ajouterLigne() {
+        const tbody = document.getElementById("defautBody");
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td><input class="repere" type="text" required /></td>
+            <td><input class="desc" type="text" /></td>
+            <td><input class="quantite" type="number" value="1" min="1" required /></td>
+            <td>
+                <select class="typologie" required>
+                    <option value="">Sélectionner...</option>
+                    ${typologies.map(t => `<option value="${t}">${t}</option>`).join("")}
+                </select>
+            </td>
+            <td><input class="action" type="text" /></td>
+            <td><input class="comment" type="text" /></td>
+            <td class="action-buttons">
+                <button type="button" class="btn btn-delete btn-danger" title="Supprimer">
+                    <span class="btn-icon">🗑️</span>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(row);
+        
+        // Focus sur le premier champ de la nouvelle ligne
+        row.querySelector(".repere").focus();
+    }
+
+    function supprimerLigne(row) {
+        if (document.querySelectorAll("#defautBody tr").length > 1) {
+            row.remove();
+        } else {
+            afficherMessage("⚠️ Vous devez conserver au moins une ligne", true);
+        }
+    }
+
+    async function soumettreDefauts() {
+        const rows = document.querySelectorAll("#defautBody tr");
+        const defauts = [];
+        let isValid = true;
+
+        // Validation des données
+        rows.forEach(row => {
+            const repere = row.querySelector(".repere")?.value.trim();
+            const quantite = parseInt(row.querySelector(".quantite")?.value);
+            const typologie = row.querySelector(".typologie")?.value;
+            
+            if (!repere || isNaN(quantite) || !typologie) {
+                row.style.backgroundColor = "rgba(255, 0, 0, 0.05)";
+                isValid = false;
+            } else {
+                row.style.backgroundColor = "";
+                defauts.push({
+                    repereTopo: repere,
+                    description: row.querySelector(".desc")?.value.trim(),
+                    quantite: quantite,
+                    typologie: typologie,
+                    action: row.querySelector(".action")?.value.trim(),
+                    commentaire: row.querySelector(".comment")?.value.trim()
+                });
+            }
+        });
+
+        if (!isValid || defauts.length === 0) {
+            afficherMessage("❌ Veuillez remplir correctement toutes les lignes (Repère, Quantité et Typologie sont obligatoires)", true);
+            return;
+        }
+
+        // Afficher l'indicateur de chargement
+        const saveBtn = document.getElementById("saveBtn");
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="btn-icon">⏳</span> Enregistrement...';
+
+        try {
+            const response = await fetch(`/api/EI/ajouter/${refProduit}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify(defauts)
+            });
+
+            if (response.ok) {
+                afficherMessage("✅ Défauts enregistrés avec succès !", false);
+                // Réinitialiser le formulaire après succès
+                document.getElementById("defautBody").innerHTML = "";
+                ajouterLigne();
+            } else {
+                const err = await response.text();
+                afficherMessage(`❌ Erreur : ${err}`, true);
+            }
+        } catch (error) {
+            afficherMessage("❌ Erreur réseau : " + error.message, true);
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<span class="btn-icon">💾</span> Enregistrer';
+        }
+    }
+
+    function afficherMessage(message, isError) {
+        const msg = document.getElementById("message");
+        msg.textContent = message;
+        msg.className = isError ? "alert-message alert-error" : "alert-message alert-success";
+        
+        // Masquer le message après 5 secondes
+        setTimeout(() => {
+            msg.style.opacity = "0";
+            setTimeout(() => {
+                msg.style.display = "none";
+                msg.style.opacity = "1";
+            }, 500);
+        }, 5000);
+    }
+</script>

@@ -1,0 +1,117 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.BackOfficeAdmin.AccueilModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "ADMIN,ING_QUALITE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Accueil BackOffice</title>
+    <link rel="stylesheet" href="~/css/backofficeAdmin.css" />
+    <style>
+        .menu li.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            border-left: 4px solid #00c3ff;
+            transition: all 0.3s ease-in-out;
+        }
+
+            .menu li.active a {
+                color: #ffffff;
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+    <!-- ☰ TOGGLE BUTTON -->
+    <button class="toggle-btn top-left" onclick="toggleSidebar()">☰</button>
+
+    <!-- 🔘 SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="top-header">
+            <div class="logo-header">AsteelFlash</div>
+        </div>
+        <ul class="menu">
+            <li><a href="#" data-vue="Accueil">🏠 Accueil</a></li>
+            <li><a asp-page="/BackOfficeAdmin/GestionNpi">🧪 Gestion NPI</a></li>
+            <li><a href="#" data-vue="GestionSerie">🔧 Gestion Série</a></li>
+            <li><a asp-page="/BackOfficeAdmin/GestionUtilisateur">👥 Utilisateurs</a></li>
+            <li><a asp-page="/BackOfficeAdmin/Historique">🕘 Historique</a></li>
+
+            <li><a href="#" data-vue="Dashboards">📊 Dashboard</a></li>
+            <li><a href="#" data-vue="Déconnexion">🚪 Déconnexion</a></li>
+        </ul>
+    </div>
+
+    <!-- 🔳 CONTENU CENTRAL -->
+    <div class="glass-panel">
+        <div class="content">
+            <div id="contenu-dynamique">
+                <h2 style="color:white;">Bienvenue dans le BackOffice AsteelFlash</h2>
+                <p style="color:white;">Sélectionnez une section dans le menu pour commencer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ MODULE JS -->
+    <script type="module">
+        // Sidebar toggle
+        window.toggleSidebar = function () {
+            document.getElementById("sidebar").classList.toggle("hidden");
+        };
+
+        // Chargement dynamique de contenu
+        function chargerContenu(nomVue) {
+            document.querySelectorAll(".menu li").forEach(li => li.classList.remove("active"));
+
+            const item = Array.from(document.querySelectorAll(".menu li")).find(li =>
+                li.textContent.toLowerCase().includes(nomVue.toLowerCase().replace("gestion", "").trim())
+            );
+            if (item) item.classList.add("active");
+
+            fetch(`/BackOfficeAdmin/Accueil?handler=${nomVue}`, {
+                headers: { "X-Requested-With": "XMLHttpRequest" }
+            })
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById("contenu-dynamique").innerHTML = html;
+
+                    // ⬇ Charger JS spécifique à la vue
+                    if (nomVue === "gestionNpi") {
+                        import("BackOfficeAdmin/js/gestionNpi.js").then(m => m.initGestionNpi());
+                    }
+                    if (nomVue === "Utilisateurs") {
+                        import("/js/gestionUtilisateur.js").then(m => m.initGestionUtilisateur());
+                    }
+                });
+        }
+
+        // Popup suppression générique
+        window.showConfirm = function (refProduit) {
+            const modal = document.getElementById("modal-suppression");
+            document.getElementById("modal-hidden-input").value = refProduit;
+            document.getElementById("modal-message").innerHTML =
+                `Tu es sûr de vouloir supprimer le prototype <span class="ref-produit">${refProduit}</span> ?`;
+            modal.style.display = "flex";
+        };
+
+        window.fermerModale = function () {
+            document.getElementById("modal-suppression").style.display = "none";
+        };
+
+        window.validerSuppression = function () {
+            document.getElementById("form-confirm-delete").submit();
+        };
+
+        // Brancher les liens dynamiques
+        document.querySelectorAll(".menu a[data-vue]").forEach(link => {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                chargerContenu(this.getAttribute("data-vue"));
+            });
+        });
+    </script>
+</body>
+</html>

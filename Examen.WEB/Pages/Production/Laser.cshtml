@@ -1,0 +1,165 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.Production.LaserModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Étape Laser</title>
+    <link rel="stylesheet" href="~/css/process.css" />
+    <style>
+
+  
+
+        video, #previewImage {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+
+        @@keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔦 Étape Laser</h2>
+
+        <form method="post" asp-page-handler="Scan">
+            <label>Référence Prototype :</label>
+            <input asp-for="RefProduit" readonly />
+
+            <label>Contenu Scanné :</label>
+            <input asp-for="Contenue" required autofocus />
+
+            <button type="submit">📤 Vérifier Contenu</button>
+            <button type="button" onclick="confirmerSkip()">⏭️ SKIP</button>
+
+            <a href="/Production/Pdca?refProduit=@Model.RefProduit&etape=laser" class="btn-pdca">
+                ➕ Ajouter un PDCA
+            </a>
+        </form>
+
+        @if (!ModelState.IsValid)
+        {
+            <div class="error" style="color:red; margin-top:10px;">
+                @ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage
+            </div>
+        }
+
+        @if (Model.ShowCameraModal)
+        {
+            <div class="modal" id="cameraModal">
+                <div class="modal-content">
+                    <h3>📷 Prendre une photo pour le Laser</h3>
+
+                    <video id="camera" autoplay playsinline></video>
+                    <img id="previewImage" style="display:none;" />
+
+                    <form method="post" id="photoForm" asp-page-handler="Enregistrer">
+                        <input asp-for="ImageBase64" id="ImageBase64" type="hidden" />
+                        <input asp-for="RefProduit" type="hidden" />
+                        <input asp-for="Contenue" type="hidden" />
+
+                        <button type="button" id="btnCapture" onclick="captureImage()">📸 Capturer</button>
+                        <button type="submit" id="btnValider" style="display:none;">✅ Valider</button>
+                        <button type="button" id="btnRefaire" style="display:none;" onclick="refaire()">🔁 Refaire</button>
+                    </form>
+                </div>
+            </div>
+
+            <script>
+                let stream;
+                const video = document.getElementById("camera");
+                const preview = document.getElementById("previewImage");
+                const imageField = document.getElementById("ImageBase64");
+
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(s => {
+                        stream = s;
+                        video.srcObject = stream;
+                    })
+                    .catch(error => {
+                        console.error("Erreur d'accès à la caméra :", error);
+                        alert("Impossible d'accéder à la caméra !");
+                    });
+
+                function captureImage() {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 480;
+                    canvas.height = 360;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                    const base64 = canvas.toDataURL("image/jpeg");
+                    imageField.value = base64;
+                    preview.src = base64;
+
+                    // ❌ Arrêter la caméra
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+
+                    // 🎬 Afficher aperçu et boutons
+                    video.style.display = "none";
+                    preview.style.display = "block";
+                    document.getElementById("btnCapture").style.display = "none";
+                    document.getElementById("btnValider").style.display = "inline-block";
+                    document.getElementById("btnRefaire").style.display = "inline-block";
+                }
+
+                function refaire() {
+                    imageField.value = "";
+                    preview.style.display = "none";
+                    video.style.display = "block";
+
+                    // ♻️ Reprendre la caméra
+                    navigator.mediaDevices.getUserMedia({ video: true })
+                        .then(s => {
+                            stream = s;
+                            video.srcObject = stream;
+                        });
+
+                    document.getElementById("btnCapture").style.display = "inline-block";
+                    document.getElementById("btnValider").style.display = "none";
+                    document.getElementById("btnRefaire").style.display = "none";
+                }
+
+            </script>
+
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="modal">
+                <div class="modal-content">
+                    <h3>@Model.Message</h3>
+                    <p>✅ Redirection vers l'étape DEK dans 3 secondes...</p>
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+
+            <script>
+                setTimeout(() => {
+                    window.location.href = '/Production/Dek?refProduit=@Model.RefProduit';
+                }, 3000);
+            </script>
+        }
+        <script>
+            function confirmerSkip() {
+                if (confirm("⚠️ Êtes-vous sûr de vouloir passer l'étape Laser ?")) {
+                    window.location.href = '/Production/Dek?refProduit=@Model.RefProduit';
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

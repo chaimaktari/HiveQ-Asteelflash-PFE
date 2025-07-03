@@ -1,0 +1,67 @@
+﻿@page "{refProduit?}"
+@model Examen.WEB.Pages.Production.DekModel
+@using Microsoft.AspNetCore.Authorization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Ajout DEK</title>
+    <link rel="stylesheet" href="~/css/Process.css" />
+
+</head>
+<body>
+    <div class="container">
+        <h2> Étape DEK</h2>
+        <form method="post">
+            <label>Caisson :</label>
+            <input type="text" asp-for="DekForm.Caisson" required />
+
+            <label>Référence Crème :</label>
+            <input type="text" asp-for="DekForm.RefCreme" required />
+
+            <label>Pouchoir :</label>
+            <input type="text" asp-for="DekForm.Pouchoir" required />
+
+            <label>Force racle avant :</label>
+            <input type="text" asp-for="DekForm.Force_racle_avant" required />
+
+            <label>Force racle arrière :</label>
+            <input type="text" asp-for="DekForm.Force_racle_arriere" required />
+
+            <label>Vitesse racle avant :</label>
+            <input type="text" asp-for="DekForm.Vitesse_racle_avant" required />
+
+            <label>Vitesse racle arrière :</label>
+            <input type="text" asp-for="DekForm.Vitesse_racle_arrier" required />
+
+            <label>Vitesse démoulage :</label>
+            <input type="text" asp-for="DekForm.Vitesse_demoulage" required />
+
+            <button type="submit">✅ Valider</button>
+
+            <a href="/Production/Pdca?refProduit=@Model.RefProduit&etape=Dek" style="display:inline-block; margin-top:10px; padding:12px; background-color:#0077cc; color:white; text-decoration:none; border-radius:6px; text-align:center; width:100%;">
+                ➕ Ajouter un PDCA
+            </a>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="modal">
+            <div class="modal-content">
+                <h3>@Model.Message</h3>
+                <p>✅ Redirection vers l'étape SPI dans 3 secondes...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+        <script>
+            setTimeout(() => {
+                window.location.href = '/Production/Spi/@Model.RefProduit';
+            }, 3000);
+        </script>
+    }
+</body>
+</html>

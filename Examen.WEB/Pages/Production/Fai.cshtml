@@ -1,0 +1,124 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.Production.FaiModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/process.css" />
+    <title>Étape FAI</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: #fff;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .defaut-row {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+            .defaut-row input {
+                flex: 1;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🧪 Étape FAI - Ref: @Model.RefProduit</h2>
+
+        <form method="post">
+            <label>État de la carte :</label>
+            <select asp-for="DonneesFai.EtatCarte" id="etatCarte" onchange="toggleDefauts()">
+                <option value="true">OK</option>
+                <option value="false">NOT OK</option>
+            </select>
+
+            <div id="defautsSection" style="display:none;">
+                <h4>📋 Liste des Défauts</h4>
+                <div id="listeDefauts"></div>
+                <button type="button" onclick="ajouterLigne()">➕ Ajouter un défaut</button>
+            </div>
+
+            <button type="submit" class="btn">✅ Valider</button>
+            <a class="btn-secondary" href="/Production/Pdca?refProduit=@Model.RefProduit&etape=Aoi">➕ Ajouter un PDCA</a>
+
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div style="color: green; margin-top: 20px;">
+                <strong>@Model.Message</strong>
+            </div>
+            <script>
+                setTimeout(() => {
+                    window.location.href = '/Production/AjouterDefaut?refProduit=@Model.RefProduit';
+                }, 2000);
+            </script>
+        }
+
+        @if (!ModelState.IsValid)
+        {
+            <div style="color:red; margin-top:20px;">@ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage</div>
+        }
+    </div>
+
+    <script>
+        let index = 0;
+
+        function toggleDefauts() {
+            const etat = document.getElementById("etatCarte").value;
+            document.getElementById("defautsSection").style.display = (etat === "false") ? "block" : "none";
+        }
+
+        function ajouterLigne() {
+            const container = document.getElementById("listeDefauts");
+            const ligne = document.createElement("div");
+            ligne.className = "defaut-row";
+            ligne.innerHTML = `
+                        <input name="DonneesFai.Defauts[${index}].RepereTopo" placeholder="Repère Topo" required />
+                        <input name="DonneesFai.Defauts[${index}].Defaut" placeholder="Défaut" required />
+                    `;
+            container.appendChild(ligne);
+            index++;
+        }
+
+        // Init
+        document.addEventListener("DOMContentLoaded", () => {
+            toggleDefauts();
+        });
+    </script>
+</body>
+</html>

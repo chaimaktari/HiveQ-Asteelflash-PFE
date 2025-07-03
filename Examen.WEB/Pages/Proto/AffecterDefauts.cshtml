@@ -1,0 +1,133 @@
+﻿@page "{refProduit}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.GestionNpi.AffecterDefautsModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "ING_QUALITE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Affectation des Défauts AOI</title>
+    <link rel="stylesheet" href="~/css/gestionNpi.css" />
+    <style>
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .alert {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .alert-info {
+            background-color: #e7f3fe;
+            color: #31708f;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📌 Affecter des défauts à l’AOI - <strong>@Model.RefProduit</strong></h2>
+
+        <form method="post">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Repère Topo</th>
+                        <th>Nom du défaut</th>
+                        <th class="text-center">🗑</th>
+                    </tr>
+                </thead>
+                <tbody id="defautList">
+                    <!-- défauts dynamiques -->
+                </tbody>
+            </table>
+
+            <button type="button" class="btn btn-primary mt-3" onclick="ajouterLigne()">➕ Ajouter un défaut</button>
+            <br /><br />
+            <button type="submit" class="btn btn-success">📤 Affecter les défauts</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-info">@Model.Message</div>
+        }
+    </div>
+
+    <script>
+        let index = 0;
+
+        function ajouterLigne() {
+            const tbody = document.getElementById("defautList");
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                        <td><input type="text" name="Defauts[${index}].Repere_Topo" placeholder="Repère Topo" required /></td>
+                        <td><input type="text" name="Defauts[${index}].Defaut" placeholder="Nom du défaut" required /></td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">🗑</button>
+                        </td>
+                    `;
+
+            tbody.appendChild(row);
+            index++;
+        }
+    </script>
+</body>
+</html>

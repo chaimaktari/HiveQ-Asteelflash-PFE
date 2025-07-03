@@ -1,0 +1,222 @@
+﻿
+
+.modal {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-blur-background {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(to bottom right, #ffe0b2, #ffcc80);
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    width: 500px;
+    max-width: 95%;
+    font-family: Arial, sans-serif;
+    color: #222;
+    animation: fadeIn 0.3s ease-in-out;
+}
+    .modal-content h3 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+.modal-grid p {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    margin: 0;
+}
+
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 18px;
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* pr le formulaire de ajout proto */
+.field {
+    margin-bottom: 18px;
+}
+
+    .field label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #333;
+    }
+.modern-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: auto;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+    .modern-form h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px 12px 12px 12px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+        background-color: #fafafa;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            background-color: #fff;
+        }
+
+    .form-group label {
+        position: absolute;
+        left: 12px;
+        top: -10px;
+        font-size: 13px;
+        background: white;
+        padding: 0 5px;
+        color: #555;
+    }
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #ff6a6a, #ff4747);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    .btn-submit:hover {
+        background: linear-gradient(to right, #ff4c4c, #ff0000);
+    }
+
+.back-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+    .back-link a {
+        color: #e74c3c;
+        text-decoration: none;
+    }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+/*  pr le tableau du gestion npi*/
+.table-npi {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FDF0E7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    margin-top: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    color: black;
+}
+
+    .table-npi thead {
+        background-color: #D2D2EB;
+        color: #222;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .table-npi th, .table-npi td {
+        padding: 14px 16px;
+        text-align: center;
+        border-bottom: 1px solid black;
+    }
+
+    .table-npi tbody tr:hover {
+        background-color: #f5e5d9;
+        transition: background 0.3s ease;
+    }
+
+    .table-npi a.btn-view,
+    .table-npi a.btn-edit {
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 8px;
+    }
+
+    .table-npi a.btn-view {
+        color: #4e0093;
+    }
+
+    .table-npi a.btn-edit {
+        color: #9d2a00;
+    }
+
+    .table-npi .btn-delete {
+        background: #fff;
+        border: 1px solid #555;
+        color: #000;
+        padding: 4px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+    }
+
+        .table-npi .btn-delete:hover {
+            background: #ffdddd;
+            border-color: #e00;
+            color: #c00;
+        }
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+

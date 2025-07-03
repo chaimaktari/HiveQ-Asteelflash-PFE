@@ -1,0 +1,175 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Examen.WEB
+build_property.RootNamespace = Examen.WEB
+build_property.ProjectDir = C:\Users\ktari\Desktop\Nouveau dossier\Examen.WEB\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\ktari\Desktop\Nouveau dossier\Examen.WEB
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Auth/ForgetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxGb3JnZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Auth/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Auth/NewPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxOZXdQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Auth/SignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxTaWduVXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/BackOfficeAdmin/Accueil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmFja09mZmljZUFkbWluXEFjY3VlaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/BackOfficeAdmin/GestionNpi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmFja09mZmljZUFkbWluXEdlc3Rpb25OcGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/BackOfficeAdmin/GestionUtilisateur.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmFja09mZmljZUFkbWluXEdlc3Rpb25VdGlsaXNhdGV1ci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/BackOfficeAdmin/LaserBackOffice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmFja09mZmljZUFkbWluXExhc2VyQmFja09mZmljZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/BackOfficeAdmin/PdcaDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmFja09mZmljZUFkbWluXFBkY2FEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/FrontOffice/Acceuil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRnJvbnRPZmZpY2VcQWNjZXVpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/FrontOffice/FrontOffice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRnJvbnRPZmZpY2VcRnJvbnRPZmZpY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/AjouterDefaut.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxBam91dGVyRGVmYXV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Aoi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxBb2kuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Dek.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxEZWsuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Derogations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxEZXJvZ2F0aW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/DetailsProduction.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxEZXRhaWxzUHJvZHVjdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Fai.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxGYWkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Four.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxGb3VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Historique.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxIaXN0b3JpcXVlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Kpi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxLcGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Laser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxMYXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Machine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxNYWNoaW5lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Pdca.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxQZGNhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Rx.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxSeC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Spi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxTcGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/ValidationCarte.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxWYWxpZGF0aW9uQ2FydGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Production/Vpp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdGlvblxWcHAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Proto/AddProto.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvdG9cQWRkUHJvdG8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Proto/AffecterDefauts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvdG9cQWZmZWN0ZXJEZWZhdXRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Proto/HistoriqueProto.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvdG9cSGlzdG9yaXF1ZVByb3RvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Proto/ValidationProto.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvdG9cVmFsaWRhdGlvblByb3RvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/Accueil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcQWNjdWVpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/Historique.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcSGlzdG9yaXF1ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/SuiviProduction/DefautDetecter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcU3VpdmlQcm9kdWN0aW9uXERlZmF1dERldGVjdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/SuiviProduction/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcU3VpdmlQcm9kdWN0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/SuiviProduction/Suivi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcU3VpdmlQcm9kdWN0aW9uXFN1aXZpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/SuiviProduction/SuiviHoraire.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcU3VpdmlQcm9kdWN0aW9uXFN1aXZpSG9yYWlyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ktari/Desktop/Nouveau dossier/Examen.WEB/Pages/Serie/SuiviProduction/SuiviParReference.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VyaWVcU3VpdmlQcm9kdWN0aW9uXFN1aXZpUGFyUmVmZXJlbmNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 

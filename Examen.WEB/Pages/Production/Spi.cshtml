@@ -1,0 +1,56 @@
+﻿@page "{refProduit?}"
+@model Examen.WEB.Pages.Production.SpiModel
+@using Microsoft.AspNetCore.Authorization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Ajout SPI</title>
+    <link rel="stylesheet" href="~/css/Spi.css" />
+   
+</head>
+<body>
+    <div class="container">
+        <h2>🧾 Étape SPI</h2>
+
+        <form method="post">
+            <label>État de la carte :</label>
+            <select asp-for="Etat_Carte">
+                <option value="true">Bonne</option>
+                <option value="false">Mauvaise</option>
+            </select>
+
+            <label>Traçabilité :</label>
+            <select asp-for="Tracabilite">
+                <option value="true">Oui</option>
+                <option value="false">Non</option>
+            </select>
+
+            <button type="submit">✅ Ajouter SPI</button>
+
+            <a href="/Production/Pdca?refProduit=@Model.RefProduit&etape=Spi" style="display:inline-block; margin-top:10px; padding:12px; background-color:#0077cc; color:white; text-decoration:none; border-radius:6px; text-align:center; width:100%;">
+                ➕ Ajouter un PDCA
+            </a>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="modal">
+            <div class="modal-content">
+                <h3>@Model.Message</h3>
+                <p>✅ Redirection vers l'étape Machine dans 3 secondes...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+        <script>
+            setTimeout(() => {
+                window.location.href = '/Production/Machine?refProduit=@Model.RefProduit';
+            }, 3000);
+        </script>
+    }
+</body>
+</html>

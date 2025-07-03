@@ -1,0 +1,404 @@
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.AssemblyReference.cache
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfoInputs.cache
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfo.cs
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CoreCompileInputs.cache
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.sourcelink.json
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.exe
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.deps.json
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.runtimeconfig.json
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Azure.Core.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Azure.Identity.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\BCrypt.Net-Next.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Castle.Core.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.Interfaces.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.System.Drawing.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\ExcelDataReader.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\ExcelDataReader.DataSet.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Fable.Core.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Fable.Openpyxl.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\FSharp.Core.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Humanizer.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.JsonPatch.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Razor.Language.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.Memory.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.TimeProvider.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.Razor.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Proxies.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Composite.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.ObjectPool.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.WebEncoders.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.OpenApi.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.SqlServer.Server.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Mono.TextTemplating.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Python.Runtime.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.CodeDom.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Diagnostics.DiagnosticSource.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Drawing.Common.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Formats.Asn1.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Memory.Data.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Xml.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Permissions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Json.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\cs\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\de\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\es\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\fr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\it\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\ja\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\ko\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\pl\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\pt-BR\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\ru\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\tr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\zh-Hans\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\zh-Hant\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\browser\lib\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.pdb
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.pdb
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CopyComplete
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\refint\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.genruntimeconfig.cache
+C:\Users\ktari\Desktop\pfe1\Asteel\Examen.Console\obj\Debug\net6.0\ref\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.exe
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.deps.json
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.runtimeconfig.json
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Azure.Core.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Azure.Identity.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\BCrypt.Net-Next.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Castle.Core.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.Interfaces.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\EPPlus.System.Drawing.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\ExcelDataReader.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\ExcelDataReader.DataSet.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Fable.Core.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Fable.Openpyxl.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\FSharp.Core.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Humanizer.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.JsonPatch.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Razor.Language.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.Memory.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.TimeProvider.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.Razor.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Proxies.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Composite.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.ObjectPool.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.WebEncoders.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.OpenApi.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.SqlServer.Server.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Mono.TextTemplating.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Python.Runtime.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.CodeDom.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Diagnostics.DiagnosticSource.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Drawing.Common.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Formats.Asn1.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Memory.Data.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Xml.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Security.Permissions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Text.Json.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\cs\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\de\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\es\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\fr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\it\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\ja\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\ko\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\pl\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\pt-BR\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\ru\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\tr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\zh-Hans\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\zh-Hant\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\browser\lib\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.pdb
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.pdb
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.AssemblyReference.cache
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfoInputs.cache
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfo.cs
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CoreCompileInputs.cache
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.sourcelink.json
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CopyComplete
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\refint\Examen.Console.dll
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\Examen.Console.genruntimeconfig.cache
+C:\Users\ktari\Desktop\pfe\Asteel\Examen.Console\obj\Debug\net6.0\ref\Examen.Console.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Console.exe
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Console.deps.json
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Console.runtimeconfig.json
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Azure.Core.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Azure.Identity.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\BCrypt.Net-Next.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Castle.Core.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\EPPlus.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\EPPlus.Interfaces.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\EPPlus.System.Drawing.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\ExcelDataReader.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\ExcelDataReader.DataSet.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Fable.Core.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Fable.Openpyxl.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\FSharp.Core.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Humanizer.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.JsonPatch.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.AspNetCore.Razor.Language.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.Memory.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Bcl.TimeProvider.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.CodeAnalysis.Razor.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Proxies.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Composite.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Localization.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.ObjectPool.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Extensions.WebEncoders.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.OpenApi.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.SqlServer.Server.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Mono.TextTemplating.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Python.Runtime.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.CodeDom.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Diagnostics.DiagnosticSource.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Drawing.Common.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Formats.Asn1.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Memory.Data.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Security.Cryptography.Xml.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Security.Permissions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Text.Json.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\cs\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\de\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\es\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\fr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\it\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\ja\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\ko\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\pl\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\pt-BR\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\ru\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\tr\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\zh-Hans\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\zh-Hant\FSharp.Core.resources.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Text.Encoding.CodePages.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\browser\lib\net6.0\System.Text.Encodings.Web.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Asteel.ApplicationCore.pdb
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\bin\Debug\net6.0\Examen.Infrastructure.pdb
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.AssemblyReference.cache
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfoInputs.cache
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.AssemblyInfo.cs
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CoreCompileInputs.cache
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.csproj.CopyComplete
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\refint\Examen.Console.dll
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.pdb
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\Examen.Console.genruntimeconfig.cache
+C:\Users\ktari\Desktop\Nouveau dossier\Examen.Console\obj\Debug\net6.0\ref\Examen.Console.dll

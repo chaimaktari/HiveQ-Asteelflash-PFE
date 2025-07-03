@@ -1,0 +1,222 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.Proto.ValidationProtoModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "ADMIN,ING_QUALITE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Validation du Prototype - AsteelFlash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .wrapper {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: block;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .modal-content.success {
+            border-left: 6px solid #4CAF50;
+        }
+
+        .modal-content.error {
+            border-left: 6px solid #f44336;
+        }
+
+        .modal button {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #ff4e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h2>Validation d'un Prototype</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Référence Produit</label>
+                <input asp-for="RefProduit" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <label>Réunion</label>
+                <input asp-for="Reunion" type="checkbox" onchange="toggleCommentaire()" />
+            </div>
+
+            <div class="form-group" id="commentaireGroup" style="display: none;">
+                <label>📝 Commentaire</label>
+                <textarea asp-for="Commentaire" id="Commentaire" class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Fichier Excel BOM PLM</label>
+                <input asp-for="fichierPLM" type="file" accept=".xlsx,.xls" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <label>Fichier Excel BOM Prog de pose</label>
+                <input asp-for="fichierPRG" type="file" accept=".xlsx,.xls" class="form-control" required />
+            </div>
+
+            <hr />
+            <h4>📎 Dérogation</h4>
+
+            <div class="form-group">
+                <input type="checkbox" id="toggleDerogation" onchange="toggleDerogationFields()" />
+                <label for="toggleDerogation" style="display:inline;">Activer la dérogation</label>
+            </div>
+
+            <div id="derogationFields" style="display:none;">
+                <div class="form-group">
+                    <label>Référence de la dérogation</label>
+                    <input asp-for="DerogationReference" id="DerogationReference" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                    <label>Sujet de la dérogation</label>
+                    <input asp-for="DerogationSujet" id="DerogationSujet" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                    <label>Fichier PDF de la dérogation</label>
+                    <input asp-for="FichierPdf" id="FichierPdf" type="file" accept=".pdf" class="form-control" disabled />
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px;">
+                <button type="submit" class="btn">Valider le prototype</button>
+                <a href="/FrontOffice/FrontOffice" style="text-decoration: none; color: #007bff; font-weight: bold;">
+                    ← Retour à l'accueil
+                </a>
+            </div>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="modal">
+            <div class="modal-content success">
+                <h3>✅ Succès</h3>
+                <p>@Model.Message</p>
+                <form method="get"><button type="submit">Fermer</button></form>
+            </div>
+        </div>
+        <script>setTimeout(() => window.location.href = "/FrontOffice/FrontOffice", 4000);</script>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErreurMessage))
+    {
+        <div class="modal">
+            <div class="modal-content error">
+                <h3>❌ Erreur</h3>
+                <p>@Model.ErreurMessage</p>
+                <form method="get"><button type="submit">Fermer</button></form>
+            </div>
+        </div>
+    }
+
+    <script>
+        function toggleCommentaire() {
+            const checkbox = document.getElementById("Reunion");
+            const commentaireGroup = document.getElementById("commentaireGroup");
+            const commentaireField = document.getElementById("Commentaire");
+
+            if (!checkbox.checked) {
+                commentaireGroup.style.display = "block";
+                commentaireField?.setAttribute("required", "required");
+            } else {
+                commentaireGroup.style.display = "none";
+                commentaireField?.removeAttribute("required");
+                commentaireField.value = "";
+            }
+        }
+
+        function toggleDerogationFields() {
+            const check = document.getElementById("toggleDerogation");
+            const section = document.getElementById("derogationFields");
+            const inputs = section.querySelectorAll("input, textarea");
+
+            if (check.checked) {
+                section.style.display = "block";
+                inputs.forEach(i => i.removeAttribute("disabled"));
+            } else {
+                section.style.display = "none";
+                inputs.forEach(i => {
+                    i.value = '';
+                    i.setAttribute("disabled", "disabled");
+                });
+            }
+        }
+
+        window.onload = function () {
+            toggleCommentaire();
+            toggleDerogationFields();
+        };
+    </script>
+
+    <script src="~/js/api-utils.js"></script>
+</body>
+</html>

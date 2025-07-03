@@ -1,0 +1,158 @@
+﻿@page "{refProduit?}"
+@model Examen.WEB.Pages.Production.ValidationCarteModel
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+@{
+    ViewData["Title"] = "Validation Carte";
+    var refProduit = Model.RouteData.Values["refProduit"]?.ToString() ?? "";
+}
+
+<link rel="stylesheet" href="~/css/process.css" />
+<style>
+    video, #previewImage {
+        width: 100%;
+        max-width: 480px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    #btnValider, #btnRefaire {
+        display: none;
+    }
+</style>
+
+<div class="container">
+    <h2>Validation Carte – Ref: @refProduit</h2>
+
+    <video id="camera" autoplay playsinline></video>
+    <img id="previewImage" style="display:none;" />
+
+    <input type="hidden" id="ImageBase64" />
+
+    <div class="btn-actions">
+        <button type="button" id="btnCapture" onclick="captureImage()">📸 Capturer</button>
+        <button type="button" id="btnValider" onclick="validerImage()">✅ Valider</button>
+        <button type="button" id="btnRefaire" onclick="refaire()">🔄 Refaire</button>
+
+        <div id="secondePhotoPrompt" style="display:none; margin-top:20px;">
+            <p id="photoPromptText">📷 Voulez-vous ajouter une 2ème photo ?</p>
+            <button onclick="demarrerSecondePhoto()">➕ Oui</button>
+            <button onclick="terminer()">➡ Passer à l'étape suivante</button>
+        </div>
+    </div>
+
+    <div id="resultMessage"></div>
+</div>
+
+<script>
+    let stream;
+    let photoCount = 0;
+
+    const video = document.getElementById("camera");
+    const preview = document.getElementById("previewImage");
+    const imageField = document.getElementById("ImageBase64");
+    const refProduit = "@refProduit";
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(s => {
+            stream = s;
+            video.srcObject = stream;
+        })
+        .catch(error => {
+            console.error("Erreur caméra :", error);
+            alert("Impossible d'accéder à la caméra !");
+        });
+
+    function captureImage() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 480;
+        canvas.height = 360;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const base64 = canvas.toDataURL("image/jpeg");
+        imageField.value = base64;
+        preview.src = base64;
+
+        if (stream) stream.getTracks().forEach(track => track.stop());
+
+        video.style.display = "none";
+        preview.style.display = "block";
+        document.getElementById("btnCapture").style.display = "none";
+        document.getElementById("btnValider").style.display = "inline-block";
+        document.getElementById("btnRefaire").style.display = "inline-block";
+    }
+
+    function refaire() {
+        imageField.value = "";
+        preview.style.display = "none";
+        video.style.display = "block";
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(s => {
+                stream = s;
+                video.srcObject = stream;
+            });
+
+        document.getElementById("btnCapture").style.display = "inline-block";
+        document.getElementById("btnValider").style.display = "none";
+        document.getElementById("btnRefaire").style.display = "none";
+    }
+
+    async function validerImage() {
+        const base64 = imageField.value;
+        if (!base64) {
+            alert("Aucune image capturée.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/carte/ajouter/${refProduit}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(base64)
+            });
+
+            const result = await response.json();
+            document.getElementById("resultMessage").innerText = result.message;
+
+            if (response.ok) {
+                photoCount++;
+                document.getElementById("btnValider").style.display = "none";
+                document.getElementById("btnRefaire").style.display = "none";
+
+                // Mise à jour du texte dynamique
+                const index = photoCount + 1;
+                const suffix = index === 1 ? "ère" : "ème";
+                document.getElementById("photoPromptText").innerText =
+                    `📷 Vous souhaitez ajouter une ${index}${suffix} photo ?`;
+
+                document.getElementById("secondePhotoPrompt").style.display = "block";
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Erreur lors de l'envoi de la photo.");
+        }
+    }
+
+    function demarrerSecondePhoto() {
+        imageField.value = "";
+        preview.style.display = "none";
+        video.style.display = "block";
+        document.getElementById("btnCapture").style.display = "inline-block";
+        document.getElementById("secondePhotoPrompt").style.display = "none";
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(s => {
+                stream = s;
+                video.srcObject = stream;
+            });
+    }
+
+    function terminer() {
+        window.location.href = `/Production/FAI?refProduit=${refProduit}`;
+    }
+</script>

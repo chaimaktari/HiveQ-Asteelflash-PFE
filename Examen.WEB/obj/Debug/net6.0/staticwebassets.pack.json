@@ -1,0 +1,593 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\.nuget\\packages\\bootstrap\\5.3.3\\contentFiles\\any\\any\\wwwroot\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\ABB574D1801P0S\\Derogation_ABB574D1801P0S.pdf",
+      "PackagePath": "staticwebassets\\Uploads\\ABB574D1801P0S\\Derogation_ABB574D1801P0S.pdf"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\ABB574D1801P0S\\PLM_ABB574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\ABB574D1801P0S\\PLM_ABB574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\ABB574D1801P0S\\PRG_ABB574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\ABB574D1801P0S\\PRG_ABB574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\ACC574D1801P0S\\PLM_ACC574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\ACC574D1801P0S\\PLM_ACC574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\ACC574D1801P0S\\PRG_ACC574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\ACC574D1801P0S\\PRG_ACC574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\AXB574D1801P0S\\PLM_AXB574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\AXB574D1801P0S\\PLM_AXB574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\AXB574D1801P0S\\PRG_AXB574D1801P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\AXB574D1801P0S\\PRG_AXB574D1801P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\DefautsDetectes\\defauts_detectes.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\DefautsDetectes\\defauts_detectes.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\HAGEPS450B7-C00S\\PLM_HAGEPS450B7-C00S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\HAGEPS450B7-C00S\\PLM_HAGEPS450B7-C00S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\HAGEPS450B7-C00S\\PRG_HAGEPS450B7-C00S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\HAGEPS450B7-C00S\\PRG_HAGEPS450B7-C00S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_d7ac7e1b-2790-4e43-a382-dcedc2f6c754.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_d7ac7e1b-2790-4e43-a382-dcedc2f6c754.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_d8f2852c-2b4f-4284-af5b-275d9b722850.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_d8f2852c-2b4f-4284-af5b-275d9b722850.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_e0ee6cb1-67c7-4b9b-9f55-c4953899b782.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_e0ee6cb1-67c7-4b9b-9f55-c4953899b782.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_e6bc49be-69b5-49d8-9492-af3f4557c3ef.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_e6bc49be-69b5-49d8-9492-af3f4557c3ef.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_e89a5ed5-fb7a-44ae-9ecf-c598f483836e.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_e89a5ed5-fb7a-44ae-9ecf-c598f483836e.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\KPI_efb99844-ff63-4174-861e-5ff4165a51a9.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\KPI_efb99844-ff63-4174-861e-5ff4165a51a9.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\NOI131AA3073CP0S\\PLM_NOI131AA3073CP0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\NOI131AA3073CP0S\\PLM_NOI131AA3073CP0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\NOI131AA3073CP0S\\PRG_NOI131AA3073CP0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\NOI131AA3073CP0S\\PRG_NOI131AA3073CP0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\OMRNXID5442P0S\\PLM_OMRNXID5442P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\OMRNXID5442P0S\\PLM_OMRNXID5442P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\Uploads\\OMRNXID5442P0S\\PRG_OMRNXID5442P0S.xlsx",
+      "PackagePath": "staticwebassets\\Uploads\\OMRNXID5442P0S\\PRG_OMRNXID5442P0S.xlsx"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\Acceuil.css",
+      "PackagePath": "staticwebassets\\css\\Acceuil.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\Login.css",
+      "PackagePath": "staticwebassets\\css\\Login.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\Process.css",
+      "PackagePath": "staticwebassets\\css\\Process.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\Spi.css",
+      "PackagePath": "staticwebassets\\css\\Spi.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\auth.css",
+      "PackagePath": "staticwebassets\\css\\auth.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\backofficeAdmin.css",
+      "PackagePath": "staticwebassets\\css\\backofficeAdmin.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\gestionNpi.css",
+      "PackagePath": "staticwebassets\\css\\gestionNpi.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\loaders.css",
+      "PackagePath": "staticwebassets\\css\\loaders.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\icons\\icon-192.png",
+      "PackagePath": "staticwebassets\\icons\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\icons\\icon-512.png",
+      "PackagePath": "staticwebassets\\icons\\icon-512.png"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\images\\asteelflash-logo.png",
+      "PackagePath": "staticwebassets\\images\\asteelflash-logo.png"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\images\\background-admin.png",
+      "PackagePath": "staticwebassets\\images\\background-admin.png"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\images\\login-illustration.jpg",
+      "PackagePath": "staticwebassets\\images\\login-illustration.jpg"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\js\\api-utils.js",
+      "PackagePath": "staticwebassets\\js\\api-utils.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\js\\gestionUtilisateur.js",
+      "PackagePath": "staticwebassets\\js\\gestionUtilisateur.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\js\\pagination.js",
+      "PackagePath": "staticwebassets\\js\\pagination.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\manifest.json",
+      "PackagePath": "staticwebassets\\manifest.json"
+    },
+    {
+      "Id": "C:\\Users\\ktari\\Desktop\\Nouveau dossier\\Examen.WEB\\wwwroot\\service-worker.js",
+      "PackagePath": "staticwebassets\\service-worker.js"
+    },
+    {
+      "Id": "obj\\Debug\\net6.0\\staticwebassets\\msbuild.Examen.WEB.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net6.0\\staticwebassets\\msbuild.build.Examen.WEB.props",
+      "PackagePath": "build\\Examen.WEB.props"
+    },
+    {
+      "Id": "obj\\Debug\\net6.0\\staticwebassets\\msbuild.buildMultiTargeting.Examen.WEB.props",
+      "PackagePath": "buildMultiTargeting\\Examen.WEB.props"
+    },
+    {
+      "Id": "obj\\Debug\\net6.0\\staticwebassets\\msbuild.buildTransitive.Examen.WEB.props",
+      "PackagePath": "buildTransitive\\Examen.WEB.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

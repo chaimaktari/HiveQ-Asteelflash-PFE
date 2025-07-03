@@ -1,0 +1,78 @@
+﻿@page
+@model Examen.WEB.Pages.Auth.LoginModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AsteelFlash</title>
+    <link rel="stylesheet" href="~/css/Login.css" />
+    <link rel="manifest" href="/manifest.json" />
+
+</head>
+<body>
+    <div class="wrapper">
+        <img src="~/images/asteelflash-logo.png" class="logo" alt="AsteelFlash Logo">
+        <div class="title">Login Form</div>
+
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <div class="message error">@Model.Error</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="message success">@Model.Message</div>
+        }
+
+        <!-- Overlay loader -->
+        <div class="loader-overlay" id="loaderOverlay">
+            <div class="loader"></div>
+            <div class="loader-text">Connexion en cours...</div>
+        </div>
+
+        <form method="post" onsubmit="showLoader()">
+            <div class="field" data-icon="👤">
+                <input asp-for="LoginData.Matricule" type="number" placeholder="Matricule" min="0" required />
+            </div>
+            <div class="field" data-icon="🔒">
+                <input asp-for="LoginData.MotDePasse" id="passwordInput" type="password" placeholder="Mot de passe" required />
+                <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+            </div>
+            <div class="field btn">
+                <input type="submit" id="submitBtn" value="Se connecter" />
+            </div>
+
+            <div class="login-link">
+                Mot de passe oublié ? <a href="/auth/ForgetPassword">Réinitialiser</a>
+            </div>
+            <div class="login-link">
+                Pas encore inscrit ? <a href="/auth/signup">S'inscrire</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function showLoader() {
+            document.getElementById("submitBtn").disabled = true;
+            document.getElementById("loaderOverlay").style.display = "flex";
+        }
+
+        function togglePassword() {
+            const input = document.getElementById("passwordInput");
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('✅ Service Worker enregistré', reg))
+                    .catch(err => console.error('❌ Service Worker échec', err));
+            });
+        }
+    </script>
+
+
+</body>
+</html>

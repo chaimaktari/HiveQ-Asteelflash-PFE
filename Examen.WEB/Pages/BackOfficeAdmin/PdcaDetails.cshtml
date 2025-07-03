@@ -1,0 +1,101 @@
+﻿@page "{refProduit}"
+@model Examen.WEB.Pages.BackOfficeAdmin.PdcaDetailsModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h1>📋 Liste des PDCAs pour le prototype : @Model.RefProduit</h1>
+
+@if (Model.PdcasGrouped != null && Model.PdcasGrouped.Any(g => g.Pdcas.Any()))
+{
+    <div class="container">
+        @foreach (var groupe in Model.PdcasGrouped)
+        {
+            @if (groupe.Pdcas != null && groupe.Pdcas.Any())
+            {
+                <div class="etape-section">
+                    <h2>🛠 Étape : @groupe.Etape</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Problème</th>
+                                <th>Action</th>
+                                <th>Délai</th>
+                                <th>Résolu ?</th>
+                                <th>Pilote</th>
+                                <th>Responsables</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var pdca in groupe.Pdcas)
+                            {
+                                <tr>
+                                    <td>@pdca.Probleme</td>
+                                    <td>@pdca.Action</td>
+                                    <td>@pdca.Delais.ToString("yyyy-MM-dd")</td>
+                                    <td>@(pdca.EstResolue ? "✅" : "❌")</td>
+                                    <td>@pdca.NomPilote</td>
+                                    <td>
+                                        @foreach (var responsable in pdca.ResponsablesNom.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                        {
+                                            <span class="badge-responsable">@responsable.Trim()</span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </div>
+}
+else
+{
+    <p>❌ Aucun PDCA trouvé pour ce prototype.</p>
+}
+
+<a href="/BackOfficeAdmin/PdcaAccueil" class="retour-button">← Retour à la liste des prototypes</a>
+
+<style>
+    .container {
+        margin: 30px auto;
+        max-width: 900px;
+    }
+
+    .etape-section {
+        margin-bottom: 50px;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+        text-align: center;
+    }
+
+    th {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .retour-button {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 12px 20px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+        .retour-button:hover {
+            background-color: #218838;
+        }
+</style>

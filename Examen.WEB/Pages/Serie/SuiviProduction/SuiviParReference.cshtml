@@ -1,0 +1,493 @@
+﻿@page
+@model Examen.WEB.Pages.Serie.SuiviProduction.SuiviParReferenceModel
+
+@{
+    ViewData["Title"] = "Suivi par Référence";
+}
+<!-- ✅ MODAL CHOIX DE LIGNE -->
+<div id="ligneModal" class="modal">
+    <div class="modal-content">
+        <h3>🛠 Choisissez votre ligne de travail</h3>
+        <select id="selectLigne" class="form-control">
+            @for (int i = 1; i <= 7; i++)
+            {
+                var ligne = $"L{i}";
+                <option value="@ligne">@ligne</option>
+            }
+        </select>
+        <br />
+        <button onclick="validerLigne()">✅ Valider</button>
+    </div>
+</div>
+
+<h2>📋 Suivi par Référence</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div style="color:red; font-weight:bold;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+@if (ViewData["Success"] != null)
+{
+    <div style="color:green; font-weight:bold;">
+        @ViewData["Success"]
+    </div>
+}
+<div class="mb-4">
+    <button onclick="navigateTo()" class="btn btn-warning"> Suivie horaire</button>
+</div>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa;
+        padding: 20px;
+        color: #333;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 25px;
+        padding-bottom: 8px;
+        font-size: 1.8em;
+        font-weight: 600;
+        position: relative;
+    }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: #3498db;
+        }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 20px;
+        background: white;
+    }
+
+        .table th, .table td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            transition: background-color 0.2s;
+        }
+
+        .table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        .table thead tr:first-child th:first-child {
+            border-top-left-radius: 8px;
+        }
+
+        .table thead tr:first-child th:last-child {
+            border-top-right-radius: 8px;
+        }
+
+    select, input[type="file"], input[type="time"], input[type="number"] {
+        padding: 8px 10px;
+        font-size: 0.9em;
+        border: 1px solid #d1d5db;
+        border-radius: 5px;
+        transition: border-color 0.3s;
+    }
+
+        select:focus, input[type="file"]:focus, input[type="time"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+    button {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+    .btn-warning {
+        background-color: #f39c12;
+    }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+    .btn-danger {
+        background-color: #e74c3c;
+    }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+    .import-message {
+        font-size: 0.85em;
+        margin-top: 5px;
+        display: block;
+        font-weight: 500;
+    }
+
+    a {
+        color: #3498db;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+        a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+    /* Style pour les messages */
+    [style*="color:red"], [style*="color:green"] {
+        padding: 10px 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+    }
+
+    [style*="color:red"] {
+        background-color: #fee2e2;
+        border-left: 4px solid #ef4444;
+    }
+
+    [style*="color:green"] {
+        background-color: #dcfce7;
+        border-left: 4px solid #22c55e;
+    }
+
+    /* Amélioration du select */
+    select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px;
+        padding-right: 30px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 10% auto;
+        padding: 30px;
+        border: 1px solid #888;
+        width: 400px;
+        max-width: 90%;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+</style>
+
+
+<div style="margin-top: 20px; margin-bottom: 10px;">
+    <label for="refInput"><strong>➕ Ajouter une référence :</strong></label>
+    <select id="refInput">
+        <option value="">-- Choisir une référence --</option>
+        @foreach (var feuille in Model.NomsFeuilles)
+        {
+            <option value="@feuille">@feuille</option>
+        }
+    </select>
+    <button onclick="ajouterReference()">Ajouter</button>
+    <span id="resultMessage" style="font-weight:bold; margin-left:20px;"></span>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Heure début</th>
+            <th>Heure fin</th>
+            <th>Référence</th>
+            <th>Ligne</th>
+            <th>Cartes KO</th>
+            <th>Good PCB</th>
+            <th>Produit total</th>
+            <th>Rebut</th>
+            <th>PPM Carte</th>
+            <th>PPM Composant</th>
+            <th>FPY</th>
+            <th>Date import</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.References)
+        {
+            var estImporte = item.HeureDebut != default(TimeSpan) && item.HeureFin != default(TimeSpan);
+            <tr>
+                <td>
+                    <input type="time" class="heureDebut" value="@(estImporte ? item.HeureDebut.ToString(@"hh\:mm") : "")" @(estImporte ? "readonly" : "") />
+                </td>
+                <td>
+                    <input type="time" class="heureFin" value="@(estImporte ? item.HeureFin.ToString(@"hh\:mm") : "")" @(estImporte ? "readonly" : "") />
+                </td>
+                <td>
+                    <a href="/Serie/SuiviProduction/DefautDetecter/@item.ReferanceCartes" style="color: #3498db; font-weight:bold;">
+                        @item.ReferanceCartes
+                    </a>
+                </td>
+                <td>@item.ligne</td>
+                <td>@item.CartesKO</td>
+                <td>@item.GoodPcb</td>
+                <td>@item.TotalProduit</td>
+                <td>
+                    <input type="number" class="rebutInput" min="0" style="width:60px;" value="@item.Rebut" />
+                    <button onclick="validerRebut(this)">💾</button>
+                </td>
+                <td>@item.PPM.ToString("N3")</td>
+                <td>@item.PPM_Composant.ToString("N3")</td>
+                <td>@item.FPY</td>
+                <td>@item.DateImport.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <input type="hidden" class="refCarte" value="@item.ReferanceCartes" />
+                    <input type="file" class="fichierExcel" />
+                    <button type="button" onclick="importerFichier(this)">📥 Importer</button>
+                    <button type="button" class="btn btn-danger" onclick="supprimerSuivi(@item.Id, this)">🗑 Supprimer</button>
+                    <span class="import-message"></span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const ligne = sessionStorage.getItem("ligneTravail");
+        document.getElementById("ligneModal").style.display = ligne ? "none" : "block";
+    });
+
+    function detecterShift() {
+        const now = new Date();
+        const minutes = now.getHours() * 60 + now.getMinutes();
+        if (minutes >= 6 * 60 && minutes < 14 * 60)
+            return { actuel: "Matin", precedent: "Nuit", debutPrecedent: "22:00" };
+        if (minutes >= 14 * 60 && minutes < 22 * 60)
+            return { actuel: "Après-midi", precedent: "Matin", debutPrecedent: "06:00" };
+        return { actuel: "Nuit", precedent: "Après-midi", debutPrecedent: "14:00" };
+    }
+    async function validerLigne() {
+        const ligne = document.getElementById("selectLigne").value;
+        if (!ligne) return alert("⛔ Veuillez choisir une ligne.");
+
+        sessionStorage.setItem("ligneTravail", ligne);
+
+        await fetch('/api/suiviref/set', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(ligne)
+        });
+
+        // 👇 Vérifie le shift précédent après avoir choisi la ligne
+        const shift = detecterShift();
+        const heure = shift.debutPrecedent + ":00";
+
+        try {
+            const res = await fetch(`/api/suiviref/verifier-shift-complet/${ligne}/${heure}`);
+            const data = await res.json();
+
+            if (!data.complet) {
+                alert(`⚠️ Le shift précédent (${shift.precedent}) est incomplet sur la ligne ${ligne}. Vous pouvez encore l'ajouter.`);
+            }
+        } catch {
+            console.error("Erreur lors de la vérification du shift.");
+        }
+
+        document.getElementById("ligneModal").style.display = "none";
+        location.reload();
+    }
+
+
+    async function ajouterReference() {
+        const ref = document.getElementById("refInput").value.trim();
+        const ligne = sessionStorage.getItem("ligneTravail");
+        const msg = document.getElementById("resultMessage");
+
+        if (!ref) return showMessage(msg, "⛔ Référence requise.", "red");
+
+        const shift = detecterShift();
+        const now = new Date();
+        const minutesNow = now.getHours() * 60 + now.getMinutes();
+        const debutPrecMinutes = parseInt(shift.debutPrecedent.split(":")[0]) * 60;
+
+        const isDebutShiftActuel = Math.abs(minutesNow - debutPrecMinutes - 480) < 15; // 15 min après début
+
+        if (isDebutShiftActuel) {
+            const heure = shift.debutPrecedent + ":00";
+            const res = await fetch(`/api/suiviref/verifier-shift-complet/${ligne}/${heure}`);
+            const data = await res.json();
+
+            if (!data.complet) {
+                showMessage(
+                    msg,
+                    `⚠️ Le shift précédent (${shift.precedent}) est incomplet sur la ligne ${ligne}. Vous pouvez encore l’ajouter.`,
+                    "orange"
+                );
+            }
+        }
+
+        const response = await fetch('/api/suiviref/ajouter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ referanceCartes: ref, ligne })
+        });
+
+        const result = await response.json();
+        showMessage(msg, response.ok ? result.message : result.erreur || "❌ Erreur.", response.ok ? "green" : "red");
+        if (response.ok) setTimeout(() => location.reload(), 500);
+    }
+
+    async function importerFichier(button) {
+        const row = button.closest('tr');
+        const refCarte = row.querySelector('.refCarte').value;
+        const fichier = row.querySelector('.fichierExcel').files[0];
+        const heureDebut = row.querySelector('.heureDebut').value;
+        const heureFin = row.querySelector('.heureFin').value;
+        const rebut = row.querySelector('.rebutInput').value;
+        const msg = row.querySelector('.import-message');
+        const ligne = sessionStorage.getItem("ligneTravail");
+        const shift = detecterShift();
+
+        if (!fichier || !heureDebut || !heureFin)
+            return showMessage(msg, "⛔ Données manquantes", "red");
+
+        const [hDebut, mDebut] = heureDebut.split(':').map(Number);
+        const debutMinutes = hDebut * 60 + mDebut;
+
+        const debutPrec = shift.debutPrecedent.split(':').map(Number);
+        const debutPrecMinutes = debutPrec[0] * 60 + debutPrec[1];
+        const finPrecMinutes = (debutPrecMinutes + 480) % 1440;
+
+        const estDansShiftPrecedent =
+            (debutPrecMinutes < finPrecMinutes && debutMinutes >= debutPrecMinutes && debutMinutes < finPrecMinutes) ||
+            (debutPrecMinutes > finPrecMinutes && (debutMinutes >= debutPrecMinutes || debutMinutes < finPrecMinutes));
+
+        const heure = shift.debutPrecedent + ":00";
+        const res = await fetch(`/api/suiviref/verifier-shift-complet/${ligne}/${heure}`);
+        const data = await res.json();
+
+        if (!data.complet && !estDansShiftPrecedent) {
+            return showMessage(
+                msg,
+                `⛔ Shift précédent (${shift.precedent}) incomplet sur la ligne ${ligne}. Impossible d’importer pour le shift ${shift.actuel}.`,
+                "red"
+            );
+        }
+
+        const formData = new FormData();
+        formData.append('fichierKsmart', fichier);
+        formData.append('heureDebut', heureDebut);
+        formData.append('heureFin', heureFin);
+        if (rebut) formData.append('rebut', rebut);
+
+        try {
+            showMessage(msg, "⏳ Importation...", "blue");
+            const res = await fetch(`/api/suiviref/affecter-infos/${refCarte}`, {
+                method: 'PUT',
+                body: formData,
+                credentials: 'include'
+            });
+
+            const json = await res.json();
+            showMessage(msg, res.ok ? "✅ Import réussi" : "❌ " + (json.erreur || "Erreur"), res.ok ? "green" : "red");
+            if (res.ok) setTimeout(() => location.reload(), 800);
+        } catch {
+            showMessage(msg, "❌ Erreur réseau", "red");
+        }
+    }
+
+    async function validerRebut(button) {
+        const row = button.closest('tr');
+        const refCarte = row.querySelector('.refCarte').value;
+        const rebut = row.querySelector('.rebutInput').value;
+        const msg = row.querySelector('.import-message');
+
+        if (!rebut || isNaN(rebut))
+            return showMessage(msg, "⛔ Rebut invalide", "red");
+
+        const res = await fetch(`/api/suiviref/rebut/${refCarte}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify(rebut)
+        });
+
+        const result = await res.json();
+        showMessage(msg, result.message || result.erreur, res.ok ? "green" : "red");
+    }
+
+    async function supprimerSuivi(id, btn) {
+        if (!confirm("❓ Supprimer ce suivi ?")) return;
+        const msg = btn.closest('td').querySelector('.import-message');
+        const res = await fetch(`/api/suiviref/${id}`, {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+        const result = await res.json();
+        showMessage(msg, res.ok ? result.message : result.erreur, res.ok ? "green" : "red");
+        if (res.ok) setTimeout(() => location.reload(), 500);
+    }
+
+    function showMessage(element, text, color) {
+        element.textContent = text;
+        element.style.color = color;
+    }
+</script>

@@ -1,0 +1,303 @@
+﻿@page
+@using Examen.ApplicationCore.Domain.Entite
+@model Examen.WEB.Pages.BackOfficeAdmin.GestionUtilisateurModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "ING_QUALITE")]
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Gestion des utilisateurs</title>
+    <link rel="stylesheet" href="~/css/backofficeAdmin.css" />
+    <link rel="stylesheet" href="~/css/gestionNpi.css" />
+</head>
+<body>
+    <button class="toggle-btn top-left" onclick="toggleSidebar()">☰</button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="top-header">
+            <div class="logo-header">AsteelFlash</div>
+        </div>
+        <ul class="menu">
+            <li><a asp-page="/BackOfficeAdmin/Accueil">🏠 Accueil</a></li>
+            <li><a asp-page="/BackOfficeAdmin/GestionNpi">🧩 Gestion NPI</a></li>
+            <li><a asp-page="/BackOfficeAdmin/GestionSerie">🔧 Gestion Série</a></li>
+            <li class="active"><a asp-page="/BackOfficeAdmin/GestionUtilisateur">👥 Utilisateurs</a></li>
+            <li><a asp-page="/BackOfficeAdmin/Historique">🕘 Historique</a></li>
+            <li><a asp-page="/BackOfficeAdmin/Dashboards">📊 Dashboard</a></li>
+            <li><a asp-page="/auth/Logout">🚪 Déconnexion</a></li>
+        </ul>
+    </div>
+
+    <div class="glass-panel">
+        <div class="content">
+            <div class="npi-table">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>👥 Liste des utilisateurs</h3>
+                    <button class="btn-confirm" onclick="ouvrirPopupAjout()">➕ Ajouter un utilisateur</button>
+                </div>
+
+                <input type="text" id="search-user-input"
+                       placeholder="🔍 Rechercher par nom, prénom, email ou rôle..."
+                       style="width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc;" />
+
+                <div id="contenu-utilisateur">
+                    @if (Model.Utilisateurs == null || !Model.Utilisateurs.Any())
+                    {
+                        <p style="color: red;">❌ Aucun utilisateur trouvé.</p>
+                    }
+                    else
+                    {
+                        <table class="table-npi">
+                            <thead>
+                                <tr>
+                                    <th>Matricule</th>
+                                    <th>Nom</th>
+                                    <th>Prénom</th>
+                                    <th>Email</th>
+                                    <th>Rôle</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model.Utilisateurs)
+                                {
+                                    <tr>
+                                        <td>@user.Matricule</td>
+                                        <td>@user.Nom</td>
+                                        <td>@user.Prenom</td>
+                                        <td>@user.Email</td>
+                                        <td>@user.Role</td>
+                                        <td>
+                                            <button class="btn btn-edit" onclick="ouvrirPopupModification('@user.Matricule', '@user.Nom', '@user.Prenom', '@user.Role')">✏ Modifier</button>
+                                            <button class="btn btn-delete"
+                                                    onclick="confirmerSuppression('@user.Matricule', '@user.Nom', '@user.Prenom')">
+                                                🗑 Supprimer
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modification-form" class="modal">
+        <div class="modal-content">
+            <h3>✏ Modifier l'utilisateur</h3>
+            <input type="hidden" id="edit-matricule" />
+            <label>Nom :</label><input type="text" id="edit-nom" />
+            <label>Prénom :</label><input type="text" id="edit-prenom" />
+            <label>Rôle :</label><input type="text" id="edit-role" />
+            <div class="actions">
+                <button class="btn-confirm" onclick="enregistrerModification()">✅ Enregistrer</button>
+                <button class="btn-cancel" onclick="fermerPopupModification()">❌ Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ajout-form" class="modal">
+        <div class="modal-content">
+            <h3>➕ Ajouter un utilisateur</h3>
+            <label>Matricule :</label><input id="ajout-matricule" />
+            <label>Nom :</label><input id="ajout-nom" />
+            <label>Prénom :</label><input id="ajout-prenom" />
+            <label>Email :</label><input id="ajout-email" />
+            <label>Mot de passe :</label><input id="ajout-mdp" type="password" />
+            <label>Confirmation :</label><input id="ajout-confirm" type="password" />
+            <label>Rôle :</label>
+            <select id="ajout-role">
+                <option value="TECHNICIENNE">TECHNICIENNE</option>
+                <option value="CONTROLEUR">CONTROLEUR</option>
+                <option value="ING_PROD">ING_PROD</option>
+                <option value="ING_QUALITE">ING_QUALITE</option>
+            </select>
+            <div class="actions">
+                <button class="btn-confirm" onclick="ajouterUtilisateur()">✅ Ajouter</button>
+                <button class="btn-cancel" onclick="fermerPopupAjout()">❌ Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔁 MODALE CONFIRMATION SUPPRESSION -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>❗ Confirmation</h3>
+            <p id="deleteMessage">Êtes-vous sûr de vouloir supprimer cet utilisateur ?</p>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+                <button id="confirmDeleteBtn" class="btn-confirm">✅ Supprimer</button>
+                <button onclick="fermerModaleSuppression()" class="btn-cancel">❌ Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 style="text-align: center; color: #28a745;">✅ Succès</h3>
+            <p id="successMessage" style="text-align: center;">Action réalisée avec succès</p>
+            <div style="display: flex; justify-content: center; margin-top: 15px;">
+                <button onclick="fermerSuccessModal()" class="btn-confirm">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("hidden");
+        }
+
+        function ouvrirPopupModification(m, n, p, r) {
+            document.getElementById('edit-matricule').value = m;
+            document.getElementById('edit-nom').value = n;
+            document.getElementById('edit-prenom').value = p;
+            document.getElementById('edit-role').value = r;
+            document.getElementById('modification-form').style.display = 'flex';
+        }
+
+        function fermerPopupModification() {
+            document.getElementById('modification-form').style.display = 'none';
+        }
+
+        function afficherSuccess(message) {
+            document.getElementById("successMessage").textContent = message;
+            document.getElementById("successModal").style.display = "flex";
+        }
+
+        function fermerSuccessModal() {
+            document.getElementById("successModal").style.display = "none";
+            rechercherUtilisateurs();
+        }
+
+        function enregistrerModification() {
+            const dto = {
+                nom: document.getElementById('edit-nom').value,
+                prenom: document.getElementById('edit-prenom').value,
+                role: document.getElementById('edit-role').value
+            };
+            const matricule = document.getElementById('edit-matricule').value;
+
+            fetch(`/api/user/update/${matricule}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(dto)
+            }).then(r => {
+                if (r.ok) {
+                    fermerPopupModification();
+                    afficherSuccess("✅ Utilisateur modifié avec succès.");
+                }
+            });
+        }
+
+        let matriculeToDelete = null;
+        function confirmerSuppression(matricule, nom, prenom) {
+            matriculeToDelete = matricule;
+            const msg = `Êtes-vous sûr de vouloir supprimer <b>${nom} ${prenom}</b> ?`;
+            document.getElementById("deleteMessage").innerHTML = msg;
+            document.getElementById("deleteModal").style.display = "flex";
+        }
+
+        function fermerModaleSuppression() {
+            document.getElementById("deleteModal").style.display = "none";
+            matriculeToDelete = null;
+        }
+
+        function afficherSuccess(message) {
+            document.getElementById("successMessage").textContent = message;
+            document.getElementById("successModal").style.display = "flex";
+        }
+
+        function fermerSuccessModal() {
+            document.getElementById("successModal").style.display = "none";
+            rechercherUtilisateurs();
+        }
+
+        document.getElementById("confirmDeleteBtn").addEventListener("click", function () {
+            if (matriculeToDelete) {
+                fetch(`/api/auth/delete/${matriculeToDelete}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                }).then(res => {
+                    fermerModaleSuppression();
+                    if (res.ok) afficherSuccess("✅ Utilisateur supprimé avec succès.");
+                });
+            }
+        });
+        
+
+        function ouvrirPopupAjout() {
+            document.getElementById('ajout-form').style.display = 'flex';
+        }
+
+        function fermerPopupAjout() {
+            document.getElementById('ajout-form').style.display = 'none';
+        }
+
+        async function ajouterUtilisateur() {
+            const dto = {
+                Matricule: document.getElementById("ajout-matricule").value,
+                Nom: document.getElementById("ajout-nom").value,
+                Prenom: document.getElementById("ajout-prenom").value,
+                Email: document.getElementById("ajout-email").value,
+                MotDePasse: document.getElementById("ajout-mdp").value,
+                ConfirmPassword: document.getElementById("ajout-confirm").value,
+                Role: document.getElementById("ajout-role").value
+            };
+
+            const res = await fetch('/api/auth/ajouter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(dto)
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+                fermerPopupAjout();
+                afficherSuccess("✅ Utilisateur ajouté avec succès.");
+            } else {
+                alert("❌ " + data.message);
+            }
+        }
+
+        function debounce(func, delay) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+        function rechercherUtilisateurs() {
+            const search = document.getElementById("search-user-input").value;
+            fetch(`/BackOfficeAdmin/GestionUtilisateur?searchTerm=${encodeURIComponent(search)}`, {
+                headers: { "X-Requested-With": "XMLHttpRequest" }
+            }).then(r => r.text()).then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const nouveau = doc.querySelector('#contenu-utilisateur');
+                if (nouveau) {
+                    document.querySelector('#contenu-utilisateur').innerHTML = nouveau.innerHTML;
+                }
+            });
+        }
+
+        document.getElementById("search-user-input").addEventListener("input", debounce(rechercherUtilisateurs, 300));
+
+        function debounce(func, delay) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+      
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+﻿@page
+@using Asteel.ApplicationCore.Record.Serie.Cahier_de_passasion
+@model Examen.WEB.Pages.Serie.SuiviProduction.SuiviModel
+
+@{
+    ViewData["Title"] = "Suivi Horaire";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-color: #4361ee;
+        --secondary-color: #3f37c9;
+        --success-color: #4cc9f0;
+        --danger-color: #f72585;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+        --border-radius: 8px;
+        --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    .suivi-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    #filtreDate {
+        padding: 0.5rem;
+        border-radius: var(--border-radius);
+        border: 1px solid #ccc;
+    }
+
+    #refreshBtn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius);
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+    }
+
+        #refreshBtn:hover {
+            background-color: var(--secondary-color);
+        }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .table thead th {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f3f5;
+        }
+
+    .badge-ref {
+        background-color: #e9ecef;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        margin-right: 0.3rem;
+    }
+
+    .text-muted {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    #loadingIndicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    #errorAlert {
+        color: red;
+        font-weight: bold;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="suivi-container">
+    <h2>🕒 Suivi Horaire (cycle de 1h)</h2>
+
+    <div class="controls">
+        <input type="date" id="filtreDate" />
+        <button id="refreshBtn"><i class="fas fa-sync-alt"></i> Actualiser</button>
+        <span id="lastUpdate" class="text-muted"></span>
+    </div>
+
+    <div id="loadingIndicator" class="text-center d-none">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Chargement des données...</p>
+    </div>
+
+    <div id="errorAlert" class="d-none"></div>
+
+    <div id="cyclesTableContainer" class="mt-3 d-none">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Cycle Horaire</th>
+                    <th>Date Import</th>
+                    <th>Cartes KO</th>
+                    <th>Qté Produite</th>
+                    <th>PPM</th>
+                    <th>FPY</th>
+                </tr>
+            </thead>
+            <tbody id="cyclesBody">
+                <!-- Dynamically filled -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Initialisation avec la date du jour en tenant compte du fuseau horaire
+        const today = new Date();
+        // Compensation du fuseau horaire
+        today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+        document.getElementById('filtreDate').value = today.toISOString().split('T')[0];
+
+        document.getElementById('refreshBtn').addEventListener('click', loadCycles);
+        document.getElementById('filtreDate').addEventListener('change', loadCycles);
+
+        loadCycles();
+    });
+
+    function formatDateForDisplay(dateStr) {
+        if (!dateStr) return '-';
+        try {
+            // Création de la date en tenant compte du fuseau horaire
+            const dateObj = new Date(dateStr);
+            if (isNaN(dateObj.getTime())) return '-';
+
+            // Formatage pour l'affichage
+            return dateObj.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        } catch {
+            return '-';
+        }
+    }
+
+    function formatDateForComparison(dateStr) {
+        if (!dateStr) return null;
+        try {
+            const dateObj = new Date(dateStr);
+            if (isNaN(dateObj.getTime())) return null;
+
+            // Compensation du fuseau horaire pour la comparaison
+            const offset = dateObj.getTimezoneOffset() * 60000;
+            const adjustedDate = new Date(dateObj.getTime() - offset);
+            return adjustedDate.toISOString().split('T')[0];
+        } catch {
+            return null;
+        }
+    }
+
+    async function loadCycles() {
+        const loading = document.getElementById('loadingIndicator');
+        const errorAlert = document.getElementById('errorAlert');
+        const tableContainer = document.getElementById('cyclesTableContainer');
+        const tbody = document.getElementById('cyclesBody');
+
+        loading.classList.remove('d-none');
+        errorAlert.classList.add('d-none');
+        tableContainer.classList.add('d-none');
+        tbody.innerHTML = '';
+
+        try {
+            const response = await fetch('/api/suivihoraire/cycles');
+            if (!response.ok) throw new Error('Erreur réseau');
+
+            const result = await response.json();
+            if (!result.success) throw new Error(result.erreur || 'Erreur inconnue du serveur');
+
+            const selectedDate = document.getElementById('filtreDate').value;
+            console.log("Date sélectionnée:", selectedDate);
+
+            // Filtrage avec gestion du fuseau horaire
+            const filteredData = result.data.filter(cycle => {
+                try {
+                    if (!cycle.dateImport) return false;
+
+                    const cycleDateFormatted = formatDateForComparison(cycle.dateImport);
+                    console.log("Cycle date:", cycle.dateImport, "->", cycleDateFormatted);
+
+                    return cycleDateFormatted === selectedDate;
+                } catch (err) {
+                    console.error("Erreur de traitement de date:", err);
+                    return false;
+                }
+            });
+
+            console.log("Données filtrées:", filteredData);
+            renderCycles(filteredData);
+
+            // Mise à jour de la date de dernière actualisation
+            if (result.lastUpdate) {
+                const updateDate = new Date(result.lastUpdate);
+                if (!isNaN(updateDate.getTime())) {
+                    document.getElementById('lastUpdate').textContent =
+                        `Dernière mise à jour : ${updateDate.toLocaleString('fr-FR', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}`;
+                }
+            }
+        } catch (err) {
+            console.error("Erreur:", err);
+            errorAlert.textContent = `Erreur : ${err.message}`;
+            errorAlert.classList.remove('d-none');
+        } finally {
+            loading.classList.add('d-none');
+        }
+    }
+
+    function renderCycles(cycles) {
+        const tbody = document.getElementById('cyclesBody');
+        const container = document.getElementById('cyclesTableContainer');
+        tbody.innerHTML = '';
+
+        if (!cycles || cycles.length === 0) {
+            const row = document.createElement('tr');
+            row.innerHTML = '<td colspan="7" class="text-center">Aucun cycle trouvé pour cette date.</td>';
+            tbody.appendChild(row);
+            container.classList.remove('d-none');
+            return;
+        }
+
+        // Grouper par ligne
+        const groupedByLine = cycles.reduce((acc, cycle) => {
+            const line = cycle.ligne || 'Inconnue';
+            if (!acc[line]) acc[line] = [];
+            acc[line].push(cycle);
+            return acc;
+        }, {});
+
+        // Remplir le tableau
+        Object.entries(groupedByLine).forEach(([line, lineCycles]) => {
+            // En-tête de ligne
+            const headerRow = document.createElement('tr');
+            headerRow.innerHTML = `
+                    <td colspan="7" style="font-weight:bold; background:#f0f0f0; color:#3f37c9">
+                        🛠 Ligne ${line}
+                    </td>
+                `;
+            tbody.appendChild(headerRow);
+
+            // Cycles de production
+            lineCycles.forEach((cycle, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${cycle.heure || '--:--'}</td>
+                        <td>${formatDateForDisplay(cycle.dateImport)}</td>
+                        <td>${cycle.cartesKO ?? 0}</td>
+                        <td>${cycle.produitTotal ?? 0}</td>
+                        <td>${cycle.ppm ? cycle.ppm.toFixed(2) : '0.00'}</td>
+                        <td>${cycle.fpy ? cycle.fpy.toFixed(2) + '%' : '0.00%'}</td>
+                    `;
+                tbody.appendChild(row);
+            });
+        });
+
+        container.classList.remove('d-none');
+    }
+</script>

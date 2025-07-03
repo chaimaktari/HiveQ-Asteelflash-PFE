@@ -1,0 +1,647 @@
+﻿@page "{refProduit?}"
+@model Examen.WEB.Pages.GestionNpi.DetailsProductionsModel
+@{
+    ViewData["Title"] = "Détails Process CMS";
+}
+
+<h2 style="text-align:center; margin-bottom:30px;">Détails Process CMS - @Model.RefProduit</h2>
+<a class="btn btn-secondary" href="/BackOfficeAdmin/GestionNpi">
+    ⬅ Retour à la liste NPI
+</a>
+
+
+<button onclick="generatePdf()" class="btn-secondary">📄 Télécharger PDF</button>
+
+<section>
+    <h3> VPP</h3>
+    @if (Model.ProcessDetails?.Vpp?.Count > 0)
+    {
+        <table class="table-style">
+            <thead>
+                <tr>
+                    <th>CodeArticle</th>
+                    <th>Description</th>
+                    <th>Valeur Mesure</th>
+                    <th>Test</th> <!-- 🛠️ ajout -->
+                    <th>Commentaire</th>
+                    <th>Nom</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.ProcessDetails.Vpp)
+                {
+                    <tr>
+                        <td>@v.CodeArticle</td>
+                        <td>@v.Description</td>
+                        <td>@v.Valeur_mesure</td>
+                        <td>@v.Test?.ToUpper()</td> <!-- 🛠️ ajout -->
+                        <td>@v.Commentaire</td>
+                        <td>@v.NomComplet</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>❌ Aucune donnée VPP</p>
+    }
+</section>
+
+<section>
+    <h3> Laser</h3>
+
+    @if (Model.ProcessDetails?.Laser?.Count > 0)
+    {
+        <table class="table-style">
+            <thead>
+                <tr>
+                    
+                    <th>Contenu</th>
+                    <th>Heure</th>
+                    <th>Photo</th>
+                   
+                    <th>Nom Prénom</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var laser in Model.ProcessDetails.Laser)
+                {
+                    <tr>
+                       
+                        <td>@laser.Contenue</td>
+                        <td>@laser.Horaire.ToLocalTime().ToString("g")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(laser.ImageBase64))
+                            {
+                                <img src="@laser.ImageBase64" alt="Photo Laser" />
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                       
+                        <td>@laser.NomPrenom</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>❌ Aucune donnée Laser</p>
+    }
+</section>
+
+
+<section>
+    <h3> DEK</h3>
+
+        @if (Model.ProcessDetails?.Dek != null)
+        {
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Caisson</th>
+                        <th>Réf. Crème</th>
+                        <th>Pouchoir</th>
+                        <th>Force racl. avant</th>
+                        <th>Force racl. arrière</th>
+                        <th>Vit. racl. avant</th>
+                        <th>Vit. racl. arrière</th>
+                        <th>Vit. démoulage</th>
+                      
+                        <th>Nom du TQP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.ProcessDetails.Dek.DateDek.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@Model.ProcessDetails.Dek.Caisson</td>
+                        <td>@Model.ProcessDetails.Dek.RefCreme</td>
+                        <td>@Model.ProcessDetails.Dek.Pouchoir</td>
+                        <td>@Model.ProcessDetails.Dek.Force_racle_avant</td>
+                        <td>@Model.ProcessDetails.Dek.Force_racle_arriere</td>
+                        <td>@Model.ProcessDetails.Dek.Vitesse_racle_avant</td>
+                        <td>@Model.ProcessDetails.Dek.Vitesse_racle_arrier</td>
+                        <td>@Model.ProcessDetails.Dek.Vitesse_demoulage</td>
+                       
+                        <td>@Model.ProcessDetails.Dek.NomComplet</td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>❌ Données DEK non trouvées</p>
+        }
+</section>
+
+
+<section>
+        <h3> SPI</h3>
+
+        @if (Model.ProcessDetails?.Spi != null)
+        {
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>Date/Heure</th>
+                        <th>État Carte</th>
+                        <th>Traçabilité</th>
+                        <th>Nom Complet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.ProcessDetails.Spi.heur.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(Model.ProcessDetails.Spi.Etat_Carte ? "✅ Bonne" : "❌ Mauvaise")</td>
+                        <td>@(Model.ProcessDetails.Spi.Tracabilite ? "Oui" : "Non")</td>
+                        <td>@Model.ProcessDetails.Spi.NomComplet</td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>❌ SPI non réalisé</p>
+        }
+</section>
+
+<section>
+        <h3> Machine de pose</h3>
+
+        @if (Model.ProcessDetails?.Machine != null)
+        {
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>Heure</th>
+                        <th>Traçabilité</th>
+                        <th>Matricule</th>
+                        <th>Référence</th>
+                        <th>Nom complet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.ProcessDetails.Machine.Horaire.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(Model.ProcessDetails.Machine.Tracabilite ? "Oui" : "Non")</td>
+                        <td>@Model.ProcessDetails.Machine.UserMatricule</td>
+                        <td>@Model.ProcessDetails.Machine.RefProduit</td>
+                        <td>@Model.ProcessDetails.Machine.NomComplet</td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>❌ Machine de pose non réalisée</p>
+        }
+</section>
+
+
+
+<section>
+    <h3>Four</h3>
+
+        @if (Model.ProcessDetails?.Four != null)
+        {
+            <table class="table-style">
+                <thead>
+                    <tr>
+                    <th>Profil</th>
+                        <th>Date</th>
+                        <th>Vitesse (cm/min)</th>
+                        <th>Zone 1</th>
+                        <th>Zone 2</th>
+                        <th>Zone 3</th>
+                        <th>Zone 4</th>
+                        <th>Zone 5</th>
+                        <th>Zone 6</th>
+                        <th>Zone 7</th>
+                        <th>Zone 8</th>
+                        <th>Zone 9</th>
+                        <th>Zone 10</th>
+                        <th>Nom complet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                    <td>@Model.ProcessDetails.Four.Nom_de_profil</td>
+                        <td>@Model.ProcessDetails.Four.DateFour.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@Model.ProcessDetails.Four.Vitesse</td>
+                        <td>@Model.ProcessDetails.Four.Zone1</td>
+                        <td>@Model.ProcessDetails.Four.Zone2</td>
+                        <td>@Model.ProcessDetails.Four.Zone3</td>
+                        <td>@Model.ProcessDetails.Four.Zone4</td>
+                        <td>@Model.ProcessDetails.Four.Zone5</td>
+                        <td>@Model.ProcessDetails.Four.Zone6</td>
+                        <td>@Model.ProcessDetails.Four.Zone7</td>
+                        <td>@Model.ProcessDetails.Four.Zone8</td>
+                        <td>@Model.ProcessDetails.Four.Zone9</td>
+                        <td>@Model.ProcessDetails.Four.Zone10</td>
+                        <td>@Model.ProcessDetails.Four.NomComplet</td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>❌ Passage au four non réalisé</p>
+        }
+</section>
+
+<section>
+    <h3>🧪 FAI</h3>
+
+    @if (Model.ProcessDetails?.Fai != null && Model.ProcessDetails.Fai.Any())
+    {
+        var allDefautsFai = Model.ProcessDetails.Fai
+            .SelectMany(fai => fai.Defauts.Select(defaut => new {
+                EtatCarte = fai.EtatCarte,
+                Repere = defaut.RepereTopo,
+                Defaut = defaut.Defaut,
+                Date = fai.DateFAI,
+                Nom = fai.NomComplet
+            }))
+            .ToList();
+
+        @if (allDefautsFai.Any())
+        {
+            <p>✅ @allDefautsFai.Count défaut(s) détecté(s)</p>
+
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>État Carte</th>
+                        <th>Repère</th>
+                        <th>Défaut</th>
+                        <th>Date</th>
+                        <th>Nom opérateur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ligne in allDefautsFai)
+                    {
+                        <tr>
+                            <td>@ligne.EtatCarte</td>
+                            <td>@ligne.Repere</td>
+                            <td>@ligne.Defaut</td>
+                            <td>@ligne.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@ligne.Nom</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>❌ Aucun défaut FAI détecté</p>
+        }
+    }
+    else
+    {
+        <p>❌ Aucun enregistrement FAI trouvé</p>
+    }
+</section>
+
+<section>
+    <h3>🔍 AOI</h3>
+
+    @if (Model.ProcessDetails?.Aoi != null && Model.ProcessDetails.Aoi.Any())
+    {
+        var allDefautsAoi = Model.ProcessDetails.Aoi
+        .SelectMany(aoi => aoi.Defauts.Select(defaut => new
+        {
+            Carte = aoi.Carte_model,
+            Repere = defaut.Repere_Topo,
+            Defaut = defaut.Defaut,
+            Position = defaut.Position,
+            Nom = aoi.NomComplet
+        }))
+        .ToList();
+
+        @if (allDefautsAoi.Any())
+        {
+            <p>✅ @allDefautsAoi.Count défaut(s) détecté(s)</p>
+
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>Carte</th>
+                        <th>Repère</th>
+                        <th>Défaut</th>
+                        <th>Position</th>
+                        <th>Nom opérateur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ligne in allDefautsAoi)
+                    {
+                        <tr>
+                            <td>@ligne.Carte</td>
+                            <td>@ligne.Repere</td>
+                            <td>@ligne.Defaut</td>
+                            <td>@ligne.Position</td>
+                            <td>@ligne.Nom</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+      
+    }
+    else
+    {
+        <p>❌ Aucun enregistrement AOI trouvé</p>
+    }
+</section>
+
+<section>
+    <h3> RX</h3>
+
+    @if (Model.ProcessDetails?.Rx != null && Model.ProcessDetails.Rx.Any())
+    {
+        var allDefauts = Model.ProcessDetails.Rx
+        .SelectMany(rx => rx.Defauts.Select(defaut => new
+        {
+            Etat = rx.Etat,
+            Repere = defaut.RepereTopo,
+            Defaut = defaut.Defaut,
+            Date = rx.DateRx,
+            Nom = rx.NomComplet
+        }))
+        .ToList();
+
+        <p>📌 RX : <strong>@allDefauts.Count</strong> défaut(s) au total</p>
+
+        <table class="table-style">
+            <thead>
+                <tr>
+                    <th>État</th>
+                    <th>Repère</th>
+                    <th>Défaut</th>
+                    <th>Date RX</th>
+                    <th>Nom opérateur</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ligne in allDefauts)
+                {
+                    <tr>
+                        <td>@ligne.Etat</td>
+                        <td>@ligne.Repere</td>
+                        <td>@ligne.Defaut</td>
+                        <td>@ligne.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@ligne.Nom</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>❌ Aucun défaut RX enregistré</p>
+    }
+</section>
+
+
+
+<section>
+    <h3> Validation Carte </h3>
+
+    @if (Model.ProcessDetails?.carte != null && Model.ProcessDetails.carte.Any())
+    {
+        var toutesImages = Model.ProcessDetails.carte;
+
+        <p>📌 Nombre total de photos : <strong>@toutesImages.Count</strong></p>
+
+        <table class="table-style">
+            <thead>
+                <tr>
+                    <th>RefProduit</th>
+                    <th>Image</th>
+                    <th>Date de prise</th>
+                    <th>Nom opérateur</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ligne in toutesImages)
+                {
+                    <tr>
+                        <td>@ligne.RefProduit</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(ligne.ImageBase64))
+                            {
+                                <img src="@ligne.ImageBase64" alt="photo" style="max-width:120px; border-radius:6px;" />
+                            }
+                            else
+                            {
+                                <span>❌</span>
+                            }
+                        </td>
+                        <td>@ligne.DateImage.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@ligne.NomComplet</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>❌ Aucune photo de validation enregistrée</p>
+    }
+</section>
+
+<!-- ✅ Boutons de navigation pagination par page -->
+<div class="pagination-controls">
+    <button id="prevPage">⬅ Précédent</button>
+    <button id="nextPage">Suivant ➡</button>
+</div>
+
+<!-- ✅ Styles -->
+<style>
+    .table-style {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+        .table-style th, .table-style td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table-style th {
+            background-color: #f2f2f2;
+        }
+
+    h3 {
+        margin-top: 30px;
+        color: #007bff;
+    }
+
+    section {
+        margin-bottom: 25px;
+        padding: 10px 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+    }
+
+    .btn-secondary {
+        display: inline-block;
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-bottom: 20px;
+    }
+
+        .btn-secondary:hover {
+            background-color: #555;
+        }
+
+    .virtual-page {
+        display: none;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .pagination-controls {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+        .pagination-controls button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .pagination-controls button:disabled {
+                background-color: #ccc;
+                cursor: not-allowed;
+            }
+</style>
+
+<!-- ✅ Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+    const allSections = Array.from(document.querySelectorAll("section"));
+    const container = document.createElement("div");
+    const screenHeight = window.innerHeight;
+    let currentPageIndex = 0;
+    let pages = [];
+
+    function paginateContent() {
+        let currentPage = document.createElement("div");
+        currentPage.classList.add("virtual-page");
+        let currentHeight = 0;
+
+        allSections.forEach(section => {
+            const clone = section.cloneNode(true);
+            clone.style.margin = "20px 0";
+
+            document.body.appendChild(section); // temp pour calculer la hauteur
+            const height = section.offsetHeight;
+            document.body.removeChild(section);
+
+            if (currentHeight + height > screenHeight && currentHeight > 0) {
+                container.appendChild(currentPage);
+                pages.push(currentPage);
+                currentPage = document.createElement("div");
+                currentPage.classList.add("virtual-page");
+                currentHeight = 0;
+            }
+
+            currentPage.appendChild(clone);
+            currentHeight += height;
+        });
+
+        if (currentPage.childNodes.length > 0) {
+            container.appendChild(currentPage);
+            pages.push(currentPage);
+        }
+
+        document.body.insertBefore(container, document.querySelector(".pagination-controls"));
+        showPage(0);
+    }
+
+    function showPage(index) {
+        pages.forEach((page, i) => {
+            page.style.display = i === index ? "block" : "none";
+        });
+
+        document.getElementById("prevPage").disabled = index === 0;
+        document.getElementById("nextPage").disabled = index === pages.length - 1;
+        currentPageIndex = index;
+    }
+
+    document.getElementById("prevPage").addEventListener("click", () => {
+        if (currentPageIndex > 0) showPage(--currentPageIndex);
+    });
+
+    document.getElementById("nextPage").addEventListener("click", () => {
+        if (currentPageIndex < pages.length - 1) showPage(++currentPageIndex);
+    });
+
+    window.addEventListener("load", paginateContent);
+    window.addEventListener("resize", () => location.reload());
+
+    function generatePdf() {
+        // Afficher tout le contenu (annule pagination visuelle)
+        document.querySelector('.pagination-controls').style.display = 'none';
+        document.querySelectorAll('.virtual-page').forEach(p => p.style.display = 'none');
+
+        const printable = document.createElement('div');
+        printable.id = "pdfContent";
+
+        const refProduit = "@Model.RefProduit";
+        const title = document.createElement('h2');
+        title.textContent = `Détails Process CMS - RefProduit : ${refProduit}`;
+        title.style.textAlign = "center";
+        title.style.marginBottom = "30px";
+        printable.appendChild(title);
+
+        const sections = document.querySelectorAll("section");
+        sections.forEach(s => printable.appendChild(s.cloneNode(true)));
+
+        document.body.appendChild(printable);
+
+        const opt = {
+            margin: 0.3,
+            filename: `Details_${refProduit}.pdf`,
+            image: { type: 'jpeg', quality: 1 },
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                scrollY: 0
+            },
+            jsPDF: {
+                unit: 'in',
+                format: 'a4',
+                orientation: 'landscape'
+            },
+            pagebreak: {
+                mode: ['avoid-all', 'css', 'legacy']
+            }
+        };
+
+        html2pdf().set(opt).from(printable).save().then(() => {
+            printable.remove();
+            showPage(currentPageIndex);
+            document.querySelector('.pagination-controls').style.display = 'block';
+        });
+    }
+</script>
+

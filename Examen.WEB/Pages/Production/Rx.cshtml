@@ -1,0 +1,187 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.Production.RxModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Étape RX</title>
+    <link rel="stylesheet" href="~/css/process.css" />
+    <style>
+        .container {
+            background: #fff;
+            max-width: 700px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 26px;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.2s;
+        }
+
+            select:focus, input:focus {
+                border-color: #007bff;
+                outline: none;
+                box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+            }
+
+        .defaut-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+            .defaut-row input {
+                flex: 1;
+                padding: 10px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+            }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+        }
+
+            .btn-submit:hover {
+                background-color: #0056b3;
+            }
+
+        .btn-secondary {
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+            text-decoration: none;
+            background-color: #6c757d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+            .btn-secondary:hover {
+                background-color: #555;
+            }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🧪 Étape RX - @Model.RefProduit</h2>
+
+        <form method="post">
+            <div class="form-section">
+                <label> État de la carte :</label>
+                <select asp-for="Form.Etat" onchange="onEtatChange(this.value)">
+                    <option value="true">Bonne</option>
+                    <option value="false">Mauvaise</option>
+                </select>
+            </div>
+
+            <div id="defautSection" style="display:none;" class="form-section">
+                <h4>🛠️ Liste des Défauts RX</h4>
+                <div id="listeDefauts"></div>
+                <button type="button" class="btn-action btn-submit" onclick="ajouterLigne()">➕ Ajouter un défaut</button>
+            </div>
+
+            <button type="submit" class="btn-action btn-submit">✅ Valider RX</button>
+            <a class="btn-secondary" href="/Production/Pdca?refProduit=@Model.RefProduit&etape=Rx">➕ Ajouter un PDCA</a>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="modal">
+            <div class="modal-content">
+                <h3>@Model.Message</h3>
+                <p>Redirection vers l'étape suivante...</p>
+            </div>
+        </div>
+        <script>
+            setTimeout(() => {
+                window.location.href = '/Production/Fai?refProduit=@Model.RefProduit';
+            }, 3000);
+        </script>
+    }
+
+    <script>
+        let index = 0;
+
+        function onEtatChange(value) {
+            const section = document.getElementById("defautSection");
+            section.style.display = (value === "false") ? "block" : "none";
+        }
+
+        function ajouterLigne() {
+            const div = document.createElement("div");
+            div.className = "defaut-row";
+            div.innerHTML = `
+                        <input type="text" name="Form.Defauts[${index}].RepereTopo" placeholder="Repère Topo" required />
+                        <input type="text" name="Form.Defauts[${index}].Defaut" placeholder="Défaut" required />
+                    `;
+            document.getElementById("listeDefauts").appendChild(div);
+            index++;
+        }
+    </script>
+</body>
+</html>

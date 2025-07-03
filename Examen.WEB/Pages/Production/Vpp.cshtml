@@ -1,0 +1,274 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model Examen.WEB.Pages.Production.VppModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "TECHNICIENNE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Ajout VPP</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            background: #fff;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        .required-border {
+            border: 2px solid red !important;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: block;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-size: 16px;
+        }
+
+        .modal-content button {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #ff4e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        function onModalLoad() {
+            const test = "@Model.Test?.Trim().ToLower()";
+
+            const valeurDiv = document.getElementById("valeurDiv");
+            const valeurInput = document.getElementById("valeurInput");
+            const polariteSelect = document.getElementById("polariteSelect");
+            const valeurLabel = document.getElementById("valeurLabel");
+            const commentaireInput = document.getElementById("commentaire");
+
+            valeurDiv.style.display = "block";
+            commentaireInput.classList.remove("required-border");
+
+            // Réinitialise affichage
+            valeurInput.style.display = "block";
+            polariteSelect.style.display = "none";
+
+            if (test === "ras") {
+                valeurLabel.textContent = "Aucune mesure requise :";
+                valeurInput.value = "RAS";
+                valeurInput.setAttribute("readonly", "readonly");
+                valeurInput.required = false;
+
+                commentaireInput.required = true;
+                commentaireInput.classList.add("required-border");
+
+            } else if (test === "pl") {
+                valeurLabel.textContent = "Polarité :";
+                valeurInput.value = "";
+                valeurInput.style.display = "none";
+                valeurInput.required = false;
+                valeurInput.removeAttribute("readonly");
+
+                polariteSelect.style.display = "block";
+                polariteSelect.required = true;
+
+                commentaireInput.required = false;
+
+            } else if (test === "val") {
+                valeurLabel.textContent = "Valeur :";
+                valeurInput.value = "";
+                valeurInput.removeAttribute("readonly");
+                valeurInput.required = true;
+                polariteSelect.style.display = "none";
+
+                commentaireInput.required = true;
+                commentaireInput.classList.add("required-border");
+
+            } else {
+                valeurLabel.textContent = "Valeur Mesurée :";
+                valeurInput.value = "";
+                valeurInput.removeAttribute("readonly");
+                valeurInput.required = true;
+                polariteSelect.style.display = "none";
+
+                commentaireInput.required = false;
+            }
+        }
+
+        window.onload = () => {
+            document.getElementById("RefBobine")?.focus();
+            @if (Model.ShowPopup)
+            {
+                <text>onModalLoad();</text>
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>📦 Scanner une bobine</h2>
+
+        <form method="post">
+            <label>Référence du Prototype :</label>
+            <input asp-for="RefProduit" readonly />
+
+            <label>Scannez le Part Number :</label>
+            <input asp-for="PartNumber" id="RefBobine" required />
+
+            <button type="submit">📤 Scanner</button>
+
+            <a href="/Production/Pdca?refProduit=@Model.RefProduit&etape=VPP"
+               style="display:inline-block; margin-top:10px; padding:12px; background-color:#0077cc; color:white; text-decoration:none; border-radius:6px; text-align:center; width:100%;">
+                ➕ Ajouter un PDCA
+            </a>
+        </form>
+
+        @if (Model.ShowPopup)
+        {
+            <div class="modal">
+                <div class="modal-content">
+                    <h3>✅ Bobine trouvée dans PLM</h3>
+                    <p><strong>Part Number :</strong> @Model.PartNumber</p>
+                    <p><strong>Description :</strong> @Model.Description</p>
+                    <p><strong>Test :</strong> @Model.Test?.ToUpper()</p>
+
+                    <form method="post" asp-page-handler="AjouterValeur">
+                        <input type="hidden" asp-for="RefProduit" />
+                        <input type="hidden" asp-for="PartNumber" />
+                        <input type="hidden" asp-for="Test" />
+
+                        <div id="valeurDiv">
+                            <label id="valeurLabel">Valeur Mesurée :</label>
+                            <input asp-for="Valeur" id="valeurInput" name="Valeur" />
+
+                            <select id="polariteSelect" name="Valeur" style="display:none;">
+                                <option value="">-- Choisir --</option>
+                                <option value="Oui">Oui</option>
+                                <option value="Non">Non</option>
+                            </select>
+                        </div>
+
+                        <label>Commentaire :</label>
+                        <textarea asp-for="Commentaire" id="commentaire" rows="3"></textarea>
+
+                        <button type="submit">✅ Ajouter VPP</button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="modal">
+                <div class="modal-content">
+                    <h3>@Model.Message</h3>
+                    <form method="get" asp-page="/Production/Vpp" asp-route-refProduit="@Model.RefProduit">
+                        <button type="submit">➡️ Scanner une autre bobine</button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        @if (Model.RedirectToLaser)
+        {
+            <div class="modal">
+                <div class="modal-content">
+                    <h3>✅ Toutes les bobines ont été traitées !</h3>
+                    <p>Vous allez être redirigé automatiquement vers l'étape Laser.</p>
+                </div>
+            </div>
+            <script>
+                setTimeout(() => {
+                    window.location.href = '/Production/Laser?refProduit=@Model.RefProduit';
+                }, 3000);
+            </script>
+        }
+
+        @if (!ModelState.IsValid)
+        {
+            <div style="color:red; margin-top:15px; font-weight:bold;">
+                @ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage
+            </div>
+        }
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const testType = "@Model.Test?.ToLower()";
+
+            const valeurInput = document.getElementById("valeurInput");
+            const polariteSelect = document.getElementById("polariteSelect");
+
+            if (testType === "pl") {
+                valeurInput.style.display = "none";
+                valeurInput.disabled = true;
+
+                polariteSelect.style.display = "block";
+                polariteSelect.disabled = false;
+            } else {
+                valeurInput.style.display = "block";
+                valeurInput.disabled = false;
+
+                polariteSelect.style.display = "none";
+                polariteSelect.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

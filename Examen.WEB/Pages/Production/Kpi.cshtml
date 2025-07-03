@@ -1,0 +1,513 @@
+﻿@page "{refProduit?}"
+@model KpiModel
+@{
+    ViewData["Title"] = "Indicateurs KPI - Proto";
+}
+
+<div class="page-container">
+    <header class="page-header">
+        <h1>📊 Indicateurs KPI - Proto</h1>
+        <p class="subtitle">Analyse des performances de production</p>
+    </header>
+
+    <div class="upload-container">
+        <label for="fichierInput" class="file-upload-label">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Choisir un fichier Excel</span>
+            <input type="file" name="fichier" id="fichierInput" accept=".xlsx" />
+        </label>
+    </div>
+
+    <!-- Modale -->
+    <div id="kpiModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✅ Données extraites avec succès</h3>
+                <span class="close-icon" onclick="fermerModale()">×</span>
+            </div>
+            <div class="modal-body" id="kpiResultat">
+                <p>Les données ont été importées correctement.</p>
+                <div class="data-preview">
+                    <div class="data-item">
+                        <span class="data-label">Cartes produites:</span>
+                        <span class="data-value" id="modal-produites">0</span>
+                    </div>
+                   
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnSave" class="btn btn-success">
+                    <span class="btn-icon">💾</span>
+                    Sauvegarder
+                </button>
+                <button onclick="fermerModale()" class="btn btn-secondary">
+                    <span class="btn-icon">←</span>
+                    Retour
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kpi-container" id="tablesSection">
+        @foreach (var titre in new[] { "AOI", "SPI" })
+        {
+            <div class="kpi-section">
+                <div class="section-header">
+                    <h3 class="kpi-title">@titre</h3>
+                    <div class="kpi-badge" id="status-@titre">En attente de données</div>
+                </div>
+                <table class="kpi-table" id="kpiTable-@titre">
+                    <thead>
+                        <tr>
+                            <th>Cartes produites</th>
+                            <th>Cartes contrôlées</th>
+                            <th>Cartes en défaut</th>
+                            <th>PPM composant</th>
+                            <th>PPM</th>
+                            <th>FPY</th>
+                            <th>Yield</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="produites-@titre" class="data-cell">-</td>
+                            <td id="controlees-@titre" class="data-cell">-</td>
+                            <td id="defaut-@titre" class="data-cell warning">-</td>
+                            <td id="composant-@titre" class="data-cell">-</td>
+                            <td id="ppm-@titre" class="data-cell highlight">-</td>
+                            <td id="fpy-@titre" class="data-cell highlight">-</td>
+                            <td id="yield-@titre" class="data-cell highlight">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="kpi-footer">
+                    <span class="timestamp" id="timestamp-@titre">Dernière mise à jour: -</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-color: #4361ee;
+        --secondary-color: #3f37c9;
+        --success-color: #4cc9f0;
+        --warning-color: #f8961e;
+        --danger-color: #f94144;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+        --border-radius: 8px;
+        --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .page-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .upload-container {
+        display: flex;
+        justify-content: center;
+        margin: 2rem 0;
+    }
+
+    .file-upload-label {
+        display: inline-flex;
+        align-items: center;
+        padding: 1rem 2rem;
+        background-color: white;
+        border: 2px dashed var(--primary-color);
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--box-shadow);
+    }
+
+    .file-upload-label:hover {
+        background-color: #f0f4ff;
+        transform: translateY(-2px);
+    }
+
+    .upload-icon {
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        color: var(--primary-color);
+    }
+
+    .upload-text {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    #fichierInput {
+        display: none;
+    }
+
+    .kpi-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .kpi-section {
+        background: white;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+    }
+
+    .kpi-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    .kpi-title {
+        margin: 0;
+        font-size: 1.3rem;
+    }
+
+    .kpi-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .kpi-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .kpi-table th {
+        background-color: #f8f9fa;
+        color: var(--dark-color);
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .kpi-table td {
+        padding: 1rem;
+        text-align: center;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .data-cell {
+        font-weight: 500;
+    }
+
+    .highlight {
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    .warning {
+        color: var(--warning-color);
+    }
+
+    .kpi-footer {
+        padding: 0.8rem 1.5rem;
+        background-color: #f8f9fa;
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-align: right;
+    }
+
+    /* Styles pour la modale */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+        background: #fff;
+        border-radius: var(--border-radius);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 450px;
+        overflow: hidden;
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @@keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .close-icon {
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .close-icon:hover {
+        color: var(--danger-color);
+        transform: scale(1.1);
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .data-preview {
+        margin-top: 1rem;
+        background: #f8f9fa;
+        border-radius: var(--border-radius);
+        padding: 1rem;
+    }
+
+    .data-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.8rem;
+    }
+
+    .data-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .data-label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .data-value {
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        padding: 1rem 1.5rem;
+        background-color: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        gap: 1rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.7rem 1.5rem;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .btn-icon {
+        margin-right: 0.5rem;
+    }
+
+    .btn-success {
+        background-color: var(--success-color);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #3aa8d8;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .kpi-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .modal-content {
+            width: 90%;
+        }
+        
+        .modal-footer {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    document.getElementById("fichierInput").addEventListener("change", async function () {
+        const fichier = this.files[0];
+        if (!fichier) return;
+
+        // Afficher un indicateur de chargement
+        const uploadLabel = document.querySelector('.file-upload-label');
+        uploadLabel.innerHTML = '<span class="upload-icon">⏳</span> <span class="upload-text">Traitement en cours...</span>';
+
+        const formData = new FormData();
+        formData.append("fichier", fichier);
+
+        // Récupère refProduit depuis l'URL
+        const urlParts = window.location.pathname.split("/");
+        const refProduit = urlParts[urlParts.length - 1] || "AUTO";
+
+        try {
+            const response = await fetch(`/api/kpi/upload/${refProduit}`, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Erreur serveur");
+            }
+
+            // Mettre à jour l'interface
+            updateUI(data);
+            
+            // Afficher la modale
+            document.getElementById("kpiModal").style.display = "flex";
+            
+            // Réinitialiser le bouton d'upload
+            uploadLabel.innerHTML = '<span class="upload-icon">📤</span> <span class="upload-text">Fichier traité - ' + fichier.name + '</span>';
+            
+        } catch (error) {
+            alert("❌ Erreur: " + error.message);
+            uploadLabel.innerHTML = '<span class="upload-icon">📤</span> <span class="upload-text">Choisir un fichier Excel</span>';
+        }
+    });
+
+    function updateUI(data) {
+        const now = new Date();
+        const timestamp = now.toLocaleString();
+        
+        // Remplir AOI et SPI avec les mêmes données
+        const champs = {
+            "produites": data.cartesProduites,
+            "controlees": data.cartesControlees,
+            "defaut": data.cartesEnDefaut,
+            "composant": data.ppmComposant,
+            "ppm": data.ppm,
+            "fpy": data.fpy + "%",
+            "yield": data.yield + "%"
+        };
+
+        ["AOI", "SPI"].forEach(type => {
+            for (const [suffix, valeur] of Object.entries(champs)) {
+                const cell = document.getElementById(`${suffix}-${type}`);
+                if (cell) cell.textContent = valeur;
+            }
+            
+            // Mettre à jour le statut
+            document.getElementById(`status-${type}`).textContent = "À jour";
+            document.getElementById(`status-${type}`).style.backgroundColor = "rgba(76, 201, 240, 0.2)";
+            document.getElementById(`status-${type}`).style.color = "var(--success-color)";
+            
+            // Mettre à jour le timestamp
+            document.getElementById(`timestamp-${type}`).textContent = `Dernière mise à jour: ${timestamp}`;
+        });
+
+        // Mettre à jour la modale
+        document.getElementById("modal-produites").textContent = data.cartesProduites;
+     
+    }
+
+    document.getElementById("btnSave").addEventListener("click", async function () {
+        // Ajouter un effet de chargement
+        const btn = this;
+        btn.innerHTML = '<span class="btn-icon">⏳</span> Sauvegarde en cours...';
+        btn.disabled = true;
+        
+        // Simuler une sauvegarde (remplacer par un appel API réel)
+        setTimeout(() => {
+            alert("💾 Données sauvegardées avec succès !");
+            btn.innerHTML = '<span class="btn-icon">💾</span> Sauvegarder';
+            btn.disabled = false;
+            fermerModale();
+        }, 1500);
+    });
+
+    function fermerModale() {
+        document.getElementById("kpiModal").style.display = "none";
+    }
+</script>

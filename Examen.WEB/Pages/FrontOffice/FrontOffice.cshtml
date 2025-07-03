@@ -1,0 +1,110 @@
+﻿@page
+@model Examen.WEB.Pages.FrontOfficeModel
+@using Microsoft.AspNetCore.Authorization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "ADMIN,ING_QUALITE")]
+
+@functions {
+    public string? Nom => User?.FindFirst("Nom")?.Value;
+    public string? Prenom => User?.FindFirst("Prenom")?.Value;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>FrontOffice - AsteelFlash</title>
+    <link rel="stylesheet" href="~/css/auth.css" />
+    <style>
+        body {
+            background: #f2f2f2;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .wrapper {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 520px;
+        }
+
+        .logo {
+            width: 150px;
+            margin-bottom: 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+            .header span {
+                font-weight: bold;
+                color: #333;
+            }
+
+            .header form button {
+                padding: 6px 14px;
+                background: #ff4e50;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+        .btn-group a {
+            display: block;
+            margin: 15px 0;
+            padding: 16px;
+            border-radius: 6px;
+            background: linear-gradient(to right, #ff4e50, #ff6e7f);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .btn-group a:hover {
+                opacity: 0.9;
+            }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <img src="~/images/asteelflash-logo.png" alt="Logo AsteelFlash" class="logo" />
+
+        <div class="header">
+            <span>Connecté : @Nom @Prenom</span>
+            <form method="post" asp-page="/Auth/Logout">
+                <button type="submit">Déconnexion</button>
+            </form>
+        </div>
+
+        <h2>Espace Qualité</h2>
+
+        <div class="btn-group">
+            <a href="/proto/addProto">➕ Ajouter un prototype</a>
+            <a href="/proto/ValidationProto">✅ Valider le prototype</a>
+            <a href="/proto/historiqueProto">📋 Historique des prototypes</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
+<script>
+    document.getElementById('btnBackoffice').addEventListener('click', function () {
+        window.location.href = '/BackOfficeAdmin/Accueil';
+    });
+</script>
