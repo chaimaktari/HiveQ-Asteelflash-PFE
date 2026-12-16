@@ -19,7 +19,6 @@ A web platform that replaces paper-based tracking on SMT (CMS) production lines 
 
 </div>
 
-> 📄 This repository contains the **August 2025 version** of the application — Sprints 1 to 3 complete (prototypes, SMT steps, PDCA, series tracking, PPM / FPY / scrap score cards, flash audits, product management, dashboard). The AI assistant and Power BI reporting from Sprint 4 are documented below from the project report.
 
 ---
 
