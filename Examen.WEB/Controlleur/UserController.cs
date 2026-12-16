@@ -1,6 +1,7 @@
 ﻿using Asteel.ApplicationCore.Interfaces.IAuthentication;
 using Asteel.ApplicationCore.Record.AuthentificationRecord;
 using Asteel.ApplicationCore.Record.Presence;
+using Asteel.ApplicationCore.Record.Proto;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,10 +18,7 @@ public class UserController : ControllerBase
         _userService = userService;
     }
 
-    // ✅ PUT api/user/update[HttpPut("update/{matricule}")]
     [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
-
-    //[Authorize(Roles = "ADMIN")]
     [HttpPut("update/{matricule}")]
     public async Task<IActionResult> UpdateUser(int matricule, [FromBody] UpdateUserDto dto)
 
@@ -66,7 +64,9 @@ public class UserController : ControllerBase
             u.Nom,
             u.Prenom,
             u.Email,
-            u.Role
+            u.Role,
+            statut = u.StatutAffectationPourProto?.ToString() ?? "EN_ATTENTE"
+
         }));
     }
     [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
@@ -79,6 +79,22 @@ public class UserController : ControllerBase
         var success = await _userService.AjouterListeAsync(absences);
 
         return success ? Ok("✅ Enregistrement réussi.") : StatusCode(500, "❌ Erreur serveur.");
+    }
+    [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+    [HttpPut("accepter")]
+    public async Task<IActionResult> Accepter([FromBody] AffectationDto dto)
+    {
+        var result = await _userService.AccepterAffectationAsync(dto.Matricule, dto.RefProduit);
+        return result ? Ok() : BadRequest("Affectation introuvable ou déjà traitée.");
+    }
+
+
+    [Authorize(AuthenticationSchemes = "Bearer,Cookies")]
+    [HttpPut("refuser")]
+    public async Task<IActionResult> Refuser([FromBody] AffectationDto dto)
+    {
+        var result = await _userService.RefuserAffectationAsync(dto.RefProduit, dto.Matricule);
+        return result ? Ok() : BadRequest("Affectation introuvable ou déjà traitée.");
     }
 
 

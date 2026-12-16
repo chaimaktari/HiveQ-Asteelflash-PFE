@@ -18,6 +18,6 @@ namespace Asteel.ApplicationCore.Domain.Entite
         public int? UserMatricule { get; set; }
         public User? User { get; set; }
 
-
+     
     }
 }

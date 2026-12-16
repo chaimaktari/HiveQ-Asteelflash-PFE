@@ -1,4 +1,5 @@
 ﻿using Asteel.ApplicationCore.Domain.Entite;
+using Asteel.ApplicationCore.Record.Derogation;
 
 
 namespace Asteel.ApplicationCore.IRepository
@@ -11,5 +12,7 @@ namespace Asteel.ApplicationCore.IRepository
         Task<Derogation?> ObtenirParIdAsync(int DerogationReference);
         Task MettreAJourAsync(Derogation derogation);
         Task SupprimerAsync(int DerogationReference);
-    }
+        //pr details
+        Task<List<Derogation>> ObtenirParRefAsync(string refProduit);
+       }
 }

@@ -3,7 +3,6 @@ using Asteel.ApplicationCore.Interfaces;
 using Asteel.ApplicationCore.Interfaces.IProto;
 using Asteel.ApplicationCore.IRepository;
 using Asteel.ApplicationCore.Record.Proto;
-using Asteel.ApplicationCore.Record.Serie.avis_de_modif;
 using Microsoft.FSharp.Core;
 
 namespace Asteel.ApplicationCore.Services.ProtoService

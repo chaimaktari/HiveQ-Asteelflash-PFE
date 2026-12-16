@@ -19,6 +19,22 @@ public class PdcaService : IPdcaService
         _userRepo = userRepo;
         _emailSender = emailSender;
     }
+    //pr changer etat pdca
+    public async Task<bool> ModifierEtatResolutionAsync(int id, bool estResolue)
+    {
+        var pdca = await _pdcaRepo.GetByIdAsync(id);
+        if (pdca == null) return false;
+
+        pdca.EstResolue = estResolue;
+        await _pdcaRepo.UpdatePdcaAsync(pdca);
+        return true;
+    }
+    public async Task<Pdca?> GetByIdAsync(int id)
+    {
+        return await _pdcaRepo.GetByIdAsync(id);
+    }
+
+    //
 
     public async Task AjouterPdcaAsync(AddPdcaDto dto, int userMatricule)
     {

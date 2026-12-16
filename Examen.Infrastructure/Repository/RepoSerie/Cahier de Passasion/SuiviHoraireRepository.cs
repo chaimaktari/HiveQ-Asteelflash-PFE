@@ -5,7 +5,6 @@ using Asteel.ApplicationCore.Record.Serie.Cahier_de_passasion;
 using Asteel.ApplicationCore.Record.Serie.historique;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Linq;
 namespace Examen.Infrastructure.Repository.RepoSerie.Cahier_de_Passasion
 {
     public class SuiviHoraireRepository : ISuiviHoraireRepository
@@ -92,6 +91,7 @@ namespace Examen.Infrastructure.Repository.RepoSerie.Cahier_de_Passasion
                 .Include(x => x.SuiviParReference)
                 .ToListAsync();
         }
+
         public async Task<List<SuiviHoraireWithUserDto>> GetAllHorairesAsync()
         {
             _logger.LogInformation("Début de GetAllHorairesAsync");
@@ -133,6 +133,7 @@ namespace Examen.Infrastructure.Repository.RepoSerie.Cahier_de_Passasion
                     HeureFin = s.HeureFin,
                     Quantite = s.Quantite,
                     Defauts = s.Defauts,
+
                     PPM = s.PPM,
                     PPMCarte = s.PPMCarte,
                     FPY = s.FPY,
@@ -220,7 +221,7 @@ namespace Examen.Infrastructure.Repository.RepoSerie.Cahier_de_Passasion
                         HeureFin = heureFin,
                         Quantite = cycle.ProduitTotal,
                         Defauts = cycle.CartesKO,
-                        
+                        GoodPcb = cycle.GoodPcb,
                         // SuiviParReferenceId = null (si non applicable)
                     });
                 }

@@ -37,20 +37,17 @@ namespace Asteel.ApplicationCore.Services.ProtoService
                     }
                     else
                     {
-                        // Vérifie l’heure toutes les 30 secondes
                         await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
                     }
                 }
                 catch (TaskCanceledException)
                 {
-                    // Annulation normale → on sort de la boucle
                     break;
                 }
                 catch (Exception ex)
                 {
-                    // Log l’erreur sans arrêter le service
                     Console.WriteLine($"❌ Erreur dans PdcaReminderService : {ex.Message}");
-                    // Petite pause avant de reprendre pour éviter la boucle infinie rapide
+                  
                     await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
                 }
             }

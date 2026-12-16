@@ -4,6 +4,8 @@ using Asteel.ApplicationCore.Domain.Entite.serie;
 using Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion;
 using Examen.ApplicationCore.Domain.Entite;
 using Microsoft.EntityFrameworkCore;
+using Asteel.ApplicationCore.Entities;
+using Asteel.ApplicationCore.Domain.Entite.ScoreCard;
 
 namespace Examen.Infrastructure
 {
@@ -40,14 +42,27 @@ namespace Examen.Infrastructure
         public DbSet<DefautDetecteSerie> DefautsDetectesSerie { get; set; }
         public DbSet<DerogationSerie> DerogationsSerie { get; set; }
 
+        public DbSet<AuditFlash> AuditFlashs { get; set; }
+        public DbSet <ActionCorrectiveAudit> actionCorrectiveAudits { get; set; }
         public DbSet<KPI> KPIs { get; set; }
+        
+       public DbSet<TopDefauts> topDefauts { get; set; }
+        public  DbSet<CalculePpm> calculePpms { get; set; }
+        
+        public DbSet<CalculePpmGlobal> CalculePpmGlobals { get; set; }
+        
+        public DbSet<FpyMensuel> fpyMensuels { get; set; }
+        public DbSet<RebutAnnuel> rebutAnnuels { get; set; }
+        public DbSet<BilanAuditFlash> bilanAuditFlashs { get; set; }
 
-        // Si nécessaire, configurez ici votre modèle d'entité
+        public DbSet<GestionProduits> GestionProduits { get; set; }
+        public DbSet<ReferenceAssociee> ReferenceAssociees { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // 🔵 Clé primaire User
+       
             modelBuilder.Entity<User>(entity =>
             {
                 entity.HasKey(u => u.Matricule);
@@ -55,24 +70,28 @@ namespace Examen.Infrastructure
                 entity.Property(u => u.Role).HasConversion<string>();
             });
 
-            // 🔵 Relation one-to-many : User → Protos (créateur)
+           
             modelBuilder.Entity<Proto>()
                 .HasOne(p => p.User)
                 .WithMany(u => u.Protos)
                 .HasForeignKey(p => p.UserMatricule)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // 🔵 Relation many-to-many : Proto ⇄ Utilisateurs affectés
+          
             modelBuilder.Entity<Proto>()
                 .HasMany(p => p.UtilisateursAffectes)
                 .WithMany(u => u.ProtosAffectes)
                 .UsingEntity(j => j.ToTable("ProtoUserAffectation"));
-        
+
+            modelBuilder.Entity<Absence>()
+        .Property(a => a.Statut)
+        .HasConversion<string>(); 
 
 
 
+
+        }
     }
-}
 }
 
 

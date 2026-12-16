@@ -15,6 +15,9 @@ namespace Asteel.ApplicationCore.Interfaces.IProto
         Task<int> CountByRefProduitAsync(string refProduit);
         //count par proto et etapes
         Task<int> CountByRefProduitAndEtapeAsync(string refProduit, string etape);
+        //pr changer etat du pdca
+        Task<bool> ModifierEtatResolutionAsync(int id, bool estResolue);
+        Task<Pdca?> GetByIdAsync(int id);
 
 
     }

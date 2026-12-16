@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Threading.Tasks;
 
 namespace Examen.WEB.Pages.Auth
 {
@@ -17,8 +16,7 @@ namespace Examen.WEB.Pages.Auth
 
         public IActionResult OnGet()
         {
-            // Juste une redirection vers login avec un message si on arrive ici par GET (rare)
-            if (TempData.ContainsKey("LogoutMessage"))
+             if (TempData.ContainsKey("LogoutMessage"))
             {
                 return Page();
             }

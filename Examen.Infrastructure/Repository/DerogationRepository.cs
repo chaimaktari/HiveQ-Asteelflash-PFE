@@ -1,5 +1,6 @@
 ﻿using Asteel.ApplicationCore.Domain.Entite;
 using Asteel.ApplicationCore.IRepository;
+using Asteel.ApplicationCore.Record.Derogation;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -24,8 +25,20 @@ namespace Examen.Infrastructure.Repository
         {
             return await _context.Derogations
                 .Where(d => d.RefProduit == refProduit)
+                 .Include(d => d.User)
                 .ToListAsync();
         }
+        public async Task<List<Derogation>> ObtenirParRefAsync(string refProduit)
+        {
+            return await _context.Derogations
+                .Where(d => d.RefProduit == refProduit)
+                .Include(d => d.User) // pour avoir les infos de l'utilisateur (Nom, Prénom)
+                .ToListAsync();
+        }
+
+       
+
+
 
         public async Task<List<Derogation>> ObtenirParEtapeAsync(string refProduit, string etape)
         {

@@ -15,7 +15,10 @@ namespace Asteel.ApplicationCore.Interfaces.IAuthentication
         Task<List<UserResponsableDto>> GetIngenieursAsync();
         Task<List<User>> GetUtilisateursAffectesAsync(string refProduit);
         Task<bool> AjouterListeAsync(List<AddAbsenceDto> absences);
-
+        Task<bool> RefuserAffectationAsync(string refProduit, int matricule);
+        Task<bool> AccepterAffectationAsync(int matricule, string refProduit);
+        Task<string?> GetNomByMatriculeAsync(int matricule);
+       
     }
 
 }

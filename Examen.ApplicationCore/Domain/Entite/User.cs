@@ -37,15 +37,14 @@ namespace Examen.ApplicationCore.Domain.Entite
 
         public ICollection<Absence>? Absences { get; set; }
 
-
-        // Prototypes créés par l'utilisateur
         public ICollection<Proto> Protos { get; set; } = new List<Proto>();
 
-        // Prototypes où l'utilisateur est affecté
         public ICollection<Proto> ProtosAffectes { get; set; } = new List<Proto>();
-
-
-        //public ICollection<Proto> Protos { get; set; }
         public ICollection<Vpp>? Vpps { get; set; }
+        [NotMapped]
+        public StatutAffectation? StatutAffectationPourProto { get; set; } // juste pour l'affichage
+        [NotMapped]
+        public string? NomExterneAffectation { get; set; }
+
     }
 }

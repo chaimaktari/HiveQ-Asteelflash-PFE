@@ -5,7 +5,7 @@ namespace Asteel.ApplicationCore.Record.Serie.historique
     public record SuiviReferenceWithUserDto
     {
         public int Id { get; set; }
-        public string ReferanceCartes { get; set; } 
+        public string? ReferanceCartes { get; set; } 
         public DateTime DateImport { get; set; }
         public int Matricule { get; set; }  // Changer de MatriculeUtilisateur à Matricule
          public string NomComplet { get; set; }

@@ -22,8 +22,25 @@ namespace Examen.WEB.Controllers
             _userService = userService;
         }
 
-        // 🔵 Ajouter un PDCA
-    //    [Authorize]
+        //  Modifier uniquement l'état de résolution (réservé à l'ADMIN)
+        [Authorize(Roles = "ADMIN,ING_QUALITE")]
+        [HttpPut("changer-etat/{id}")]
+        public async Task<IActionResult> ChangerEtatPdca(int id, [FromBody] bool estResolue)
+        {
+            var pdca = await _pdcaService.GetByIdAsync(id);
+            if (pdca == null)
+                return NotFound(new { success = false, message = "❌ PDCA introuvable." });
+
+            var success = await _pdcaService.ModifierEtatResolutionAsync(id, estResolue);
+            if (!success)
+                return BadRequest(new { success = false, message = "❌ Mise à jour échouée." });
+
+            return Ok(new { success = true, message = "✅ État du PDCA mis à jour." });
+        }
+
+
+        //  Ajouter un PDCA
+        //    [Authorize]
         [HttpPost("ajouter")]
         public async Task<IActionResult> AjouterPdca([FromBody] AddPdcaDto dto)
         {

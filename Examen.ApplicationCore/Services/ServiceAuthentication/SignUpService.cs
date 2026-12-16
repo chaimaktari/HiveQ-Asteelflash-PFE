@@ -19,8 +19,7 @@ public class SignUpService : ISignUpService
 
 
     public async Task<bool> SignUpAsync(SignUpDto dto)
-    {
-        // Vérifier si le matricule est déjà utilisé
+    { 
         var existingUser = await _userRepository.GetByMatriculeAsync(dto.Matricule);
         if (existingUser != null)
         {
@@ -28,17 +27,14 @@ public class SignUpService : ISignUpService
             throw new InvalidOperationException("Ce matricule est déjà utilisé.");
         }
 
-        // Vérifier la correspondance des mots de passe
         if (dto.MotDePasse != dto.ConfirmPassword)
         {
             _logger.LogWarning($"Mots de passe non correspondants pour le matricule : {dto.Matricule}");
             throw new InvalidOperationException("Les mots de passe ne correspondent pas.");
         }
 
-        // Hachage du mot de passe
         var hashedPassword = HashPassword(dto.MotDePasse);
 
-        // Création de l'utilisateur
         var newUser = new User
         {
             Nom = dto.Nom,
@@ -49,7 +45,6 @@ public class SignUpService : ISignUpService
             Role = dto.Role
         };
 
-        // Sauvegarde en base de données
         try
         {
             await _userRepository.AddAsync(newUser);
@@ -67,22 +62,18 @@ public class SignUpService : ISignUpService
     //par admin
     public async Task<bool> SignUpByUserAsync(SignUpDto dto, ClaimsPrincipal userPrincipal)
     {
-        // ✅ Vérifier le rôle via les claims
         var role = userPrincipal.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
 
         if (role != "ADMIN" && (role == null || !role.StartsWith("ING")))
             throw new UnauthorizedAccessException("Seuls les ADMIN ou INGÉNIEURS peuvent ajouter un utilisateur.");
 
-        // ✅ Vérifier si le matricule à ajouter existe déjà
         var existingUser = await _userRepository.GetByMatriculeAsync(dto.Matricule);
         if (existingUser != null)
             throw new InvalidOperationException("Ce matricule est déjà utilisé.");
 
-        // ✅ Vérifier mot de passe
         if (dto.MotDePasse != dto.ConfirmPassword)
             throw new InvalidOperationException("Les mots de passe ne correspondent pas.");
 
-        // ✅ Créer le nouvel utilisateur
         var newUser = new User
         {
             Matricule = dto.Matricule,
@@ -104,10 +95,7 @@ public class SignUpService : ISignUpService
             _logger.LogError($"Erreur ajout utilisateur : {ex.Message}");
             throw new InvalidOperationException("Une erreur est survenue lors de l'ajout de l'utilisateur.");
         }
-    }
-
-
-
+    } 
 
     private string HashPassword(string password)
     {

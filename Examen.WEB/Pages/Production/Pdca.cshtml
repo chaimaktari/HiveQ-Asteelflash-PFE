@@ -8,9 +8,29 @@
     <meta charset="utf-8" />
     <title>Déclaration PDCA</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <style>
         body {
             font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 15px;
+            color: #003366;
         }
 
         .container {
@@ -83,20 +103,23 @@
     </style>
 </head>
 <body>
-    <h1 style="text-align:center;">Problème - PDCA</h1>
+    <nav class="navbar">
+        <button class="back-button" onclick="window.history.back()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1 style="margin: 0; font-size: 1.5rem;">Problème - PDCA</h1>
+    </nav>
 
     <div class="container">
         <form id="pdcaForm">
             <label>Référence Produit :</label>
             <input type="text" id="refProduit" name="refProduit" value="@Model.RefProduit" readonly />
 
-
             <label>Problème :</label>
             <textarea id="probleme" name="probleme" rows="4" required></textarea>
 
             <label>Cause :</label>
-            <textarea id="cause" name="cause" rows="3" required></textarea> <!-- ✅ FIXED name -->
-
+            <textarea id="cause" name="cause" rows="3" required></textarea>
 
             <label>Action Corrective :</label>
             <textarea id="action" name="action" rows="3" required></textarea>
@@ -113,7 +136,7 @@
         </form>
     </div>
 
-    <!-- ✅ MODALE DE SUCCÈS -->
+    <!-- MODALE DE SUCCÈS -->
     <div class="modal" id="successModal">
         <div class="modal-content">
             <h3>✅ Problème PDCA ajouté avec succès !</h3>

@@ -15,6 +15,14 @@ namespace Examen.WEB.Pages.Production
             _httpClientFactory = httpClientFactory;
         }
 
+        public IActionResult OnGet()
+        {
+            if (string.IsNullOrEmpty(RefProduit))
+                return NotFound("Référence produit manquante");
+
+            return Page();
+        }
+
         [BindProperty]
         public List<AddDefautDetecteDto> Defauts { get; set; } = new();
 

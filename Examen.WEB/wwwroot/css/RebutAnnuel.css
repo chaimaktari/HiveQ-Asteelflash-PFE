@@ -1,0 +1,470 @@
+﻿/* ===== RESET ET STYLES DE BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    color: #2d3748;
+    background-color: #f7fafc;
+    padding: 20px;
+    padding-top: 70px;
+    transition: all 0.3s ease;
+}
+
+/* ===== HEADER MODERNE ===== */
+.modern-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+
+    .nav-links a {
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+    }
+
+/* Toggle mode */
+.theme-toggle {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .theme-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+    }
+
+/* ===== TITRE AVEC EFFET MODERNE ===== */
+h3 {
+    margin: 25px 0;
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(44, 62, 80, 0.1);
+}
+
+/* ===== CONTENEUR DU TABLEAU ===== */
+.table-container {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+    background: white;
+    margin-top: 70px;
+}
+
+/* ===== STYLES DU TABLEAU ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+    /* En-tête amélioré */
+    .table thead tr {
+        background: linear-gradient(135deg, #3a4f6a, #4a6491);
+        color: white;
+        height: 50px;
+    }
+
+    .table th {
+        padding: 15px;
+        text-align: center;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        position: relative;
+    }
+
+        /* Séparateurs d'en-tête plus visibles */
+        .table th:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+    /* Cellules avec espacement amélioré */
+    .table td {
+        padding: 14px 15px;
+        text-align: center;
+        border-bottom: 1px solid #edf2f7;
+        transition: all 0.2s ease;
+    }
+
+    /* Effet de survol plus prononcé */
+    .table tbody tr:hover {
+        background: #f8fafc !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+/* ===== CELLULES ÉDITABLES ===== */
+.editable {
+    position: relative;
+    font-weight: 500;
+    color: #2b6cb0;
+    background-color: rgba(66, 153, 225, 0.05) !important;
+    cursor: pointer;
+}
+
+    .editable:hover {
+        background-color: rgba(66, 153, 225, 0.1) !important;
+    }
+
+    /* Icône d'édition plus visible */
+    .editable::after {
+        content: "✎";
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        font-size: 0.75em;
+        opacity: 0.6;
+        transition: all 0.2s;
+    }
+
+    .editable:hover::after {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+/* ===== ÉTAT ENREGISTRÉ ===== */
+.saved-state {
+    color: #2f855a;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: rgba(72, 187, 120, 0.1);
+}
+
+    .saved-state::before {
+        content: "✓";
+        font-weight: bold;
+    }
+
+/* ===== CELLULE OBJECTIF ===== */
+.objectif-cell {
+    color: #0f766e;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-left: 3px solid #0d9488;
+}
+
+/* ===== BOUTONS REDESSINÉS ===== */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+}
+
+.btn-success {
+    background: #38a169;
+    color: white;
+}
+
+    .btn-success:hover {
+        background: #2f855a;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(56, 161, 105, 0.2);
+    }
+
+.btn-primary {
+    background: #3182ce;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #2c5282;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(49, 130, 206, 0.2);
+    }
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    color: #64748b;
+}
+
+    .btn-outline-secondary:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+    }
+
+/* ===== INPUTS PLUS MODERNES ===== */
+.form-control,
+.form-control-inline {
+    width: 110px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.2s;
+    background-color: #f8fafc;
+}
+
+    .form-control:focus,
+    .form-control-inline:focus {
+        border-color: #63b3ed;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.3);
+        background-color: white;
+    }
+
+/* ===== SEMAINE ACTUELLE ===== */
+.current-week {
+    position: relative;
+    background: #ebf8ff !important;
+    box-shadow: inset 0 0 0 2px #4299e1;
+}
+
+/* ===== MODE SOMBRE ===== */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+    color: #e2e8f0 !important;
+}
+
+    body.dark-mode .modern-header {
+        background: rgba(30, 41, 59, 0.95);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .nav-links a {
+        color: #94a3b8;
+    }
+
+        body.dark-mode .nav-links a:hover,
+        body.dark-mode .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+    body.dark-mode .theme-toggle {
+        background: linear-gradient(135deg, #64748b, #475569);
+    }
+
+    body.dark-mode .table-container {
+        background: #1e293b;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark-mode .table {
+        color: #e2e8f0;
+    }
+
+        body.dark-mode .table thead tr {
+            background: linear-gradient(135deg, #2d3748, #3a4f6a) !important;
+        }
+
+        body.dark-mode .table td {
+            border-bottom: 1px solid #334155;
+        }
+
+        body.dark-mode .table tbody tr:hover {
+            background: #2d3748 !important;
+        }
+
+    body.dark-mode h3 {
+        color: #e2e8f0;
+        border-bottom: 2px solid rgba(226, 232, 240, 0.1);
+    }
+
+    body.dark-mode .editable {
+        color: #63b3ed;
+        background-color: rgba(66, 153, 225, 0.1) !important;
+    }
+
+    body.dark-mode .form-control,
+    body.dark-mode .form-control-inline {
+        background-color: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+
+        body.dark-mode .form-control:focus,
+        body.dark-mode .form-control-inline:focus {
+            background-color: #2d3748;
+            border-color: #63b3ed;
+            box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.3);
+        }
+
+    body.dark-mode .btn-outline-secondary {
+        border-color: #4a5568;
+        color: #94a3b8;
+    }
+
+        body.dark-mode .btn-outline-secondary:hover {
+            background: #2d3748;
+            border-color: #64748b;
+        }
+
+    body.dark-mode .current-week {
+        background: rgba(29, 78, 216, 0.2) !important;
+        box-shadow: inset 0 0 0 2px #3b82f6;
+    }
+
+    body.dark-mode .objectif-cell {
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.1) !important;
+        border-left: 3px solid #10b981;
+    }
+
+    body.dark-mode .saved-state {
+        color: #34d399;
+        background-color: rgba(72, 187, 120, 0.1);
+    }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .modern-header {
+        padding: 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .user-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .table-container {
+        border-radius: 8px;
+        margin-top: 50px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .form-control,
+    .form-control-inline {
+        width: 80px;
+        padding: 6px 8px;
+    }
+
+    .btn {
+        padding: 6px 10px;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .table-container {
+        margin-top: 30px;
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+}

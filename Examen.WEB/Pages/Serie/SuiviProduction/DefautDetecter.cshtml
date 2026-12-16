@@ -1,4 +1,7 @@
 ﻿@page "{ReferanceCartes}"
+@using Microsoft.AspNetCore.Authorization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = " CONTROLEUR,TECHNICIENNE,CONDUCTEUR")]
 @model Examen.WEB.Pages.Serie.SuiviProduction.DefautDetecterModel
 @{
     ViewData["Title"] = "Défauts détectés";
@@ -242,25 +245,22 @@ h2 {
         width: 100%;
     }
 }
-
 /* Effets au survol */
 button:not(:disabled):hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
-
 /* Disposition des boutons */
 .d-flex {
     gap: 0.5rem;
 }
-
 /* Style pour les icônes dans les boutons */
 .btn i, .btn::before {
     margin-right: 0.5rem;
 }
 </style>
 <h2 class="mb-4 d-flex align-items-center gap-2">
-    🛠️ Défauts détectés pour la carte :
+     Défauts détectés pour la carte :
     <span class="fw-bold text-primary">
         <a href="/Serie/SuiviProduction/SuiviHoraire/@Model.ReferanceCartes"
            class="text-decoration-underline"
@@ -269,8 +269,6 @@ button:not(:disabled):hover {
         </a>
     </span>
 </h2>
-
-
 <div id="message" class="alert alert-dismissible fade show" style="display:none;" role="alert">
     <span id="messageText"></span>
     <button type="button" class="btn-close" onclick="cacherMessage()"></button>
@@ -287,6 +285,7 @@ button:not(:disabled):hover {
                 <th>N° Intervention</th>
                 <th>Action pilote</th>
                 <th>Commentaire</th>
+                <th>Image</th>
                 <th>🗑</th>
             </tr>
         </thead>
@@ -299,15 +298,35 @@ button:not(:disabled):hover {
     <button type="button" id="saveBtn" class="btn btn-success">💾 Enregistrer</button>
 </div>
 
+<h4 class="mt-5 text-secondary">📋 Défauts déjà enregistrés</h4>
+<div id="ancienDefautsZone" class="table-responsive" style="display: none;">
+    <table class="table table-striped table-sm mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>🗑</th>
+                <th>Ref. Composant</th>
+                <th>Part Number</th>
+                <th>Quantité</th>
+                <th>Typologie</th>
+                <th>N° Intervention</th>
+                <th>Action pilote</th>
+                <th>Commentaire</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody id="ancienDefautsBody"></tbody>
+    </table>
+</div>
+
 <script>
     const composants = @Html.Raw(composantsJson);
     const typologies = @Html.Raw(typologiesJson);
     const refCarte = "@Model.ReferanceCartes";
 
     document.addEventListener("DOMContentLoaded", () => {
+        chargerDefautsExistants();
         ajouterLigne();
-
-        document.getElementById("addRowBtn").addEventListener("click", () => ajouterLigne());
+        document.getElementById("addRowBtn").addEventListener("click", ajouterLigne);
         document.getElementById("saveBtn").addEventListener("click", soumettreDefauts);
     });
 
@@ -316,39 +335,59 @@ button:not(:disabled):hover {
         const row = document.createElement("tr");
 
         row.innerHTML = `
-            <td>
-                <select class="form-select refcomposant" onchange="changerPartNumber(this)">
-                    <option value="">-- Sélectionner --</option>
-                    ${composants.map(c => `<option value="${c.RefComposant}">${c.RefComposant}</option>`).join("")}
-                </select>
-            </td>
-            <td><input class="form-control partnumber" type="text" readonly /></td>
-            <td><input class="form-control quantite" type="number" min="1" value="1" required /></td>
-            <td>
-                <select class="form-select typologie" required>
-                    <option value="">-- Sélectionner --</option>
-                    ${typologies.map(t => `<option value="${t}">${t}</option>`).join("")}
-                </select>
-            </td>
-            <td><input class="form-control intervention" type="number" min="1" value="1" required /></td>
-            <td><input class="form-control action" type="text" /></td>
-            <td><input class="form-control comment" type="text" /></td>
-            <td><button class="btn btn-danger btn-sm" onclick="supprimerLigne(this)">🗑</button></td>
-        `;
+                <td>
+                    <select class="form-select refcomposant" onchange="changerPartNumber(this)">
+                        <option value="">-- Sélectionner --</option>
+                        ${composants.map(c => `<option value="${c.RefComposant}">${c.RefComposant}</option>`).join("")}
+                    </select>
+                </td>
+                <td><input class="form-control partnumber" type="text" readonly /></td>
+                <td><input class="form-control quantite" type="number" min="1" value="1" required /></td>
+                <td>
+                    <select class="form-select typologie" required>
+                        <option value="">-- Sélectionner --</option>
+                        ${typologies.map(t => `<option value="${t}">${t}</option>`).join("")}
+                    </select>
+                </td>
+                <td><input class="form-control intervention" type="number" min="1" value="1" required /></td>
+                <td><input class="form-control action" type="text" /></td>
+                <td><input class="form-control comment" type="text" /></td>
+                <td>
+                    <input type="file" accept="image/*" class="form-control form-control-sm imageInput" onchange="convertirImageBase64(this)" />
+                    <input type="hidden" class="imagebase64" />
+                </td>
+                <td>
+                    <button class="btn btn-danger btn-sm" onclick="supprimerLigne(this)">🗑</button>
+                </td>
+            `;
 
         tbody.appendChild(row);
     }
 
+    function convertirImageBase64(input) {
+        const file = input.files[0];
+        const hidden = input.closest("tr").querySelector(".imagebase64");
+        if (!file) {
+            hidden.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            hidden.value = e.target.result; // data:image/png;base64,...
+        };
+        reader.readAsDataURL(file);
+    }
+
     function changerPartNumber(select) {
-        const selectedRef = select.value;
-        const ligne = composants.find(c => c.RefComposant === selectedRef);
+        const ref = select.value;
+        const ligne = composants.find(c => c.RefComposant === ref);
         const partInput = select.closest("tr").querySelector(".partnumber");
         partInput.value = ligne ? ligne.PartNumber : "";
     }
 
     function supprimerLigne(btn) {
-        const row = btn.closest("tr");
-        row.remove();
+        btn.closest("tr").remove();
     }
 
     async function soumettreDefauts() {
@@ -364,26 +403,36 @@ button:not(:disabled):hover {
             const numIntervention = parseInt(row.querySelector(".intervention")?.value);
             const action = row.querySelector(".action")?.value.trim();
             const commentaire = row.querySelector(".comment")?.value.trim();
+            const imageBase64 = row.querySelector(".imagebase64")?.value;
 
             if (!ref || !part || isNaN(quantite) || !typologie || isNaN(numIntervention)) {
                 row.classList.add("table-danger");
                 valide = false;
-            } else {
-                row.classList.remove("table-danger");
-                defauts.push({
-                    refComposant: ref,
-                    partNumber: part,
-                    quantite: quantite,
-                    typologie: typologie,
-                    numIntervention: numIntervention,
-                    actions: action,
-                    commentaire: commentaire
-                });
+                return;
             }
+
+            if (quantite >= 3 && (!action || !commentaire)) {
+                row.classList.add("table-danger");
+                valide = false;
+                return;
+            }
+
+            row.classList.remove("table-danger");
+
+            defauts.push({
+                refComposant: ref,
+                partNumber: part,
+                quantite: quantite,
+                typologie: typologie,
+                numIntervention: numIntervention,
+                actions: action,
+                commentaire: commentaire,
+                imageBase64: imageBase64
+            });
         });
 
         if (!valide) {
-            afficherMessage("❌ Vérifiez les champs obligatoires (composant, part number, typologie, quantité, N° intervention)", true);
+            afficherMessage("❌ Pour une quantité ≥ 3, 'Action pilote' et 'Commentaire' sont requis.", true);
             return;
         }
 
@@ -398,12 +447,82 @@ button:not(:disabled):hover {
             const result = await res.json();
             if (res.ok) {
                 afficherMessage(result.message || "✅ Défauts enregistrés !");
+                chargerDefautsExistants();
+                document.getElementById("defautBody").innerHTML = "";
+                ajouterLigne();
             } else {
                 afficherMessage(result.erreur || "❌ Échec de l’enregistrement", true);
             }
         } catch (err) {
             afficherMessage("❌ Erreur réseau : " + err.message, true);
         }
+    }
+
+    async function chargerDefautsExistants() {
+        try {
+            const res = await fetch(`/api/DefautDetectes/${refCarte}`, {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (!res.ok) throw new Error("Erreur lors du chargement");
+
+            const defauts = await res.json();
+            const zone = document.getElementById("ancienDefautsZone");
+            const tbody = document.getElementById("ancienDefautsBody");
+            tbody.innerHTML = "";
+
+            if (defauts.length > 0) {
+                defauts.forEach(d => {
+                    const row = document.createElement("tr");
+
+                    const imgTag = d.imageBase64
+                        ? `<img src="${d.imageBase64}" style="max-height: 80px; max-width: 120px;" alt="Image défaut" />`
+                        : `<span class="text-muted">Aucune</span>`;
+
+                    row.innerHTML = `
+                        <td>
+                            <button class="btn btn-outline-danger btn-sm" onclick="supprimerDefaut(${d.id ?? d.Id})">🗑</button>
+                        </td>
+                        <td>${d.refComposant ?? d.RefComposant}</td>
+                        <td>${d.partNumber ?? d.PartNumber}</td>
+                        <td>${d.quantite ?? d.Quantite}</td>
+                        <td>${d.typologie ?? d.Typologie}</td>
+                        <td>${d.numIntervention ?? d.NumIntervention}</td>
+                        <td>${d.ActionPilote ?? d.actions ?? d.actionPilote ?? ''}</td>
+                        <td>${d.commentaire ?? d.Commentaire ?? ''}</td>
+                        <td>${imgTag}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                zone.style.display = "block";
+            } else {
+                zone.style.display = "none";
+            }
+        } catch (err) {
+            afficherMessage("⚠️ Erreur chargement défauts : " + err.message, true);
+        }
+    }
+
+
+    function supprimerDefaut(id) {
+        if (!confirm("❌ Voulez-vous vraiment supprimer ce défaut ?")) return;
+
+        fetch(`/api/DefautDetectes/supprimer/${id}`, {
+            method: "DELETE",
+            credentials: "include"
+        })
+            .then(res => {
+                if (res.ok) {
+                    afficherMessage("✅ Défaut supprimé.");
+                    chargerDefautsExistants();
+                } else {
+                    afficherMessage("❌ Erreur lors de la suppression", true);
+                }
+            })
+            .catch(err => {
+                afficherMessage("❌ Erreur : " + err.message, true);
+            });
     }
 
     function afficherMessage(msg, isError = false) {
@@ -413,14 +532,11 @@ button:not(:disabled):hover {
         messageBox.className = `alert ${isError ? 'alert-danger' : 'alert-success'} alert-dismissible fade show`;
         messageBox.style.display = "block";
     }
-
+    function navigateToSuivieParReferance() {
+        window.location.href = "/Serie/SuiviProduction/SuiviParReference";
+    }
     function cacherMessage() {
         document.getElementById("message").style.display = "none";
-    }
-
-    function navigateToSuivieParReferance() {
-        const ref = '@Model.ReferanceCartes';
-        window.location.href = `/Serie/SuiviProduction/SuiviParReference`;
     }
 </script>
 

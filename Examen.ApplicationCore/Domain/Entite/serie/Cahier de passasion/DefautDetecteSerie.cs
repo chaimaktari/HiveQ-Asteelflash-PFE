@@ -37,5 +37,7 @@ namespace Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion
 
         [StringLength(500)]
         public string? Commentaire { get; set; }
+        public string? ImageBase64 { get; set; }
+
     }
 }

@@ -32,35 +32,6 @@ namespace Examen.WEB.Controlleur
             if (aoi == null) return NotFound();
             return Ok(aoi);
         }
-        /*
-                [HttpPost("ajouter/{refProduit}")]
-                public async Task<IActionResult> Ajouter(string refProduit, [FromBody] AddAoiDto dto)
-                {
-                    var claim = User.FindFirst(ClaimTypes.NameIdentifier);
-                    if (claim == null || !int.TryParse(claim.Value, out int userMatricule))
-                        return Unauthorized("❌ Utilisateur non identifié.");
-
-                    if (dto.Defaut && (dto.Defauts == null || !dto.Defauts.Any()))
-                    {
-                        return BadRequest(new { success = false, message = "❌ Vous avez indiqué qu'il y a des défauts, mais la liste est vide." });
-                    }
-
-                    var aoi = new Aoi
-                    {
-                        RefProduit = refProduit,
-                        Carte_model = dto.Carte_model,
-                        Tracabilite = dto.Tracabilite,
-                        Prog_valide = dto.Prog_valide,
-                        UserMatricule = userMatricule
-                    };
-
-                    var result = await _aoiService.AjouterAoi(aoi, dto.Defauts);
-                    return result
-                        ? Ok(new { success = true, message = "✅ AOI + Défauts ajoutés." })
-                        : BadRequest(new { success = false, message = "❌ Échec d'ajout AOI." });
-                }
-
-                */
         //add pr aoi 
         [HttpPost("ajouter/{refProduit}")]
         public async Task<IActionResult> Ajouter(string refProduit, [FromBody] AddAoiDto dto)

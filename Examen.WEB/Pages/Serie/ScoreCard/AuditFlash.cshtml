@@ -1,0 +1,426 @@
+﻿@page
+@model AuditFlashModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit Flash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/AuditFlash.css" />
+</head>
+<body>
+    <!-- Header moderne -->
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test">Accueil</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmJournalier">PPM Journalier</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParSemaine">PPM Hebdo</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParMois">PPM Mensuel</a></li>
+                    <li><a href="/Serie/ScoreCard/TopDefauts">Top Défauts</a></li>
+                    
+                    @if (Model.IsAdminRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/RebutAnnuel">Rebut Annuel</a></li>
+                        <li><a href="/BackOfficeAdmin/BilanAudit">Bilan Audit</a></li>
+                    }
+
+                    @if (Model.IsOperatorRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/AuditFlash" class="active">Audit Flash</a></li>
+                    }
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2> Audit Flash Journalier </h2>
+        @if (Model.AuditCourant != null)
+        {
+            <div class="alert alert-info">
+                Un audit a déjà été enregistré pour ce <strong>shift</strong> à @Model.AuditCourant.DateAudit.ToString("HH:mm").
+                Vous pouvez le modifier si nécessaire.
+            </div>
+        }
+
+        <div id="ligneModal" class="modal">
+            <div class="modal-content">
+                <h3>🛠 Choisissez votre ligne de travail</h3>
+                <select id="selectLigne" class="form-control">
+                    @for (int i = 1; i <= 7; i++)
+                    {
+                        var ligne = $"L{i}";
+                        <option value="@ligne">@ligne</option>
+                    }
+                </select>
+                <br />
+                <button type="button" onclick="validerLigne()">✅ Valider</button>
+            </div>
+        </div>
+
+        <form id="form-audit">
+            <table class="table table-bordered">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Date</th>
+                        <th>Semaine</th>
+                        <th>Mois</th>
+                        <th>Année</th>
+                        <th>Indice</th>
+                        <th>Points à valider</th>
+                        <th>OK</th>
+                        <th>NOK</th>
+                        <th>Observations / Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var grouped = Model.Questions.GroupBy(q => q.Indice);
+                    }
+
+                    @foreach (var group in grouped)
+                    {
+                        <tr class="table-dark fw-bold">
+                            <td>@Model.Today.ToString("dd/MM/yyyy")</td>
+                            <td>@Model.Semaine</td>
+                            <td>@Model.Mois</td>
+                            <td>@Model.Annee</td>
+                            <td>@group.Key</td>
+                            <td>@Model.GetSectionTitle(group.Key)</td>
+                            <td id="ok_@group.Key">0</td>
+                            <td id="nok_@group.Key">0</td>
+                            <td></td>
+                        </tr>
+
+                        foreach (var question in group)
+                        {
+                            var rep = Model.GetReponse(question.Id);
+                            var obs = Model.GetObservation(question.Id);
+
+                            <tr data-id="@question.Id" data-section="@group.Key">
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>@question.Libelle</td>
+                                <td><input type="text" maxlength="1" class="form-control input-ok" value="@(rep == true ? "1" : "")" /></td>
+                                <td><input type="text" maxlength="1" class="form-control input-nok" value="@(rep == false ? "1" : "")" /></td>
+                                <td><input type="text" class="form-control observation" value="@obs" /></td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+
+            <button type="submit" class="btn btn-success">✅ Soumettre l'audit</button>
+        </form>
+    </div>
+
+    <script>
+        // Gestion du thème
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = 'Mode Sombre';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Mode Clair';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').classList.remove('fa-sun');
+                document.getElementById('theme-icon').classList.add('fa-moon');
+                document.getElementById('theme-text').textContent = 'Mode Sombre';
+            }
+
+            initInputControls();
+        });
+
+        function validateInputOKNOK(input) {
+            const value = input.value.trim();
+            const row = input.closest("tr[data-id]");
+            const otherInput = input.classList.contains('input-ok') 
+                ? row.querySelector('.input-nok') 
+                : row.querySelector('.input-ok');
+            
+            if (value !== '' && value !== '1') {
+                input.value = '';
+                input.classList.add('input-invalid');
+                setTimeout(() => input.classList.remove('input-invalid'), 1000);
+                return false;
+            }
+
+            if (value === '1') {
+                otherInput.value = '';
+                otherInput.disabled = true;
+                input.classList.add('input-valid');
+            } else {
+                otherInput.disabled = false;
+                input.classList.remove('input-valid');
+            }
+
+            return true;
+        }
+
+        function validateObservation(input) {
+            const value = input.value.trim();
+            // Autoriser uniquement les lettres, espaces et quelques caractères spéciaux
+            const regex = /^[a-zA-ZÀ-ÿ\s\-,.!?'"]*$/;
+            
+            if (!regex.test(value)) {
+                // Supprimer les caractères non autorisés
+                input.value = value.replace(/[^a-zA-ZÀ-ÿ\s\-,.!?'"]/g, '');
+                input.classList.add('input-invalid');
+                setTimeout(() => input.classList.remove('input-invalid'), 1000);
+                return false;
+            }
+            return true;
+        }
+
+        function initInputControls() {
+            // Contrôle des inputs OK/NOK
+            document.querySelectorAll('.input-ok, .input-nok').forEach(input => {
+                input.addEventListener('input', function(e) {
+                    validateInputOKNOK(this);
+                    validateSingleInputPerRow(e);
+                });
+                
+                // Empêcher le collage de texte non valide
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                });
+            });
+
+            // Contrôle des observations
+            document.querySelectorAll('.observation').forEach(input => {
+                input.addEventListener('input', function() {
+                    validateObservation(this);
+                });
+               
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() !== '') {
+                        this.value = this.value.trim().toLowerCase().replace(/^\w/, c => c.toUpperCase());
+                    }
+                });
+                
+                // Empêcher le collage de texte non valide
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const text = (e.clipboardData || window.clipboardData).getData('text');
+                    if (/^[a-zA-ZÀ-ÿ\s\-,.!?'"]*$/.test(text)) {
+                        document.execCommand('insertText', false, text);
+                    }
+                });
+            });
+        }
+
+        function validateSingleInputPerRow(e) {
+            const input = e.target;
+            const row = input.closest("tr[data-id]");
+            const ok = row.querySelector(".input-ok").value.trim();
+            const nok = row.querySelector(".input-nok").value.trim();
+            const count = [ok, nok].filter(v => v === "1").length;
+
+            if (count > 1) {
+                alert("❌ Une seule case peut contenir '1' par ligne.");
+                input.value = "";
+            }
+
+            row.querySelector('.input-ok').classList.toggle('input-valid', ok === '1');
+            row.querySelector('.input-nok').classList.toggle('input-valid', nok === '1');
+            
+            updateSectionCounts();
+        }
+
+        async function getCurrentUserId() {
+            try {
+                const res = await fetch("/api/auditFlash/matricule", { credentials: "include" });
+                if (!res.ok) return null;
+                const data = await res.text();
+                return data;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        window.onload = async function () {
+            const modal = document.getElementById("ligneModal");
+
+            const currentUser = await getCurrentUserId();
+            const storedUser = sessionStorage.getItem("userMatricule");
+
+            if (storedUser && storedUser !== currentUser) {
+                sessionStorage.clear();
+            }
+            sessionStorage.setItem("userMatricule", currentUser);
+
+            const ligne = sessionStorage.getItem("ligneTravail");
+            if (!ligne && modal) {
+                modal.style.display = "block";
+                modal.style.zIndex = "9999";
+            }
+
+            const today = new Date().toDateString();
+            const lastSeen = sessionStorage.getItem("lastAuditAlerteDate");
+
+            if (lastSeen !== today) {
+                sessionStorage.removeItem("auditAlerteAffichee");
+                sessionStorage.setItem("lastAuditAlerteDate", today);
+            }
+
+            if (ligne && !sessionStorage.getItem("auditAlerteAffichee")) {
+                try {
+                    const res = await fetch("/api/auditFlash/mon-audit?nocache=" + Date.now(), {
+                        credentials: "include"
+                    });
+
+                    if (res.ok && res.status !== 204) {
+                        const text = await res.text();
+                        const data = JSON.parse(text);
+                        const heure = new Date(data.dateAudit).toLocaleTimeString();
+                        alert(`ℹ️ Un audit pour ce shift existe déjà (enregistré à ${heure}). Vous pouvez le modifier.`);
+                        sessionStorage.setItem("auditAlerteAffichee", "true");
+                    }
+                } catch (error) {
+                    console.error("Erreur récupération audit existant :", error);
+                }
+            }
+        }
+
+        async function validerLigne() {
+            const ligne = document.getElementById("selectLigne").value;
+            if (!ligne) return alert("⛔ Veuillez choisir une ligne.");
+
+            sessionStorage.setItem("ligneTravail", ligne);
+
+            const response = await fetch('/api/auditFlash/setLigne', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(ligne)
+            });
+
+            if (response.ok) {
+                document.getElementById("ligneModal").style.display = "none";
+                location.reload();
+            } else {
+                alert("❌ Erreur lors de l'envoi de la ligne.");
+            }
+        }
+
+        function updateSectionCounts() {
+            document.querySelectorAll("tr.table-dark").forEach(sectionRow => {
+                const section = sectionRow.querySelector("td:nth-child(5)").textContent.trim();
+                let ok = 0, nok = 0;
+
+                document.querySelectorAll(`tr[data-section='${section}']`).forEach(row => {
+                    ok += row.querySelector(".input-ok").value.trim() === "1" ? 1 : 0;
+                    nok += row.querySelector(".input-nok").value.trim() === "1" ? 1 : 0;
+                });
+
+                document.getElementById("ok_" + section).innerText = ok;
+                document.getElementById("nok_" + section).innerText = nok;
+            });
+        }
+
+        function validateSingleInputPerRow(e) {
+            const input = e.target;
+            const row = input.closest("tr[data-id]");
+            const ok = row.querySelector(".input-ok").value.trim();
+            const nok = row.querySelector(".input-nok").value.trim();
+            const count = [ok, nok].filter(v => v === "1").length;
+
+            if (count > 1) {
+                alert("❌ Une seule case peut contenir '1' par ligne.");
+                input.value = "";
+            }
+
+            updateSectionCounts();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".input-ok, .input-nok").forEach(input => {
+                input.addEventListener("input", validateSingleInputPerRow);
+            });
+
+            document.getElementById("form-audit").addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const dto = {};
+                dto.actionsCorrectives = [];
+
+                const rows = document.querySelectorAll("tr[data-id]");
+                for (const row of rows) {
+                    const id = row.dataset.id;
+                    const ok = row.querySelector(".input-ok").value.trim();
+                    const nok = row.querySelector(".input-nok").value.trim();
+                    const obs = row.querySelector(".observation")?.value.trim() || "";
+
+                    const count = [ok, nok].filter(v => v === "1").length;
+                    if (count === 0) return alert(`⚠️ Remplir OK ou NOK pour la question ${id}`);
+                    if (count > 1) return alert(`❌ Plusieurs cases remplies pour la question ${id}`);
+
+                    dto[id] = ok === "1";
+                    dto[id + "_Observation"] = obs;
+
+                    if (obs) {
+                        dto.actionsCorrectives.push({ questionId: id, description: obs });
+                    }
+                }
+
+                const annee = @Model.Annee;
+                const mois = @Model.Mois;
+                const jour = @(@Model.Today.Day);
+                const ligne = sessionStorage.getItem("ligneTravail");
+
+                const checkRes = await fetch("/api/auditFlash/mon-audit?nocache=" + Date.now(), {
+                    credentials: "include"
+                });
+
+                const exists = checkRes.ok && checkRes.status !== 204;
+                const url = exists ? "/api/auditFlash/update" : "/api/auditFlash/ajouter";
+                const method = exists ? "PUT" : "POST";
+
+                const response = await fetch(url, {
+                    method,
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ...dto, annee, mois, jour, ligne })
+                });
+
+                if (response.ok) {
+                    alert(exists ? "♻️ Audit mis à jour avec succès!" : "✅ Audit soumis avec succès!");
+                    location.reload();
+                } else {
+                    const err = await response.text();
+                    alert("❌ Erreur lors de l'envoi : " + err);
+                }
+            });
+
+            updateSectionCounts();
+        });
+    </script>
+</body>
+</html>

@@ -49,8 +49,6 @@ namespace Examen.WEB.Pages.Production
             RefProduit = refProduit;
             CarteModel = refProduit;
 
-
-            // Charger les défauts affectés par l’ingénieur
             var existants = await _defautRepo.GetByRefProduitAsync(refProduit); // à implémenter dans le repo
             DefautsAffectes = existants ?? new List<DefautAoi>();
         }
@@ -64,23 +62,17 @@ namespace Examen.WEB.Pages.Production
                 return Page();
             }
 
-            // Fusionner les deux listes
+            // ✅ Mettre à jour les défauts cochés (détectés)
+            var defautsDetectes = DefautsAffectes
+                .Where(d => d.EstDetecte == true)
+                .ToList();
+
+            await _defautRepo.MettreAJourDetectionAsync(RefProduit, defautsDetectes);
+
+            // ✅ Ajouter les défauts manuellement entrés (nouveaux)
             var defautsFinal = new List<DefautAoi>();
 
-            // 🟩 Défauts affectés par l’ingénieur — coché = détecté
-            foreach (var def in DefautsAffectes)
-            {
-                defautsFinal.Add(new DefautAoi
-                {
-                    Repere_Topo = def.Repere_Topo,
-                    Defaut = def.Defaut,
-                    Position = def.Position ?? "",
-                    EstDetecte = def.EstDetecte
-                });
-            }
-
-            // 🟦 Défauts ajoutés manuellement
-            if (AjouterDefaut)
+            if (AjouterDefaut && DefautsAjoutes != null)
             {
                 foreach (var def in DefautsAjoutes)
                 {
@@ -94,18 +86,15 @@ namespace Examen.WEB.Pages.Production
                 }
             }
 
-            
             var dto = new AddAoiDto(
-    Carte_model: CarteModel,
-    Tracabilite: Tracabilite,
-    Prog_valide: ProgValide,
-    Defaut: AjouterDefaut,
-    Defauts: defautsFinal
-);
+                Carte_model: CarteModel,
+                Tracabilite: Tracabilite,
+                Prog_valide: ProgValide,
+                Defaut: AjouterDefaut,
+                Defauts: defautsFinal
+            );
 
             var success = await _aoiService.AjouterAoi(dto, RefProduit, matricule);
-
-
 
             if (!success)
             {

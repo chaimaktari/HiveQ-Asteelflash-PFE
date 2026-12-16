@@ -13,6 +13,26 @@ namespace Examen.Infrastructure.Repository
         {
             _context = context;
         }
+        public async Task MettreAJourDetectionAsync(string refProduit, List<DefautAoi> defautsDetectes)
+        {
+            // Récupère tous les défauts AOI liés au produit
+            var defautsExistants = await _context.DefautAois
+                .Include(d => d.Aoi)
+                .Where(d => d.Aoi.RefProduit == refProduit)
+                .ToListAsync();
+
+            foreach (var def in defautsExistants)
+            {
+                var estDetecte = defautsDetectes.Any(d =>
+                    d.Repere_Topo == def.Repere_Topo &&
+                    d.Defaut == def.Defaut);
+
+                if (estDetecte)
+                    def.EstDetecte = true;
+            }
+
+            await _context.SaveChangesAsync();
+        }
 
         public async Task AjouterListeAsync(List<DefautAoi> defauts)
         {

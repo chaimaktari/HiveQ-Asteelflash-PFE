@@ -1,0 +1,1639 @@
+﻿@page
+@using Examen.ApplicationCore.Domain.Entite
+@model Examen.WEB.Pages.BackOfficeAdmin.GestionProduitsModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "ADMIN, ING_QUALITE")]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Produits - Interface Moderne</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .file-upload-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .file-upload-label:hover {
+            border-color: #5a67d8;
+            background: linear-gradient(135deg, #f0f2ff 0%, #e6eaff 100%);
+            transform: scale(1.02);
+        }
+
+        .file-upload-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(116, 185, 255, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 8px 25px rgba(253, 121, 168, 0.4);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+        }
+
+        .btn-add:hover {
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-toggle {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #2d3436;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border-radius: 15px;
+        }
+
+        .btn-toggle:hover {
+            box-shadow: 0 4px 15px rgba(255, 203, 110, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .reference-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .results-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 15px;
+        }
+
+        .sheet-block {
+            background: white;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .sheet-block:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .sheet-title {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: space-between;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-top: 1rem;
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+        }
+
+        .data-table.collapsed {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #fdfdfd;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .debug-panel {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 1px solid #f39c12;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .debug-panel h4 {
+            margin-bottom: 1rem;
+            color: #d35400;
+        }
+
+        .debug-info {
+            background: rgba(255,255,255,0.7);
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @@keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        /* Modern header styles */
+        .modern-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .logout-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            padding-left: 3rem;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 0 0 15px 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f8f9fa;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .no-results {
+            padding: 1.5rem;
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Popup Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-success {
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .modal-error {
+            border-left: 5px solid #fd79a8;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-icon.success {
+            color: #4ecdc4;
+        }
+
+        .modal-icon.error {
+            color: #fd79a8;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .modal-message {
+            margin-bottom: 2rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @@keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hidden-content {
+            display: none;
+        }
+
+        .tab-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @@media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+            
+            .reference-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .data-table {
+                font-size: 0.9rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-menu {
+                margin-top: 0.5rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-links a, 
+            .theme-toggle,
+            .logout-btn {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @@keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<header class="modern-header">
+    <div class="header-content">
+        <div class="logo">AsteelFlash</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/FrontOffice/Test"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="/BackOfficeAdmin/GestionNpi"><i class="fas fa-flask"></i> Gestion NPI</a></li>
+                <li><a href="/BackOfficeAdmin/GestionUtilisateur"><i class="fas fa-users"></i> Utilisateurs</a></li>
+                <li><a href="/BackOfficeAdmin/GestionProduits" class="active"><i class="fas fa-history"></i> GestionProduits</a></li>
+            </ul>
+        </nav>
+        <div class="user-menu">
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-sun" id="theme-icon"></i>
+                <span id="theme-text">Mode Clair</span>
+            </button>
+            <a href="/auth/Logout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </a>
+        </div>
+    </div>
+</header>
+
+<body>
+    <div class="header"></div>
+
+    <div class="container">
+        <!-- Section Import Excel -->
+        <div class="card fade-in">
+            <div class="card-header">
+                <i class="fas fa-file-excel"></i>
+                Importation Excel - Traitement Multi-Feuilles
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-upload"></i> Sélectionner le fichier Excel
+                    </label>
+                    <div class="file-upload-container">
+                        <label for="excelFileInput" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-right: 1rem;"></i>
+                            Glissez votre fichier Excel ici ou cliquez pour parcourir
+                        </label>
+                        <input type="file" id="excelFileInput" class="file-upload-input" accept=".xlsx,.xls" onchange="lireExcel()">
+                    </div>
+                </div>
+
+                <div id="debugInfo" class="debug-panel"></div>
+
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Traitement du fichier Excel en cours...</p>
+                </div>
+
+                <div id="resultatImport" class="results-container"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="envoyerVersBackend()">
+                        <i class="fas fa-save"></i> Sauvegarder les Données
+                    </button>
+                   
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Ajouter Références -->
+        <div class="card fade-in">
+            <div class="card-header">
+                <i class="fas fa-plus-circle"></i>
+                Ajouter des Références Associées
+            </div>
+            <div class="card-body">
+                <form id="addForm" onsubmit="ajouterReferences(event)">
+                    <div class="form-group">
+                        <label for="selectCarte" class="form-label">
+                            <i class="fas fa-list"></i> Choisir une carte existante
+                        </label>
+                        <select id="selectCarte" name="ReferanceCartes" class="form-control" required>
+                            <option value="">-- Sélectionner une carte --</option>
+                            @foreach (var produit in Model.CartesExistantes)
+                            {
+                                <option value="@produit">@produit</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div id="referencesContainer">
+                        <div class="reference-group">
+                            <input type="text" placeholder="Référence" class="form-control ref" required />
+                            <input type="text" placeholder="Part Number" class="form-control partNumber" required />
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-add" onclick="ajouterChamp()">
+                            <i class="fas fa-plus"></i> Ajouter une autre référence
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Envoyer
+                        </button>
+                    </div>
+                </form>
+
+                <div id="message"></div>
+            </div>
+        </div>
+
+        <!-- Section Cartes et Références avec Recherche -->
+        <div class="card fade-in">
+            <div class="card-header">
+                <i class="fas fa-database"></i>
+                Cartes et Références Associées
+            </div>
+            <div class="card-body">
+                <!-- Barre de recherche AJAX -->
+                <div class="search-container">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" id="searchBar" class="search-bar" 
+                           placeholder="Rechercher par référence carte ou référence produit..." 
+                           onkeyup="rechercherReferences(this.value)">
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+                
+                <div id="cartesEtReferences"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up pour succès/échec -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div id="modal" class="modal">
+            <div id="modalIcon" class="modal-icon"></div>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalMessage" class="modal-message"></p>
+            <button class="modal-close" onclick="fermerModal()">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        let produitsImportes = [];
+        let debugInfo = [];
+        let toutesLesCartes = [];
+        let searchTimeout;
+
+        function lireExcel() {
+            const file = document.getElementById("excelFileInput").files[0];
+            if (!file) {
+                showPopup("Erreur", "Veuillez sélectionner un fichier Excel.", "error");
+                return;
+            }
+
+            // Afficher le loading
+            document.getElementById("loadingIndicator").style.display = "block";
+            
+            // Reset des données
+            produitsImportes = [];
+            debugInfo = [];
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, {
+                        type: 'array',
+                        cellText: false,
+                        cellDates: true
+                    });
+
+                    console.log("📋 Nombre total de feuilles:", workbook.SheetNames.length);
+                    debugInfo.push(`📋 Fichier: ${file.name}`);
+                    debugInfo.push(`📋 Nombre total de feuilles: ${workbook.SheetNames.length}`);
+                    debugInfo.push(`📋 Noms des feuilles: ${workbook.SheetNames.join(', ')}`);
+
+                    // Traitement de TOUTES les feuilles
+                    workbook.SheetNames.forEach((nomFeuille, index) => {
+                        console.log(`🔄 Traitement feuille ${index + 1}/${workbook.SheetNames.length}: ${nomFeuille}`);
+
+                        const feuille = workbook.Sheets[nomFeuille];
+                        if (!feuille) {
+                            console.warn(`⚠️ Feuille "${nomFeuille}" est vide ou inaccessible`);
+                            debugInfo.push(`⚠️ Feuille "${nomFeuille}" est vide`);
+                            return;
+                        }
+
+                        // Conversion avec options étendues
+                        const json = XLSX.utils.sheet_to_json(feuille, {
+                            defval: '',
+                            header: 1,
+                            blankrows: false
+                        });
+
+                        if (json.length === 0) {
+                            console.warn(`⚠️ Aucune données dans la feuille "${nomFeuille}"`);
+                            debugInfo.push(`⚠️ Aucune données dans "${nomFeuille}"`);
+                            return;
+                        }
+
+                        // Obtenir les en-têtes (première ligne)
+                        const headers = json[0] || [];
+                        console.log(`📊 En-têtes de "${nomFeuille}":`, headers);
+                        debugInfo.push(`📊 "${nomFeuille}" - En-têtes: ${headers.join(', ')}`);
+
+                        // Trouver les colonnes exactes "Ref." et "Part Number"
+                        let colRef = -1, colPart = -1;
+
+                        headers.forEach((header, colIndex) => {
+                            const headerStr = (header || '').toString().trim();
+
+                            // Recherche exacte pour "Ref."
+                            if (headerStr === 'Ref.') {
+                                colRef = colIndex;
+                            }
+
+                            // Recherche exacte pour "Part Number"
+                            if (headerStr === 'Part Number') {
+                                colPart = colIndex;
+                            }
+                        });
+
+                        console.log(`🔍 "${nomFeuille}" - Colonne Ref.: ${colRef}, Colonne Part Number: ${colPart}`);
+                        debugInfo.push(`🔍 "${nomFeuille}" - Col Ref.: ${colRef}, Col Part Number: ${colPart}`);
+
+                        if (colRef === -1 || colPart === -1) {
+                            console.warn(`⚠️ Colonnes "Ref." ou "Part Number" manquantes dans "${nomFeuille}"`);
+                            debugInfo.push(`⚠️ "${nomFeuille}" - Colonnes "Ref." ou "Part Number" manquantes`);
+                            return;
+                        }
+
+                        const references = [];
+
+                        // Traitement des données (à partir de la ligne 2)
+                        for (let rowIndex = 1; rowIndex < json.length; rowIndex++) {
+                            const row = json[rowIndex];
+                            if (!row || row.length === 0) continue;
+
+                            const ref = (row[colRef] || '').toString().trim();
+                            const part = (row[colPart] || '').toString().trim();
+
+                            // Skip les lignes vides
+                            if (!ref || !part) continue;
+
+                            // Skip les lignes contenant "skip" (insensible à la casse)
+                            if (ref.toLowerCase().includes("skip") || part.toLowerCase().includes("skip")) {
+                                console.log(`⏭️ Ligne ignorée (skip détecté): "${ref}" - "${part}"`);
+                                continue;
+                            }
+
+                            // Skip les en-têtes répétées
+                            if (ref === "Ref." || part === "Part Number") continue;
+
+                            references.push({
+                                ref: ref,
+                                partNumber: part
+                            });
+                        }
+
+                        console.log(`✅ "${nomFeuille}" - ${references.length} références trouvées`);
+                        debugInfo.push(`✅ "${nomFeuille}" - ${references.length} références extraites`);
+
+                        // Ajouter seulement si il y a des références
+                        if (references.length > 0) {
+                            produitsImportes.push({
+                                referanceCartes: nomFeuille.trim(),
+                                references: references
+                            });
+                        }
+                    });
+
+                    console.log("🎯 Total produits importés:", produitsImportes.length);
+                    debugInfo.push(`🎯 Total final: ${produitsImportes.length} produits avec références`);
+
+                    document.getElementById("loadingIndicator").style.display = "none";
+                    afficherDonnees();
+
+                } catch (error) {
+                    console.error("❌ Erreur lors de la lecture:", error);
+                    document.getElementById("loadingIndicator").style.display = "none";
+                    showPopup("Erreur d'Importation", "Erreur lors de la lecture du fichier: " + error.message, "error");
+                    debugInfo.push(`❌ Erreur: ${error.message}`);
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        function afficherDonnees() {
+            const container = document.getElementById("resultatImport");
+            container.innerHTML = "";
+
+            if (produitsImportes.length === 0) {
+                container.innerHTML = "<div class='message error'><i class='fas fa-exclamation-triangle'></i> Aucun produit valide trouvé dans le fichier Excel.</div>";
+                return;
+            }
+
+            let totalReferences = 0;
+
+            produitsImportes.forEach((produit, index) => {
+                totalReferences += produit.references.length;
+
+                const bloc = document.createElement("div");
+                bloc.className = "sheet-block slide-in";
+                bloc.innerHTML = `
+                    <div class="sheet-title">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-layer-group"></i>
+                            Feuille ${index + 1}: ${produit.referanceCartes}
+                            <span class="badge">${produit.references.length} références</span>
+                        </div>
+                    </div>
+                `;
+
+                const table = document.createElement("table");
+                table.className = "data-table";
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> #</th>
+                            <th><i class="fas fa-tag"></i> Référence</th>
+                            <th><i class="fas fa-barcode"></i> Part Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${produit.references.map((r, refIndex) => `
+                            <tr>
+                                <td>${refIndex + 1}</td>
+                                <td><strong>${r.ref}</strong></td>
+                                <td>${r.partNumber}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                `;
+
+                bloc.appendChild(table);
+                container.appendChild(bloc);
+            });
+
+            // Résumé
+            const resume = document.createElement("div");
+            resume.className = "summary-card";
+            resume.innerHTML = `
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> Résumé de l'importation</h3>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">${produitsImportes.length}</div>
+                        <div>Feuilles traitées</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${totalReferences}</div>
+                        <div>Total références</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number"><i class="fas fa-check-circle"></i></div>
+                        <div>Prêt pour sauvegarde</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(resume);
+        }
+
+        function afficherDebug() {
+            const debugContainer = document.getElementById("debugInfo");
+            debugContainer.style.display = debugContainer.style.display === 'none' ? 'block' : 'none';
+
+            if (debugInfo.length > 0) {
+                debugContainer.innerHTML = `
+                    <h4><i class="fas fa-bug"></i> Informations de Debug</h4>
+                    ${debugInfo.map(info => `<div class="debug-info">${info}</div>`).join('')}
+                `;
+            } else {
+                debugContainer.innerHTML = "<p>Aucune information de debug disponible.</p>";
+            }
+        }
+
+        async function envoyerVersBackend() {
+            if (produitsImportes.length === 0) {
+                showPopup("Erreur", "Aucune donnée à envoyer.", "error");
+                return;
+            }
+
+            try {
+                console.log("🚀 Envoi des données:", produitsImportes);
+
+                const response = await fetch('/api/GestionProduits/import-multiple', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(produitsImportes),
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const result = await response.text();
+                    showPopup("Succès !", "Importation des données réussie ! Toutes les références ont été sauvegardées avec succès.", "success");
+                    console.log("✅ Réponse serveur:", result);
+                    setTimeout(() => location.reload(), 3000);
+                } else {
+                    const error = await response.text();
+                    console.error("❌ Erreur serveur:", error);
+                    showPopup("Erreur Serveur", "Erreur lors de l'importation : " + error, "error");
+                }
+            } catch (error) {
+                console.error("❌ Erreur réseau:", error);
+                showPopup("Erreur de Connexion", "Erreur de connexion au serveur : " + error.message, "error");
+            }
+        }
+
+        function ajouterChamp() {
+            const container = document.getElementById("referencesContainer");
+            const div = document.createElement("div");
+            div.classList.add("reference-group");
+            div.innerHTML = `
+                <input type="text" placeholder="Référence" class="form-control ref" required />
+                <input type="text" placeholder="Part Number" class="form-control partNumber" required />
+            `;
+            container.appendChild(div);
+        }
+
+        async function ajouterReferences(event) {
+            event.preventDefault();
+
+            const select = document.getElementById("selectCarte");
+            const referanceCartes = select.value;
+
+            if (!referanceCartes) {
+                showMessage("Veuillez sélectionner une carte.", "error");
+                return;
+            }
+
+            const refs = document.querySelectorAll(".ref");
+            const partNumbers = document.querySelectorAll(".partNumber");
+
+            const references = [];
+            for (let i = 0; i < refs.length; i++) {
+                references.push({
+                    ref: refs[i].value.trim(),
+                    partNumber: partNumbers[i].value.trim()
+                });
+            }
+
+            try {
+                const response = await fetch(`/api/GestionProduits/${referanceCartes}/addmultiple`, {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(references)
+                });
+
+                if (response.ok) {
+                    showMessage("Références ajoutées avec succès.", "success");
+                    document.getElementById("addForm").reset();
+                    chargerToutesLesCartes();
+                } else {
+                    const err = await response.text();
+                    showMessage("Erreur: " + err, "error");
+                }
+            } catch (error) {
+                showMessage("Erreur: " + error.message, "error");
+            }
+        }
+
+        function afficherCartesEtReferences(cartes) {
+            const container = document.getElementById("cartesEtReferences");
+            container.innerHTML = "";
+
+            if (!cartes || cartes.length === 0) {
+                container.innerHTML = "<div class='message error'><i class='fas fa-exclamation-triangle'></i> Aucune carte trouvée.</div>";
+                return;
+            }
+
+            cartes.forEach(carte => {
+                const bloc = document.createElement("div");
+                bloc.className = "sheet-block fade-in";
+                bloc.id = `carte-${carte.referanceCartes}`;
+
+                bloc.innerHTML = `
+                    <div class="sheet-title">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-microchip"></i>
+                            ${carte.referanceCartes}
+                            <span class="badge">${carte.references ? carte.references.length : 0} références</span>
+                        </div>
+                        <div class="tab-controls">
+                            <button onclick="toggleTableVisibility('${carte.referanceCartes}')" class="btn btn-toggle" id="toggle-${carte.referanceCartes}">
+                                <i class="fas fa-eye-slash"></i> Réduire
+                            </button>
+                            <button onclick="supprimerCarte('${carte.referanceCartes}')" class="btn btn-danger" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                                <i class="fas fa-times"></i> Supprimer
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                if (carte.references && carte.references.length > 0) {
+                    const table = document.createElement("table");
+                    table.className = "data-table";
+                    table.id = `table-${carte.referanceCartes}`;
+
+                    table.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-tag"></i> Référence</th>
+                                <th><i class="fas fa-barcode"></i> Part Number</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${carte.references.map(r => `
+                                <tr>
+                                    <td><strong>${r.ref}</strong></td>
+                                    <td>${r.partNumber}</td>
+                                    <td>
+                                        <button onclick="supprimerReference('${carte.referanceCartes}', '${r.ref}', '${r.partNumber}')"
+                                                class="btn btn-danger" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">
+                                            <i class="fas fa-trash"></i> Supprimer
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    `;
+                    bloc.appendChild(table);
+                } else {
+                    const noDataDiv = document.createElement("div");
+                    noDataDiv.className = "message";
+                    noDataDiv.style.background = "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)";
+                    noDataDiv.style.color = "#6c757d";
+                    noDataDiv.innerHTML = "<i class='fas fa-info-circle'></i> Aucune référence associée.";
+                    noDataDiv.id = `table-${carte.referanceCartes}`;
+                    bloc.appendChild(noDataDiv);
+                }
+
+                container.appendChild(bloc);
+            });
+
+            // Sauvegarder toutes les cartes pour la recherche
+            toutesLesCartes = cartes;
+        }
+
+        function toggleTableVisibility(referanceCartes) {
+            const table = document.getElementById(`table-${referanceCartes}`);
+            const toggleBtn = document.getElementById(`toggle-${referanceCartes}`);
+            
+            if (table.style.display === 'none') {
+                table.style.display = 'table';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Réduire';
+                toggleBtn.style.background = 'linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%)';
+            } else {
+                table.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Afficher';
+                toggleBtn.style.background = 'linear-gradient(135deg, #74b9ff 0%, #0984e3 100%)';
+                toggleBtn.style.color = 'white';
+            }
+        }
+
+        async function chargerToutesLesCartes() {
+            try {
+                const response = await fetch('/api/GestionProduits/produits/all', {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error("Erreur serveur");
+
+                const cartes = await response.json();
+                afficherCartesEtReferences(cartes);
+            } catch (error) {
+                console.error("❌ Erreur lors du chargement :", error);
+                showMessage("Erreur lors du chargement des données.", "error");
+            }
+        }
+
+        async function supprimerReference(referanceCartes, refName, partNumber) {
+            if (!confirm(`Êtes-vous sûr de vouloir supprimer cette référence ?\n\nRéférence: ${refName}\nPart Number: ${partNumber}`)) return;
+
+            try {
+                const url = `/api/GestionProduits/${referanceCartes}/supprimer-reference?refName=${encodeURIComponent(refName)}&partNumber=${encodeURIComponent(partNumber)}`;
+                const response = await fetch(url, {
+                    method: "DELETE",
+                    credentials: 'include'
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showMessage(result.message, "success");
+                    chargerToutesLesCartes();
+                } else {
+                    showMessage(result.erreur, "error");
+                }
+            } catch (error) {
+                console.error("❌ Erreur suppression référence :", error);
+                showMessage("Erreur lors de la suppression de la référence.", "error");
+            }
+        }
+
+        async function supprimerCarte(referanceCartes) {
+            if (!confirm(`Êtes-vous sûr de vouloir supprimer définitivement la carte "${referanceCartes}" et toutes ses références ?`)) return;
+
+            try {
+                const response = await fetch(`/api/GestionProduits/supprimerCarte/${referanceCartes}`, {
+                    method: "DELETE",
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    showMessage("Carte supprimée avec succès.", "success");
+                    chargerToutesLesCartes();
+                } else {
+                    const errText = await response.text();
+                    showMessage("Erreur suppression carte : " + errText, "error");
+                }
+            } catch (error) {
+                showMessage("Erreur : " + error.message, "error");
+            }
+        }
+
+        // Fonction de recherche AJAX
+        function rechercherReferences(query) {
+            clearTimeout(searchTimeout);
+            
+            const searchResults = document.getElementById('searchResults');
+            
+            if (!query || query.length < 2) {
+                searchResults.style.display = 'none';
+                afficherCartesEtReferences(toutesLesCartes);
+                return;
+            }
+
+            searchTimeout = setTimeout(() => {
+                const resultats = [];
+                const queryLower = query.toLowerCase();
+
+                toutesLesCartes.forEach(carte => {
+                    // Recherche par nom de carte
+                    if (carte.referanceCartes.toLowerCase().includes(queryLower)) {
+                        resultats.push({
+                            type: 'carte',
+                            carte: carte,
+                            match: carte.referanceCartes
+                        });
+                    }
+
+                    // Recherche dans les références
+                    if (carte.references) {
+                        carte.references.forEach(ref => {
+                            if (ref.ref.toLowerCase().includes(queryLower) || 
+                                ref.partNumber.toLowerCase().includes(queryLower)) {
+                                resultats.push({
+                                    type: 'reference',
+                                    carte: carte,
+                                    reference: ref,
+                                    match: ref.ref.toLowerCase().includes(queryLower) ? ref.ref : ref.partNumber
+                                });
+                            }
+                        });
+                    }
+                });
+
+                afficherResultatsRecherche(resultats, query);
+                filtrerCartes(resultats);
+            }, 300);
+        }
+
+        function afficherResultatsRecherche(resultats, query) {
+            const searchResults = document.getElementById('searchResults');
+            
+            if (resultats.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">Aucun résultat trouvé pour "' + query + '"</div>';
+                searchResults.style.display = 'block';
+                return;
+            }
+
+            let html = '';
+            const cartesAjoutees = new Set();
+
+            resultats.forEach(resultat => {
+                if (resultat.type === 'carte' && !cartesAjoutees.has(resultat.carte.referanceCartes)) {
+                    html += `
+                        <div class="search-result-item" onclick="scrollToCarte('${resultat.carte.referanceCartes}')">
+                            <i class="fas fa-microchip" style="color: #667eea; margin-right: 0.5rem;"></i>
+                            <strong>${resultat.carte.referanceCartes}</strong>
+                            <span style="color: #6c757d; margin-left: 0.5rem;">(${resultat.carte.references ? resultat.carte.references.length : 0} références)</span>
+                        </div>
+                    `;
+                    cartesAjoutees.add(resultat.carte.referanceCartes);
+                }
+                
+                if (resultat.type === 'reference') {
+                    html += `
+                        <div class="search-result-item" onclick="scrollToCarte('${resultat.carte.referanceCartes}')">
+                            <i class="fas fa-tag" style="color: #4ecdc4; margin-right: 0.5rem;"></i>
+                            <strong>${resultat.reference.ref}</strong> - ${resultat.reference.partNumber}
+                            <br><small style="color: #6c757d;">dans ${resultat.carte.referanceCartes}</small>
+                        </div>
+                    `;
+                }
+            });
+
+            searchResults.innerHTML = html;
+            searchResults.style.display = 'block';
+        }
+
+        function filtrerCartes(resultats) {
+            const cartesMatchantes = new Set();
+            
+            resultats.forEach(resultat => {
+                cartesMatchantes.add(resultat.carte.referanceCartes);
+            });
+
+            // Filtrer les cartes affichées
+            const cartesFiltered = toutesLesCartes.filter(carte => 
+                cartesMatchantes.has(carte.referanceCartes)
+            );
+
+            afficherCartesEtReferences(cartesFiltered);
+        }
+
+        function scrollToCarte(referanceCartes) {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchBar').blur();
+            
+            const carteElement = document.getElementById(`carte-${referanceCartes}`);
+            if (carteElement) {
+                carteElement.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+                
+                // Effet de surbrillance
+                carteElement.style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.5)';
+                setTimeout(() => {
+                    carteElement.style.boxShadow = '0 5px 15px rgba(0,0,0,0.08)';
+                }, 2000);
+            }
+        }
+
+        // Fermer les résultats de recherche si on clique ailleurs
+        document.addEventListener('click', function(e) {
+            const searchContainer = document.querySelector('.search-container');
+            if (!searchContainer.contains(e.target)) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        });
+
+        // Fonctions de pop-up
+        function showPopup(title, message, type) {
+            const overlay = document.getElementById('modalOverlay');
+            const modal = document.getElementById('modal');
+            const icon = document.getElementById('modalIcon');
+            const titleElement = document.getElementById('modalTitle');
+            const messageElement = document.getElementById('modalMessage');
+
+            // Configuration selon le type
+            if (type === 'success') {
+                modal.className = 'modal modal-success';
+                icon.className = 'modal-icon success';
+                icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            } else {
+                modal.className = 'modal modal-error';
+                icon.className = 'modal-icon error';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+
+            titleElement.textContent = title;
+            messageElement.textContent = message;
+            overlay.style.display = 'flex';
+
+            // Auto-fermeture pour les succès
+            if (type === 'success') {
+                setTimeout(() => {
+                    fermerModal();
+                }, 4000);
+            }
+        }
+
+        function fermerModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById("message");
+            const icon = type === "success" ? "fas fa-check-circle" : "fas fa-exclamation-triangle";
+            
+            messageDiv.innerHTML = `
+                <div class="message ${type}">
+                    <i class="${icon}"></i>
+                    ${message}
+                </div>
+            `;
+
+            setTimeout(() => {
+                messageDiv.innerHTML = "";
+            }, 5000);
+        }
+
+        // Fonction pour basculer le thème (placeholder)
+        function toggleTheme() {
+            // Cette fonction peut être implémentée selon vos besoins
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Mode Clair';
+            } else {
+                body.classList.add('dark-mode');
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Mode Sombre';
+            }
+        }
+
+        // Initialisation au chargement de la page
+        window.onload = () => {
+            chargerToutesLesCartes();
+            
+            // Animation d'entrée pour les cartes
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        };
+
+        // Amélioration de l'expérience utilisateur pour le drag & drop
+        const fileInput = document.getElementById('excelFileInput');
+        const fileLabel = document.querySelector('.file-upload-label');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, unhighlight, false);
+        });
+
+        fileLabel.addEventListener('drop', handleDrop, false);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            fileLabel.classList.add('dragover');
+            fileLabel.style.borderColor = '#5a67d8';
+            fileLabel.style.backgroundColor = '#e6eaff';
+        }
+
+        function unhighlight(e) {
+            fileLabel.classList.remove('dragover');
+            fileLabel.style.borderColor = '#667eea';
+            fileLabel.style.backgroundColor = 'linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%)';
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            fileInput.files = files;
+            lireExcel();
+        }
+    </script>
+</body>
+</html>

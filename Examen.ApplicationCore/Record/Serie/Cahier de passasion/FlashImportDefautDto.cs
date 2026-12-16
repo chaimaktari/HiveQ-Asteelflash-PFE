@@ -8,7 +8,8 @@ namespace Asteel.ApplicationCore.Record.Serie.Cahier_de_passasion
      string Typologie,
      int NumIntervention,
      string Actions,
-     string Commentaire
+     string Commentaire,
+         string? ImageBase64
  );
 
 

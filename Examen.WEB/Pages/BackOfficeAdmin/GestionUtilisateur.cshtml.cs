@@ -6,7 +6,6 @@ using Asteel.ApplicationCore.Interfaces.IAuthentication;
 
 namespace Examen.WEB.Pages.BackOfficeAdmin
 {
-    [Authorize(Roles = "ING_QUALITE")]
     public class GestionUtilisateurModel : PageModel
     {
         private readonly IUserService _userService;

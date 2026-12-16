@@ -30,6 +30,9 @@ namespace Examen.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AffectePar")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
@@ -40,10 +43,14 @@ namespace Examen.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("ProtoId")
-                        .HasColumnType("int");
+                    b.Property<string>("NomExterne")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("RefProduit")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Statut")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -51,8 +58,6 @@ namespace Examen.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ProtoId");
 
                     b.HasIndex("UserMatricule");
 
@@ -735,6 +740,317 @@ namespace Examen.Infrastructure.Migrations
                     b.ToTable("Spis");
                 });
 
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.ActionCorrectiveAudit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AuditFlashId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("QuestionId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuditFlashId");
+
+                    b.ToTable("ActionCorrectiveAudit");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.BilanAuditFlash", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateCalcul")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Ligne")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Score")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BilanAuditFlashs");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.CalculePpm", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateDebut")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateFin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Frequence")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Ligne")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Mois")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PpmGlobale")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("PpmLigne")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("QuantiteNotOk")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteNotOkTotale")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteProduite")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteProduiteTotale")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Semaine")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SuiviParReferenceId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SuiviParReferenceId");
+
+                    b.ToTable("CalculePpm");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.CalculePpmGlobal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateDebut")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateFin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Frequence")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Mois")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PpmGlobale")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("QuantiteNotOkTotale")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteProduiteTotale")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Semaine")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CalculePpmGlobal");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.FpyMensuel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Fpy")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("GoodPcb")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Ligne")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Mois")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalCartes")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FpyMensuel");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.RebutAnnuel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Mois")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Semaine")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TauxRebutPourcent")
+                        .HasColumnType("decimal(5,3)");
+
+                    b.Property<decimal>("ValeurCaEuros")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("ValeurRebutEuros")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RebutAnnuel");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.TopDefauts", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateGeneration")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Mois")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuantiteTop1Defaut")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop1Reference")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop2Defaut")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop2Reference")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop3Defaut")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop3Reference")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop4Defaut")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop4Reference")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop5Defaut")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantiteTop5Reference")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Top1Defaut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top1Reference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top2Defaut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top2Reference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top3Defaut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top3Reference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top4Defaut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top4Reference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top5Defaut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Top5Reference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TopDefauts");
+                });
+
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.VerificationCarte", b =>
                 {
                     b.Property<int>("Id")
@@ -809,24 +1125,34 @@ namespace Examen.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("DateImport")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Defauts")
                         .HasColumnType("int");
 
                     b.Property<decimal>("FPY")
                         .HasColumnType("decimal(18,3)");
 
-                    b.Property<TimeSpan?>("HeureDebut")
-                        .IsRequired()
+                    b.Property<int>("GoodPcb")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("HeureDebut")
                         .HasColumnType("time");
 
-                    b.Property<TimeSpan?>("HeureFin")
-                        .IsRequired()
+                    b.Property<TimeSpan>("HeureFin")
                         .HasColumnType("time");
+
+                    b.Property<string>("Ligne")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("PPM")
                         .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("PPMCarte")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("PPM_Composant")
                         .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("Quantite")
@@ -863,6 +1189,9 @@ namespace Examen.Infrastructure.Migrations
 
                     b.Property<DateTime>("HeureDetection")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageBase64")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NumIntervention")
                         .HasColumnType("int");
@@ -921,6 +1250,49 @@ namespace Examen.Infrastructure.Migrations
                     b.ToTable("DerogationsSerie");
                 });
 
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion.GestionProduits", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ReferanceCartes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GestionProduits");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion.ReferenceAssociee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("GestionProduitsId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PartNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Ref")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GestionProduitsId");
+
+                    b.ToTable("ReferenceAssociee");
+                });
+
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.SuiviParReference", b =>
                 {
                     b.Property<int>("Id")
@@ -928,6 +1300,9 @@ namespace Examen.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Carte_NG")
+                        .HasColumnType("int");
 
                     b.Property<int>("CartesKO")
                         .HasColumnType("int");
@@ -937,6 +1312,9 @@ namespace Examen.Infrastructure.Migrations
 
                     b.Property<decimal>("FPY")
                         .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("GoodPcb")
+                        .HasColumnType("int");
 
                     b.Property<TimeSpan>("HeureDebut")
                         .HasColumnType("time");
@@ -966,17 +1344,206 @@ namespace Examen.Infrastructure.Migrations
                     b.Property<int>("TotalProduit")
                         .HasColumnType("int");
 
-                    b.Property<int?>("UserMatricule")
-                        .HasColumnType("int");
-
                     b.Property<string>("ligne")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserMatricule");
+                    b.HasIndex("Matricule");
 
                     b.ToTable("SuivisParReference");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Entities.AuditFlash", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Annee")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("Cinq8_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_6")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Cinq8_7")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("DateAudit")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateCreation")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("Doc1_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_6")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Doc1_7")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Esd6_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Esd6_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Esd6_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Esd6_4")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Ligne")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Mat3_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_6")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_7")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_8")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Mat3_9")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Matricule")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Mois")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("Moy7_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Moy7_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Moy7_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Moy7_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Moy7_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual2_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual2_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual2_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_10")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_6")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_7")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_8")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Qual5_9")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Secu4_6")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Semaine")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Shift")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Matricule");
+
+                    b.ToTable("AuditFlash");
                 });
 
             modelBuilder.Entity("Examen.ApplicationCore.Domain.Entite.User", b =>
@@ -1038,10 +1605,6 @@ namespace Examen.Infrastructure.Migrations
 
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.Absence", b =>
                 {
-                    b.HasOne("Asteel.ApplicationCore.Domain.Entite.Proto", null)
-                        .WithMany("Presences")
-                        .HasForeignKey("ProtoId");
-
                     b.HasOne("Examen.ApplicationCore.Domain.Entite.User", "User")
                         .WithMany("Absences")
                         .HasForeignKey("UserMatricule")
@@ -1239,6 +1802,26 @@ namespace Examen.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.ActionCorrectiveAudit", b =>
+                {
+                    b.HasOne("Asteel.ApplicationCore.Entities.AuditFlash", "AuditFlash")
+                        .WithMany("ActionsCorrectives")
+                        .HasForeignKey("AuditFlashId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AuditFlash");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.ScoreCard.CalculePpm", b =>
+                {
+                    b.HasOne("Asteel.ApplicationCore.Domain.Entite.serie.SuiviParReference", "SuiviParReference")
+                        .WithMany("CalculesPpm")
+                        .HasForeignKey("SuiviParReferenceId");
+
+                    b.Navigation("SuiviParReference");
+                });
+
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.VerificationCarte", b =>
                 {
                     b.HasOne("Examen.ApplicationCore.Domain.Entite.User", "User")
@@ -1294,11 +1877,35 @@ namespace Examen.Infrastructure.Migrations
                     b.Navigation("SuiviParReference");
                 });
 
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion.ReferenceAssociee", b =>
+                {
+                    b.HasOne("Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion.GestionProduits", "GestionProduits")
+                        .WithMany("ReferencesAssociees")
+                        .HasForeignKey("GestionProduitsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GestionProduits");
+                });
+
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.SuiviParReference", b =>
                 {
                     b.HasOne("Examen.ApplicationCore.Domain.Entite.User", "User")
                         .WithMany()
-                        .HasForeignKey("UserMatricule");
+                        .HasForeignKey("Matricule")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Entities.AuditFlash", b =>
+                {
+                    b.HasOne("Examen.ApplicationCore.Domain.Entite.User", "User")
+                        .WithMany()
+                        .HasForeignKey("Matricule")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("User");
                 });
@@ -1335,8 +1942,6 @@ namespace Examen.Infrastructure.Migrations
                     b.Navigation("DefautsDetectes");
 
                     b.Navigation("Derogations");
-
-                    b.Navigation("Presences");
                 });
 
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.Rx", b =>
@@ -1344,13 +1949,25 @@ namespace Examen.Infrastructure.Migrations
                     b.Navigation("Defauts");
                 });
 
+            modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion.GestionProduits", b =>
+                {
+                    b.Navigation("ReferencesAssociees");
+                });
+
             modelBuilder.Entity("Asteel.ApplicationCore.Domain.Entite.serie.SuiviParReference", b =>
                 {
+                    b.Navigation("CalculesPpm");
+
                     b.Navigation("DefautsDetectes");
 
                     b.Navigation("DerogationsSerie");
 
                     b.Navigation("SuivisHoraires");
+                });
+
+            modelBuilder.Entity("Asteel.ApplicationCore.Entities.AuditFlash", b =>
+                {
+                    b.Navigation("ActionsCorrectives");
                 });
 
             modelBuilder.Entity("Examen.ApplicationCore.Domain.Entite.User", b =>

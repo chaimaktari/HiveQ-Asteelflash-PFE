@@ -1,0 +1,206 @@
+﻿@page
+@model TousAuditFlashModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Globalization
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Audits Flash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/TousAuditFlash.css" />
+  
+</head>
+<body>
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test">Accueil</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmJournalier">PPM Journalier</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParSemaine">PPM Hebdo</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParMois">PPM Mensuel</a></li>
+
+                    @if (Model.IsAdminRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/RebutAnnuel">Rebut Annuel</a></li>
+                        <li><a href="/BackOfficeAdmin/TousAuditFlash" class="active">Tous Audits</a></li>
+                    }
+
+                    @if (Model.IsOperatorRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/AuditFlash">Audit Flash</a></li>
+                    }
+
+                    <li><a href="/Serie/ScoreCard/TopDefauts">Top Défauts</a></li>
+                    <li><a href="/BackOfficeAdmin/BilanAudit">Bilan Audit</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>📋 Audits Flash</h1>
+        </div>
+
+        <div class="filters-container">
+            <div class="filter-group">
+                <label for="filtreDate">📅 Date :</label>
+                <input type="date" id="filtreDate" class="filter-input" onchange="filtrerAudits()" />
+            </div>
+            <div class="filter-group">
+                <label for="filtreLigne">🏭 Ligne :</label>
+                <select id="filtreLigne" class="filter-select" onchange="filtrerAudits()">
+                    <option value="">-- Toutes --</option>
+                    <option value="L1">L1</option>
+                    <option value="L2">L2</option>
+                    <option value="L3">L3</option>
+                    <option value="L5">L5</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filtreShift">⏱ Shift :</label>
+                <select id="filtreShift" class="filter-select" onchange="filtrerAudits()">
+                    <option value="">-- Tous --</option>
+                    <option value="Matin">Matin</option>
+                    <option value="Après-midi">Après-midi</option>
+                    <option value="Nuit">Nuit</option>
+                </select>
+            </div>
+            <button class="reset-btn" onclick="reinitialiserFiltres()">🔄 Réinitialiser</button>
+        </div>
+
+        <div id="contenuInitial">
+            @foreach (var audit in Model.Audits)
+            {
+                <div class="audit-card"
+                     data-date="@audit.DateAudit.ToString("yyyy-MM-dd")"
+                     data-ligne="@audit.Ligne"
+                     data-shift="@audit.Shift">
+                    <div class="audit-header">
+                        📅 @audit.DateAudit.ToString("dd/MM/yyyy HH:mm") |
+                        👷 @audit.User?.Nom @audit.User?.Prenom |
+                        🏭 @audit.Ligne |
+                        ⏱ @audit.Shift
+                    </div>
+
+                    @{
+                        var questionsParGroupe = Model.GetQuestions(audit).GroupBy(q => q.Groupe);
+                    }
+
+                    @foreach (var groupe in questionsParGroupe)
+                    {
+                        <h4 class="group-title">@Model.GetNomGroupe(groupe.Key)</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>🔢 Question</th>
+                                    <th style="width: 80px;">✅ OK</th>
+                                    <th style="width: 80px;">❌ NOK</th>
+                                    <th>📝 Observation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var (groupeId, question, ok, nok, observation) in groupe)
+                                {
+                                    <tr>
+                                        <td>@question</td>
+                                        <td class="status-ok">@((ok == 1) ? "✅" : "")</td>
+                                        <td class="status-nok">@((nok == 1) ? "❌" : "")</td>
+                                        <td class="observation">@observation</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            }
+        </div>
+
+        <div id="resultatsAjax" class="no-results" style="display:none;">⚠️ Aucun audit trouvé avec ces filtres.</div>
+    </div>
+
+    <script>
+        // Gestion du thème
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = 'Mode Sombre';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Mode Clair';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Appliquer le thème au chargement
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').classList.remove('fa-sun');
+                document.getElementById('theme-icon').classList.add('fa-moon');
+                document.getElementById('theme-text').textContent = 'Mode Sombre';
+            }
+        });
+
+        // Logique des audits flash
+        function filtrerAudits() {
+            const date = document.getElementById("filtreDate").value;
+            const ligne = document.getElementById("filtreLigne").value;
+            const shift = document.getElementById("filtreShift").value;
+
+            const audits = document.querySelectorAll(".audit-card");
+            let visibleCount = 0;
+
+            audits.forEach(audit => {
+                const dateVal = audit.getAttribute("data-date");
+                const ligneVal = audit.getAttribute("data-ligne");
+                const shiftVal = audit.getAttribute("data-shift");
+
+                const matchDate = !date || dateVal === date;
+                const matchLigne = !ligne || ligneVal === ligne;
+                const matchShift = !shift || shiftVal === shift;
+
+                if (matchDate && matchLigne && matchShift) {
+                    audit.style.display = "block";
+                    visibleCount++;
+                } else {
+                    audit.style.display = "none";
+                }
+            });
+
+            document.getElementById("resultatsAjax").style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        function reinitialiserFiltres() {
+            document.getElementById("filtreDate").value = "";
+            document.getElementById("filtreLigne").value = "";
+            document.getElementById("filtreShift").value = "";
+            filtrerAudits();
+        }
+
+        window.onload = filtrerAudits;
+    </script>
+</body>
+@await Html.PartialAsync("_Pagination")
+</html>

@@ -10,22 +10,23 @@ namespace Asteel.ApplicationCore.Interfaces.IProto
         void AjouterProto(AddProtoDto protoDto);
         Proto ObtenirProtoParRef(string refProduit);
         void MettreAJourProto(Proto proto);
-        List<Proto> ObtenirTousLesProtos();
-        //  bool ValiderPrototype(string refProduit, bool Reunion, string fichierPLM, string fichierPRG, string commentaire, out string messageErreur);
+        public List<Proto> ObtenirTousLesProtos();
         Task<bool> SupprimerProtoAsync(string refProduit);
         Task<ProtoDetailDto?> GetDetailProtoAsync(string refProduit);
-
         Task UpdateProtoAsync(string refProduit, UpdateProtoDto dto, int userMatricule);
-
         bool ValiderPrototype(string refProduit, bool reunion, string fichierPLM, string fichierPRG, string commentaire,
-   int? derogationReference, string? derogationSujet, string? derogationFichierPath, int userMatricule, out string messageErreur);       
-            Task<(bool success, string message)> MigrerVersPreserieAsync(string refProduit, int userMatricule);
+        int? derogationReference, string? derogationSujet, string? derogationFichierPath, int userMatricule, out string messageErreur);       
+      Task<(bool success, string message)> MigrerVersPreserieAsync(string refProduit, int userMatricule);
+        // a supr //   Task<bool> AffecterUtilisateursAsync(string refProduit, List<int> matricules);
+        //a supr
+         Task<bool> AffecterUtilisateursAsync(string refProduit, List<int> matricules, int matriculeAffecteur);
+        Task<bool> AffecterUtilisateursAsync(string refProduit, List<int> matricules, int matriculeAffecteur, string? nomExterne);
 
-        Task<bool> AffecterUtilisateursAsync(string refProduit, List<int> matricules);
 
         Task<User?> FindByNomPrenomAsync(string nomPrenom);
+        Task<List<Proto>> ObtenirTousAvecStatutPour(int matriculeUser);
+        Task<List<string>> ObtenirNomsExternesGlobauxAsync(string refProduit);
 
-      
 
 
     }

@@ -71,6 +71,13 @@ namespace Examen.Infrastructure.config.SerieConfig
             builder.HasIndex(s => s.ReferanceCartes)
                    .IsUnique(); // Si ReferenceCartes doit être unique
 
+
+            builder.HasMany(s => s.CalculesPpm)
+                   .WithOne(p => p.SuiviParReference)
+                   .HasForeignKey(p => p.SuiviParReferenceId)
+                   .OnDelete(DeleteBehavior.Cascade);
+
+
         }
     }
 }

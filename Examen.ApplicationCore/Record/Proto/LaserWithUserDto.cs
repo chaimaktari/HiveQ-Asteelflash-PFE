@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Asteel.ApplicationCore.Record.Proto
+﻿namespace Asteel.ApplicationCore.Record.Proto
 {
     //pr get list de laser by refProto et user
     public record LaserWithUserDto(
@@ -14,5 +8,4 @@ namespace Asteel.ApplicationCore.Record.Proto
      string NomPrenom,
      string? ImageBase64
  );
-
 }

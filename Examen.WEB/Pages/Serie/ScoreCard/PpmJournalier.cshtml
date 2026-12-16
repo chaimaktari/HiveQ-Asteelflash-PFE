@@ -1,0 +1,131 @@
+﻿@page
+@model PpmJournalierModel
+@using Microsoft.AspNetCore.Authorization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPM Journalier</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/PpmJournalier.css" />
+</head>
+
+<body>
+    <!-- Header moderne -->
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test">Accueil</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmJournalier" class="active ">PPM Journalier</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParSemaine">PPM Hebdo</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParMois">PPM Mensuel</a></li>
+
+                    @if (Model.IsAdminRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/RebutAnnuel">Rebut Annuel</a></li>
+                        <li><a href="/BackOfficeAdmin/TousAuditFlash">Tous Audits</a></li>
+                    }
+
+                    @if (Model.IsOperatorRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/AuditFlash">Audit Flash</a></li>
+                    }
+
+                    <li><a href="/Serie/ScoreCard/TopDefauts">Top Défauts</a></li>
+                    <li><a href="/BackOfficeAdmin/BilanAudit">Bilan Audit</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2> PPM Journalier </h2>
+
+        @foreach (var groupe in Model.PpmParDate.OrderByDescending(g => g.Key))
+        {
+            var date = groupe.Key;
+            var lignes = groupe.Value;
+            var global = Model.PpmGlobalParDate.ContainsKey(date) ? Model.PpmGlobalParDate[date] : null;
+
+            <h4 class="mt-5">🗓️ Date : @date.ToString("dd/MM/yyyy")</h4>
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Ligne CMS</th>
+                        <th>Date</th>
+                        <th>Semaine</th>
+                        <th>Mois</th>
+                        <th>Année</th>
+                        <th>Quantité NOK</th>
+                        <th>Quantité produite</th>
+                        <th>PPM ligne</th>
+                        <th>Objectif PPM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lignes)
+                    {
+                        <tr>
+                            <td>@item.Ligne</td>
+                            <td>@item.DateDebut.ToString("dd/MM/yyyy")</td>
+                            <td>@item.Semaine</td>
+                            <td>@item.Mois</td>
+                            <td>@item.Annee</td>
+                            <td>@item.QuantiteNotOk</td>
+                            <td>@item.QuantiteProduite</td>
+                            <td style="background-color:@(item.PpmLigne > 400 ? "linear-gradient(135deg, #fee2e2, #fca5a5)" : "linear-gradient(135deg, #d1fae5, #6ee7b7)"); font-weight:bold; color:@(item.PpmLigne > 400 ? "#dc2626" : "#059669"); border: 2px solid @(item.PpmLigne > 400 ? "#dc2626" : "#059669");">
+                                @item.PpmLigne.ToString("N0")
+                            </td>
+                            <td>400</td>
+                        </tr>
+                    }
+                </tbody>
+
+                @if (global != null)
+                {
+                    <tfoot class="table-info fw-bold">
+                        <tr>
+                            <td colspan="5" class="text-end">PPM Global du jour</td>
+                            <td>@global.QuantiteNotOkTotale</td>
+                            <td>@global.QuantiteProduiteTotale</td>
+                            <td>@global.PpmGlobale.ToString("N0")</td>
+                            <td>400</td>
+                        </tr>
+                    </tfoot>
+                }
+            </table>
+        }
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = 'Mode Sombre';
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Mode Clair';
+            }
+        }
+    </script>
+</body>
+@await Html.PartialAsync("_Pagination")
+</html>

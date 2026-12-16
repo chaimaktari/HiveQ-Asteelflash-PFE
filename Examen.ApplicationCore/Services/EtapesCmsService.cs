@@ -14,7 +14,7 @@ namespace Asteel.ApplicationCore.Services
         private readonly IAoiService _aoiService;
         private readonly IFaiService _faiService;
 
-        // Propriété accessible après appel
+        
         public List<string> EtapesManquantes { get; private set; } = new();
 
         public EtapesCmsService(
@@ -47,14 +47,12 @@ namespace Asteel.ApplicationCore.Services
             var aoi = await _aoiService.EstCompletAoi(refProduit);
             var fai = await _faiService.EstCompletFais(refProduit);
 
-            // Vérification des erreurs techniques
             if (!vpp.success || !laser.success || !dek.success || !spi.success ||
                 !machine.success || !aoi.success || !fai.success)
             {
                 return (false, false);
             }
 
-            // Construire la liste des étapes manquantes
             if (!vpp.complet) EtapesManquantes.Add("VPP");
             if (!laser.complet) EtapesManquantes.Add("Laser");
             if (!dek.complet) EtapesManquantes.Add("DEK");

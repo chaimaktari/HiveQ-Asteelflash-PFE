@@ -96,8 +96,15 @@ namespace Examen.Infrastructure.Repository
 
         public List<Proto> ObtenirTous()
         {
+
             return _context.Protos.ToList();
             }
+     
+        public async Task<List<Proto>> ObtenirTousLesProtos()
+            {
+                return await _context.Protos.ToListAsync();
+            }
+
 
         //pr le laser
         public async Task<Proto?> ObtenirParRefAsync(string refProduit)

@@ -16,13 +16,8 @@ obj/
 *.snupkg
 packages/
 
-# Generated
-*.AssemblyInfo.cs
-*.AssemblyAttributes.cs
-
 # Secrets & local configuration
 .env
-*.env
 appsettings.Development.json
 appsettings.Local.json
 secrets.json
@@ -38,6 +33,5 @@ __pycache__/
 *.pyc
 .venv/
 
-# OS
-Thumbs.db
-.DS_Store
+# Local helper scripts
+push-aout.*

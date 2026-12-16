@@ -54,8 +54,8 @@ namespace Examen.Infrastructure.Repository
 
         public async Task UpdateUser(User user)
         {
-            _context.Users.Update(user);  // Mettre à jour l'entité User
-            await _context.SaveChangesAsync();  // Sauvegarder les changements dans la base de données
+            _context.Users.Update(user);  
+            await _context.SaveChangesAsync();  
         }
 
         public async Task SaveChangesAsync()
@@ -102,18 +102,86 @@ namespace Examen.Infrastructure.Repository
         public async Task<List<User>> GetIngenieursAsync()
         {
             return await _context.Users
-                .Where(u => u.Role.Contains("ING")) // ou == "ING_QUALITE", "ING_PROD" 
+                .Where(u => u.Role.Contains("ING"))
                 .ToListAsync();
         }
 
+        /*   public async Task<List<User>> GetUtilisateursAffectesAsync(string refProduit)
+           {
+               // 1) on récupère les users affectés
+               var users = await _context.Protos
+                   .Where(p => p.RefProduit == refProduit)
+                   .SelectMany(p => p.UtilisateursAffectes) // <- c'est TA source de vérité pour "affectés"
+                   .ToListAsync();
+
+               if (users.Count == 0) return users;
+
+               var matricules = users.Select(u => u.Matricule).ToList();
+
+               var absences = await _context.Absences
+                   .Where(a => a.RefProduit == refProduit && matricules.Contains(a.UserMatricule))
+                   .GroupBy(a => a.UserMatricule)
+                   .Select(g => g.OrderByDescending(a => a.Date).FirstOrDefault()) // le plus récent si plusieurs
+                   .ToListAsync();
+
+               var statutByUser = absences
+                   .Where(a => a != null)
+                   .ToDictionary(a => a!.UserMatricule, a => (StatutAffectation?)a!.Statut);
+
+               foreach (var u in users)
+                   u.StatutAffectationPourProto = statutByUser.TryGetValue(u.Matricule, out var st) ? st : null;
+
+               return users;
+           }
+           */
         public async Task<List<User>> GetUtilisateursAffectesAsync(string refProduit)
         {
-            var proto = await _context.Protos
-                .Include(p => p.UtilisateursAffectes)
-                .FirstOrDefaultAsync(p => p.RefProduit == refProduit);
+            var users = await _context.Protos
+                .Where(p => p.RefProduit == refProduit)
+                .SelectMany(p => p.UtilisateursAffectes)
+                .ToListAsync();
 
-            return proto?.UtilisateursAffectes.ToList() ?? new List<User>();
+            if (!users.Any())
+                return users;
+
+            var matricules = users.Select(u => u.Matricule).ToList();
+
+            var absences = await _context.Absences
+                .Where(a => a.RefProduit == refProduit && matricules.Contains(a.UserMatricule))
+                .GroupBy(a => a.UserMatricule)
+                .Select(g => g.OrderByDescending(a => a.Date).FirstOrDefault())
+                .ToListAsync();
+
+            var statutByUser = absences
+                .Where(a => a != null)
+                .ToDictionary(a => a!.UserMatricule, a => (StatutAffectation?)a!.Statut);
+
+            var nomExterneByUser = absences
+                .Where(a => a != null)
+                .ToDictionary(a => a!.UserMatricule, a => a!.NomExterne);
+
+            foreach (var user in users)
+            {
+                user.StatutAffectationPourProto = statutByUser.TryGetValue(user.Matricule, out var st) ? st : null;
+                user.NomExterneAffectation = nomExterneByUser.TryGetValue(user.Matricule, out var nom) ? nom : null;
+            }
+
+            return users;
         }
+  
+
+        /*
+         
+         public async Task<List<(User user, StatutAffectation statut)>> GetUtilisateursAffectesAsync(string refProduit)
+        {
+         return await _context.Absences
+        .Where(a => a.RefProduit == refProduit)
+        .Include(a => a.User)
+        .Select(a => new ValueTuple<User, StatutAffectation>(a.User!, a.Statut))
+        .ToListAsync();
+        } 
+
+         */
 
         public async Task AjouterAsync(Absence absence)
         {
@@ -124,8 +192,66 @@ namespace Examen.Infrastructure.Repository
         {
             await _context.SaveChangesAsync();
         }
-      
-}
+        //pr accp ou ref du affectation
+     
+        public async Task<Absence?> GetAbsenceAsync(string refProduit, int matricule)
+        {
+            return await _context.Absences
+                .Include(a => a.User)
+                .FirstOrDefaultAsync(a =>
+                    a.RefProduit == refProduit && a.UserMatricule == matricule);
+        }
+
+        public async Task<List<Absence>> GetAbsencesParUserAsync(int matriculeUser)
+        {
+            return await _context.Absences
+                .Where(a => a.UserMatricule == matriculeUser)
+                .ToListAsync();
+        }
+
+        public async Task MettreAJourAbsenceAsync(Absence absence)
+        {
+            _context.Absences.Update(absence);
+            await _context.SaveChangesAsync();
+        }
+
+         public async Task<string?> GetNomByMatriculeAsync(int matricule)
+        {
+            var user = await _context.Users
+                .Where(u => u.Matricule == matricule)
+                .Select(u => new { u.Nom, u.Prenom })
+                .FirstOrDefaultAsync();
+
+            return user != null ? $"{user.Nom} {user.Prenom}" : null;
+        }
+
+        public async Task<List<Absence>> GetAbsencesByRefProduitAndMatriculesAsync(string refProduit, List<int> matricules)
+        {
+            if (string.IsNullOrWhiteSpace(refProduit) || matricules == null || matricules.Count == 0)
+                return new List<Absence>();
+
+            return await _context.Absences
+                .Where(a => a.RefProduit == refProduit && matricules.Contains(a.UserMatricule))
+                .ToListAsync();
+        }
+
+
+
+        public async Task<List<string>> GetNomsExternesParRefProduitAsync(string refProduit)
+        {
+            if (string.IsNullOrWhiteSpace(refProduit))
+                return new List<string>();
+
+            return await _context.Absences
+                .Where(a => a.RefProduit == refProduit && !string.IsNullOrEmpty(a.NomExterne))
+                .Select(a => a.NomExterne.Trim())
+                .Distinct()
+                .ToListAsync();
+        }
+
+
 
     }
+
+}
 

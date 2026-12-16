@@ -1,14 +1,15 @@
 ﻿using Asteel.ApplicationCore.Interfaces.IProto;
 using Asteel.ApplicationCore.Record.Proto;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
 namespace Examen.WEB.Controlleur
 {
-   
-    [Authorize(Policy = "JwtPolicy")]
 
+  //  [Authorize(Policy = "JwtPolicy")]
+   [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
     [ApiController]
     [Route("api/vpp")]
     public class VppController : ControllerBase
@@ -22,7 +23,7 @@ namespace Examen.WEB.Controlleur
 
         // ✅ Vérifie si toutes les bobines attendues sont présentes
         [HttpGet("{refProduit}/Complets")]
-        //[Authorize(Roles = "TECHNICIENNE")]
+       // [Authorize(Roles = "TECHNICIENNE")]
         public async Task<IActionResult> Complet(string refProduit)
         {
             var (success, complet) = await _vppService.EstComplet(refProduit);
@@ -36,31 +37,44 @@ namespace Examen.WEB.Controlleur
 
         [HttpPost("valider/{refProduit}")]
         [Authorize(Roles = "TECHNICIENNE")]
-
         public async Task<IActionResult> ValiderBobine(string refProduit, [FromBody] VerificationVpp dto)
         {
             var claim = User.FindFirst(ClaimTypes.NameIdentifier);
             if (claim == null || !int.TryParse(claim.Value, out int matricule))
                 return Unauthorized("❌ Utilisateur non identifié.");
 
-            // 🔍 Vérification dans le nouveau fichier PLM_<refProduit>.xlsx
+            // 🔍 Vérification dans le fichier PLM
             var result = _vppService.ValiderEtExtraireDepuisPlm(refProduit, dto.PartNumber);
             if (result == null)
-                return NotFound("❌ PartNumber introuvable dans le fichier PLM.");
+            {
+                return Ok(new
+                {
+                    success = false,
+                    dejaScannee = false,
+                    message = "❌ PartNumber introuvable dans le fichier PLM."
+                });
+            }
 
-            // ✅ Vérifie si la bobine a déjà été scannée
+            // ✅ Vérifie si déjà scannée
             var dejaExistant = await _vppService.ExisteDansVppAsync(refProduit, dto.PartNumber);
             if (!dejaExistant)
             {
                 await _vppService.AjouterSansValeurAsync(refProduit, dto.PartNumber, result.Description, matricule);
             }
 
-            return Ok(result);
+            return Ok(new
+            {
+                success = true,
+                dejaScannee = dejaExistant,
+                partNumber = dto.PartNumber,
+                description = result.Description,
+                number = result.Number
+            });
         }
 
         // C BN
         [HttpPut("ajouter/{refProduit}/{refBobine}")]
-        [Authorize(Roles = "TECHNICIENNE")]
+       // [Authorize(Roles = "TECHNICIENNE")]
         public async Task<IActionResult> AjouterValeurEtCommentaire(
      string refProduit,
      string refBobine,
@@ -76,7 +90,7 @@ namespace Examen.WEB.Controlleur
 
 
         [HttpDelete("{refProduit}/{codeArticle}")]
-      //  [Authorize(Roles = "ADMIN")]
+        //  [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> SupprimerVpp(string refProduit, string codeArticle)
         {
             var (success, message) = await _vppService.SupprimerVpp(refProduit, codeArticle);

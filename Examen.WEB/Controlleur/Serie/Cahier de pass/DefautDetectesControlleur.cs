@@ -1,5 +1,6 @@
 ﻿using Asteel.ApplicationCore.Interfaces.ISerie.ICahier_de_Passasion;
 using Asteel.ApplicationCore.Record.Serie.Cahier_de_passasion;
+using Asteel.ApplicationCore.Services.ProtoService;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -39,8 +40,45 @@ namespace Examen.WEB.Controlleur.Serie.Cahier_de_pass
                 return BadRequest(new { erreur = ex.Message });
             }
         }
-    
-     
+
+        [HttpGet("{refCarte}")]
+        public async Task<IActionResult> GetByRefCarte(string refCarte)
+        {
+            try
+            {
+                var resultats = await _defautService.GetByReferanceCartesAsync(refCarte);
+                return Ok(resultats);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpGet("par-reference/{referenceCarte}")]
+        public async Task<IActionResult> GetDefautsPourCarte(string referenceCarte)
+        {
+            var resultats = await _defautService.GetDefautsParReferenceCarteAsync(referenceCarte);
+            if (resultats == null || !resultats.Any())
+                return NoContent();
+
+            return Ok(resultats);
+        }
+
+
+        [HttpDelete("supprimer/{id}")]
+        public async Task<IActionResult> Supprimer(int id)
+        {
+            try
+            {
+                await _defautService.SupprimerDefautAsync(id);
+                return Ok("🗑️ Défaut supprimé avec succès.");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
 
     }
 }

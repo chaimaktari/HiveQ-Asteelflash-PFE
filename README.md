@@ -19,7 +19,7 @@ A web platform that replaces paper-based tracking on SMT (CMS) production lines 
 
 </div>
 
-> 📄 This repository contains the application snapshot delivered during the internship (July 2025). The AI assistant and Power BI dashboards were added in the final sprint and are documented below from the project report.
+> 📄 This repository contains the **August 2025 version** of the application — Sprints 1 to 3 complete (prototypes, SMT steps, PDCA, series tracking, PPM / FPY / scrap score cards, flash audits, product management, dashboard). The AI assistant and Power BI reporting from Sprint 4 are documented below from the project report.
 
 ---
 
@@ -88,7 +88,7 @@ Asteel.sln
 │   ├── Domain/Entite/           # Entities (prototypes, SMT steps, series, defects, PDCA…)
 │   ├── IRepository/             # Repository contracts
 │   ├── InterfacesService/       # Service contracts (Auth, Proto, Pre-series, Series)
-│   ├── Services/                # Business services + PdcaReminderService
+│   ├── Services/                # Business services, ScoreCard services (PPM, FPY, audit flash, scrap), dashboard
 │   ├── Record/                  # DTOs
 │   └── PythonScripts/           # comparer_excel.py (PLM ↔ PROG) · kpi_extractor.py (AOI KPIs)
 ├── Examen.Infrastructure/       # Data access
@@ -100,8 +100,8 @@ Asteel.sln
 │   ├── Pages/BackOfficeAdmin/   # Users, NPI, PDCA details
 │   ├── Pages/Proto/             # Add / validate prototypes, defects, history
 │   ├── Pages/Production/        # VPP, Laser, DEK, SPI, Machine, Oven, FAI, KPI, AOI, RX, board validation
-│   ├── Pages/Serie/             # Series production tracking
-│   └── Controlleur/             # API controllers (pre-series & series)
+│   ├── Pages/Serie/             # Series tracking, hourly tracking, PPM, Top 5 defects, flash audits
+│   └── Controlleur/             # API controllers (prototypes, SMT steps, series, ScoreCard, dashboard)
 └── Examen.Console/
 ```
 
@@ -134,18 +134,16 @@ DirectQuery connection to SQL Server views (e.g. top defective references, produ
 **Prerequisites:** .NET 6 SDK · SQL Server / LocalDB · Python 3.11 with `pandas` and `openpyxl` · (optional) Ollama with `qwen2.5:3b`
 
 ```bash
-git clone -b Asteel https://github.com/chaimaktari/Asteel.git
-cd Asteel
+git clone https://github.com/chaimaktari/HiveQ.git
+cd HiveQ
 
 # 1. Python dependencies (used for PLM/PROG validation and KPI extraction)
 pip install pandas openpyxl
 
-# 2. Secrets — never stored in the repository (see Examen.WEB/appsettings.Example.json)
-cd Examen.WEB
-dotnet user-secrets set "Jwt:Key" "<random-secret-at-least-32-characters>"
-dotnet user-secrets set "SmtpSettings:SenderEmail" "your.email@gmail.com"
-dotnet user-secrets set "SmtpSettings:SenderPassword" "<gmail-app-password>"
-cd ..
+# 2. Secrets — never stored in the repository
+#    Copy Examen.WEB/.env.example to Examen.WEB/.env and fill in your values
+#    (loaded at startup with DotNetEnv)
+cp Examen.WEB/.env.example Examen.WEB/.env
 
 # 3. Database
 dotnet ef database update --project Examen.Infrastructure --startup-project Examen.WEB

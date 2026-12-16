@@ -123,7 +123,7 @@ namespace Asteel.ApplicationCore.Services.ProtoService
             }
         }
 
-       
+
 
         public ResultatValidation? ValiderEtExtraireDepuisPlm(string refProduit, string partNumber)
         {
@@ -352,6 +352,6 @@ namespace Asteel.ApplicationCore.Services.ProtoService
             return await _repo.GetAllWithUserAsync(refProduit);
         }
 
-       
+
     }
 }

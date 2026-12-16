@@ -16,8 +16,8 @@ namespace Asteel.ApplicationCore.Services.ProtoService
                 _derogationRepository = derogationRepository;
                 _userRepository = userRepository;
             }
-
-            public async Task<bool> AjouterDerogationAsync(int userMatricule, AddDerogationDto dto)
+     
+        public async Task<bool> AjouterDerogationAsync(int userMatricule, AddDerogationDto dto)
             {
                 if (string.IsNullOrWhiteSpace(dto.RefProduit) ||
                     dto.DerogationReference == null ||
@@ -69,6 +69,11 @@ namespace Asteel.ApplicationCore.Services.ProtoService
             await _derogationRepository.SupprimerAsync(DerogationReference);
             return true;
         }
+        public async Task<List<Derogation>> ObtenirParRefAsync(string refProduit)
+        {
+            return await _derogationRepository.ObtenirParRefAsync(refProduit);
+        }
+
 
         public async Task<List<Derogation>> ObtenirParRefProduitAsync(string refProduit)
         {

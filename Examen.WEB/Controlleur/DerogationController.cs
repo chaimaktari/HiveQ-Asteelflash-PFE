@@ -1,7 +1,5 @@
 ﻿using Asteel.ApplicationCore.Interfaces.IProto;
 using Asteel.ApplicationCore.Record.Derogation;
-using Examen.ApplicationCore.Domain.Entite;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -19,26 +17,43 @@ namespace Examen.WEB.Controlleur
             _derogationService = derogationService;
         }
 
-        // 🔽 Ajouter une dérogation
-        [HttpPost("{refProduit}/AddDerogation/{etape}")]
-        public async Task<IActionResult> Ajouter(string refProduit, string etape, [FromForm] AddDerogationDto dto)
-        {
-            var claim = User.FindFirst(ClaimTypes.NameIdentifier);
-            if (claim == null || !int.TryParse(claim.Value, out int userMatricule))
-                return Unauthorized("Utilisateur non authentifié.");
+      
+ [HttpPost("{refProduit}/AddDerogation/{etape}")]
+public async Task<IActionResult> Ajouter(string refProduit, string etape, [FromForm] AddDerogationDto dto)
+{
+    var claim = User.FindFirst(ClaimTypes.NameIdentifier);
+    if (claim == null || !int.TryParse(claim.Value, out int userMatricule))
+        return Unauthorized("Utilisateur non authentifié.");
 
-            dto.RefProduit = refProduit;
-            dto.Etape = etape;
-            dto.DateDerogation = DateTime.UtcNow;
+    dto.RefProduit = refProduit;
+    dto.Etape = etape;
+    dto.DateDerogation = DateTime.UtcNow;
 
-            var success = await _derogationService.AjouterDerogationAsync(userMatricule, dto);
-            if (!success)
-                return BadRequest("❌ Échec lors de l'ajout de la dérogation.");
+    // 📂 Enregistrement du fichier s'il existe
+    if (dto.Fichier != null && dto.Fichier.Length > 0)
+    {
+        var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "derogations");
+        Directory.CreateDirectory(uploadsFolder); // Crée le dossier si non existant
 
-            return Ok(new { message = "✅ Dérogation ajoutée avec succès." });
-        }
+        var fileName = Guid.NewGuid() + "_" + Path.GetFileName(dto.Fichier.FileName);
+        var filePath = Path.Combine(uploadsFolder, fileName);
 
-        // 🔽 Modifier une dérogation
+        using var stream = new FileStream(filePath, FileMode.Create);
+        await dto.Fichier.CopyToAsync(stream);
+
+        // 💾 Enregistrer le chemin relatif pour affichage
+        dto.DerogationFichierPath = $"/uploads/derogations/{fileName}";
+    }
+
+    var success = await _derogationService.AjouterDerogationAsync(userMatricule, dto);
+    if (!success)
+        return BadRequest("❌ Échec lors de l'ajout de la dérogation.");
+
+    return Ok(new { message = "✅ Dérogation ajoutée avec succès." });
+}
+
+
+        
         [HttpPut("reference/{refDerog}")]
         public async Task<IActionResult> Modifier(int refDerog, [FromBody] UpdateDerogationDto dto)
         {
@@ -49,7 +64,6 @@ namespace Examen.WEB.Controlleur
             return Ok(new { message = "✅ Dérogation mise à jour avec succès." });
         }
 
-        // 🔽 Supprimer une dérogation
         [HttpDelete("{refProduit}/reference/{refDerog}")]
         public async Task<IActionResult> Supprimer(int DerogationReference)
         {
@@ -60,15 +74,10 @@ namespace Examen.WEB.Controlleur
             return Ok(new { message = "✅ Dérogation supprimée." });
         }
 
-        // 🔽 Liste des dérogations par prototype
-        [HttpGet("{refProduit}")]
-        public async Task<IActionResult> GetByProto(string refProduit)
-        {
-            var result = await _derogationService.ObtenirParRefProduitAsync(refProduit);
-            return Ok(result);
-        }
+      
+      
 
-        // 🔽 Liste des dérogations par prototype + étape
+        //  Liste des dérogations par prototype + étape
         [HttpGet("{refProduit}/etape/{etape}")]
         public async Task<IActionResult> GetByEtape(string refProduit, string etape)
         {

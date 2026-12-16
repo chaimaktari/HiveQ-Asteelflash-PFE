@@ -1,0 +1,611 @@
+﻿/* ================ NAVIGATION MODERNE ================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    padding-top: 70px;
+    transition: all 0.3s ease;
+}
+
+/* Header moderne */
+.modern-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+
+    .nav-links a {
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+    }
+
+/* Toggle mode */
+.theme-toggle {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .theme-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+    }
+
+/* Mode sombre */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e2e8f0;
+}
+
+    body.dark-mode .modern-header {
+        background: rgba(30, 41, 59, 0.95);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .nav-links a {
+        color: #94a3b8;
+    }
+
+        body.dark-mode .nav-links a:hover,
+        body.dark-mode .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+    body.dark-mode .theme-toggle {
+        background: linear-gradient(135deg, #64748b, #475569);
+    }
+
+/* ================ VARIABLES CSS MODERNES ================ */
+:root {
+    --primary: #4361ee;
+    --primary-light: #4895ef;
+    --primary-dark: #3f37c9;
+    --danger: #f72585;
+    --danger-light: #f8bbd0;
+    --danger-dark: #c2185b;
+    --success: #4cc9f0;
+    --success-light: #b3e5fc;
+    --dark: #212529;
+    --dark-light: #343a40;
+    --light: #f8f9fa;
+    --light-gray: #e9ecef;
+    --border: #dee2e6;
+    --text: #212529;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Dark mode overrides */
+body.dark-mode {
+    --white: #1e293b;
+    --light: #0f172a;
+    --light-gray: #1e293b;
+    --dark: #f1f5f9;
+    --dark-light: #e2e8f0;
+    --text: #e2e8f0;
+    --border: #334155;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* ================ BASE STYLES ================ */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ================ TITRES ================ */
+.dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+    .dashboard-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--danger));
+    }
+
+/* ================ TABLEAUX CONTAINER ================ */
+.tables-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* ================ CARTES DE TABLEAUX ================ */
+.table-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+    .table-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+
+.table-header {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+    .table-header.danger {
+        background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+    }
+
+    .table-header.primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    }
+
+/* ================ STYLES DES TABLEAUX ================ */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+    .data-table th,
+    .data-table td {
+        padding: 1rem;
+        text-align: center;
+        border: 1px solid var(--border);
+    }
+
+    .data-table thead th {
+        background-color: var(--dark);
+        color: var(--white);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        position: sticky;
+        top: 0;
+    }
+
+    .data-table tbody tr:nth-child(odd) {
+        background-color: rgba(0,0,0,0.02);
+    }
+
+    .data-table tbody tr:nth-child(even) {
+        background-color: var(--light);
+    }
+
+    /* Styles spécifiques pour les lignes */
+    .data-table .top-row {
+        font-weight: 600;
+        background-color: rgba(67, 97, 238, 0.05) !important;
+    }
+
+    .data-table .quantity-row {
+        font-weight: 500;
+        background-color: rgba(67, 97, 238, 0.02) !important;
+    }
+
+    .data-table .others-row {
+        font-weight: 700;
+        background-color: var(--light-gray) !important;
+    }
+
+    /* Highlight des cellules */
+    .data-table td.highlight {
+        background-color: rgba(76, 201, 240, 0.15);
+        font-weight: 600;
+    }
+
+/* ================ SECTION POWER BI ================ */
+.powerbi-section {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+.powerbi-header {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, var(--dark), var(--dark-light));
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.powerbi-controls {
+    padding: 1rem 1.5rem;
+    background-color: var(--light);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+    .powerbi-controls label {
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .powerbi-controls select {
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background-color: var(--white);
+        font-family: inherit;
+        transition: var(--transition);
+    }
+
+        .powerbi-controls select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.25);
+        }
+
+.powerbi-iframe-container {
+    padding: 1rem;
+    background-color: var(--light);
+}
+
+.powerbi-iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ================ MODAL STYLES ================ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    width: 90%;
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--primary);
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+.close-modal {
+    color: var(--danger);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+    .close-modal:hover {
+        color: var(--danger-dark);
+        transform: rotate(90deg);
+    }
+
+.modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+    .modal-table th {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 0.75rem;
+        text-align: left;
+    }
+
+    .modal-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .modal-table tr:nth-child(even) {
+        background-color: var(--light);
+    }
+
+    .modal-table tr:hover {
+        background-color: rgba(67, 97, 238, 0.1);
+    }
+
+/* ================ RESPONSIVE DESIGN ================ */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        padding: 1.5rem;
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .data-table {
+        font-size: 0.9rem;
+    }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+        }
+
+    .modal-content {
+        width: 90%;
+        margin: 10% auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 1rem;
+    }
+
+    .dashboard-title {
+        font-size: 1.75rem;
+        padding: 1rem;
+    }
+
+    .modern-header {
+        padding: 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .user-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tables-grid {
+        gap: 1.5rem;
+    }
+
+    .table-header,
+    .powerbi-header {
+        padding: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .powerbi-iframe {
+        height: 500px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 1rem;
+    }
+
+    .modal-title {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .powerbi-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .powerbi-iframe {
+        height: 400px;
+    }
+
+    .modal-content {
+        margin: 15% auto;
+        width: 98%;
+    }
+
+    .modal-table th,
+    .modal-table td {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ================ ANIMATIONS ================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+    .table-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .table-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+.powerbi-section {
+    animation-delay: 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content {
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+/* ================ SCROLLBAR ================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+    }

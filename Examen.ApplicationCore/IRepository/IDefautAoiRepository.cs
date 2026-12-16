@@ -4,6 +4,8 @@ namespace Asteel.ApplicationCore.IRepository
 {
     public interface IDefautAoiRepository
     {
+        Task MettreAJourDetectionAsync(string refProduit, List<DefautAoi> defautsDetectes);
+
         Task AjouterListeAsync(List<DefautAoi> defauts);
         Task<List<DefautAoi>> GetByRefProduitAsync(string refProduit);
 

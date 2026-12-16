@@ -1,0 +1,100 @@
+﻿<div class="pagination-controls">
+    <button id="prevPage">⬅ Précédent</button>
+    <button id="nextPage">Suivant ➡</button>
+</div>
+<style>
+
+    .virtual-page {
+        display: none;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .pagination-controls {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+        .pagination-controls button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .pagination-controls button:disabled {
+                background-color: #ccc;
+                cursor: not-allowed;
+            }
+
+
+</style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const allSections = Array.from(document.querySelectorAll("section"));
+            const container = document.createElement("div");
+            const screenHeight = window.innerHeight;
+            let currentPageIndex = 0;
+            let pages = [];
+
+            function paginateContent() {
+                let currentPage = document.createElement("div");
+                currentPage.classList.add("virtual-page");
+                let currentHeight = 0;
+
+                allSections.forEach(section => {
+                    const clone = section.cloneNode(true);
+                    clone.style.margin = "20px 0";
+
+                    document.body.appendChild(section);
+                    const height = section.offsetHeight;
+                    document.body.removeChild(section);
+
+                    if (currentHeight + height > screenHeight && currentHeight > 0) {
+                        container.appendChild(currentPage);
+                        pages.push(currentPage);
+                        currentPage = document.createElement("div");
+                        currentPage.classList.add("virtual-page");
+                        currentHeight = 0;
+                    }
+
+                    currentPage.appendChild(clone);
+                    currentHeight += height;
+                });
+
+                if (currentPage.childNodes.length > 0) {
+                    container.appendChild(currentPage);
+                    pages.push(currentPage);
+                }
+
+                document.body.insertBefore(container, document.querySelector(".pagination-controls"));
+                showPage(0);
+            }
+
+            function showPage(index) {
+                pages.forEach((page, i) => {
+                    page.style.display = i === index ? "block" : "none";
+                });
+
+                document.getElementById("prevPage").disabled = index === 0;
+                document.getElementById("nextPage").disabled = index === pages.length - 1;
+                currentPageIndex = index;
+            }
+
+            document.getElementById("prevPage")?.addEventListener("click", () => {
+                if (currentPageIndex > 0) showPage(--currentPageIndex);
+            });
+
+            document.getElementById("nextPage")?.addEventListener("click", () => {
+                if (currentPageIndex < pages.length - 1) showPage(++currentPageIndex);
+            });
+
+            paginateContent();
+            window.addEventListener("resize", () => location.reload());
+        });
+    </script>
+

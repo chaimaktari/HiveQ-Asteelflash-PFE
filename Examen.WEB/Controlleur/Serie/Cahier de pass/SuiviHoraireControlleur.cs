@@ -37,8 +37,10 @@ namespace Examen.WEB.Controlleur.Serie.Cahier_de_pass
                     heure = c.Heure,
                     dateImport = c.DateImport.ToString("yyyy-MM-dd"),
                     cartesKO = c.CartesKO,
+                    goodPcb= c.GoodPcb,
                     produitTotal = c.ProduitTotal,
-                    ppm = c.PPM,
+                    ppm = c.PPM, //carte
+                    ppm_Composant= c.PPM_Composant,
                     fpy = c.FPY
                 }).ToList();
 

@@ -3,6 +3,8 @@ using Asteel.ApplicationCore.Record;
 using Asteel.ApplicationCore.Record.AuthentificationRecord;
 using Asteel.ApplicationCore.Repository;
 using Examen.ApplicationCore.Domain.Entite;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
@@ -24,25 +26,67 @@ namespace Asteel.ApplicationCore.Services.SingInService
             _httpContextAccessor = httpContextAccessor;
         }
 
+
+
         // 🔑 Authentification utilisateur
+        /*   public async Task<AuthResponseDTO> SignInAsync(SignInDto dto)
+           {
+               var user = await _userRepository.GetByMatriculeAsync(dto.Matricule);
+               if (user == null || !VerifyPassword(dto.MotDePasse, user.MotDePasse))
+               {
+                   throw new UnauthorizedAccessException("Matricule ou mot de passe incorrect.");
+               }
+
+               var tokens = _tokenService.GenerateTokens(user);
+
+               user.Token = tokens.Token;
+               user.RefreshToken = tokens.RefreshToken;
+               user.RefreshTokenExpiryTime = tokens.ExpirationTime;
+
+               await _userRepository.UpdateAsync(user);
+
+               return new AuthResponseDTO(tokens.Token, tokens.RefreshToken, tokens.ExpirationTime);
+           } */
+        [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
         public async Task<AuthResponseDTO> SignInAsync(SignInDto dto)
         {
             var user = await _userRepository.GetByMatriculeAsync(dto.Matricule);
             if (user == null || !VerifyPassword(dto.MotDePasse, user.MotDePasse))
-            {
                 throw new UnauthorizedAccessException("Matricule ou mot de passe incorrect.");
-            }
 
             var tokens = _tokenService.GenerateTokens(user);
 
             user.Token = tokens.Token;
             user.RefreshToken = tokens.RefreshToken;
             user.RefreshTokenExpiryTime = tokens.ExpirationTime;
-
             await _userRepository.UpdateAsync(user);
+
+            // 🔥 CRÉATION DES COOKIES JWT
+            SetJwtCookies(tokens);
 
             return new AuthResponseDTO(tokens.Token, tokens.RefreshToken, tokens.ExpirationTime);
         }
+        [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+        private void SetJwtCookies(AuthResponseDTO tokens)
+        {
+            var context = _httpContextAccessor.HttpContext!;
+            context.Response.Cookies.Append("AccessToken", tokens.Token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = tokens.ExpirationTime
+            });
+
+            context.Response.Cookies.Append("RefreshToken", tokens.RefreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddDays(7)
+            });
+        }
+
 
         // 🔒 Vérification mot de passe (BCrypt ou SHA-256)
         private bool VerifyPassword(string enteredPassword, string storedHashedPassword)
@@ -57,6 +101,28 @@ namespace Asteel.ApplicationCore.Services.SingInService
             var hashedPassword = Convert.ToBase64String(hashedBytes);
             return hashedPassword == storedHashedPassword;
         }
+        [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+        public async Task<AuthResponseDTO?> RefreshTokenAsync(string refreshToken)
+        {
+            var user = await _userRepository.GetByRefreshTokenAsync(refreshToken);
+            if (user == null || user.RefreshTokenExpiryTime <= DateTime.UtcNow)
+                return null;
+
+            var newTokens = _tokenService.GenerateTokens(user);
+
+            user.Token = newTokens.Token;
+            user.RefreshToken = newTokens.RefreshToken;
+            user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
+            await _userRepository.UpdateAsync(user);
+
+            // 🔥 MAJ COOKIES JWT après Refresh
+            SetJwtCookies(newTokens);
+
+            return new AuthResponseDTO(newTokens.Token, newTokens.RefreshToken, newTokens.ExpirationTime);
+        }
+
+
+
 
         // 🔓 Déconnexion
         public async Task LogoutAsync(string refreshToken)
@@ -137,7 +203,7 @@ namespace Asteel.ApplicationCore.Services.SingInService
             return BCrypt.Net.BCrypt.HashPassword(password);
         }
 
-
+        /*
         public async Task<AuthResponseDTO?> RefreshTokenAsync(string refreshToken)
         {
             var user = await _userRepository.GetByRefreshTokenAsync(refreshToken);
@@ -154,8 +220,7 @@ namespace Asteel.ApplicationCore.Services.SingInService
             return tokens;
         }
 
-
-
+        */
 
     }
 }

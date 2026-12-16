@@ -9,7 +9,15 @@ namespace Asteel.ApplicationCore.Interfaces.ISerie.ICahier_de_Passasion
         Task AjouterDefautsDepuisRefProduitAsync(string refProduit, FlashImportDefautDto dto);
    
         Task AjouterDefautUniqueAsync(string refCarte, FlashImportDefautDto dto, int userMatricule);
+        //hethi
        Task AjouterDefautsAsync(string refCarte, List<FlashImportDefautDto> dtos, int userMatricule);
+
+        Task SupprimerDefautAsync(int id);
+        Task<List<DefautDetecteSerie>> GetByReferanceCartesAsync(string refCarte);
+        
+        Task<List<DefautDetecteSerie>> GetDefautsParReferenceCarteAsync(string referenceCarte);
+
+
 
 
     }

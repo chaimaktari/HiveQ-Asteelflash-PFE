@@ -1,9 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using static Examen.WEB.Pages.Production.KpiModel;
 
-public class KpiModel : PageModel
-{ 
-    public void OnGet()
+namespace Examen.WEB.Pages.Production
+{
+    public class KpiModel : PageModel
     {
+        [BindProperty(SupportsGet = true)]
+        public string RefProduit { get; set; }
+        public void OnGet()
+        {
 
+        }
     }
 }

@@ -14,7 +14,8 @@ namespace Asteel.ApplicationCore.IRepository
         Task MettreAJourAsync(Proto proto);
         //pr affectation
         Task<Proto?> ObtenirParIdAsync(string refProduit);
-
+        Task<List<Proto>> ObtenirTousLesProtos();
+       
 
     }
 }

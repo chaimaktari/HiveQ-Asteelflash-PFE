@@ -1,4 +1,5 @@
 ﻿@page
+@using Asteel.ApplicationCore.Domain.Entite
 @using Microsoft.AspNetCore.Authorization
 @model Examen.WEB.Pages.BackOfficeAdmin.GestionNpiModel
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
@@ -9,138 +10,210 @@
 <head>
     <meta charset="utf-8" />
     <title>Gestion NPI - BackOffice</title>
-    <link rel="stylesheet" href="~/css/backofficeAdmin.css" />
-    <link rel="stylesheet" href="~/css/gestionNpi.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/BOGestionNpi.css" />
 </head>
+
 <body>
-    <!-- ☰ TOGGLE BUTTON -->
-    <button class="toggle-btn top-left" onclick="toggleSidebar()">☰</button>
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="/BackOfficeAdmin/GestionNpi" class="active"><i class="fas fa-flask"></i> Gestion NPI</a></li>
+                    <li><a href="/Serie/Historique"><i class="fas fa-cog"></i>Historique Série</a></li>
+                    <li><a href="/BackOfficeAdmin/GestionUtilisateur"><i class="fas fa-users"></i> Utilisateurs</a></li>
+                    <li><a href="/proto/historiqueProto"><i class="fas fa-history"></i> Historique Proto</a></li>
 
-    <!-- 🔘 SIDEBAR -->
-    <div class="sidebar" id="sidebar">
-        <div class="top-header">
-            <div class="logo-header">AsteelFlash</div>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+                <a href="/Auth/Logout" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
         </div>
-        <ul class="menu">
-            <li><a asp-page="/BackOfficeAdmin/Accueil">🏠 Accueil</a></li>
-            <li class="active"><a asp-page="/BackOfficeAdmin/GestionNpi">🧪 Gestion NPI</a></li>
-            <li><a asp-page="/BackOfficeAdmin/GestionSerie">🔧 Gestion Série</a></li>
-            <li><a asp-page="/BackOfficeAdmin/GestionUtilisateur">👥 Utilisateurs</a></li>
-            <li><a asp-page="/BackOfficeAdmin/Historique">🕘 Historique</a></li>
-            <li><a asp-page="/BackOfficeAdmin/Dashboards">📊 Dashboard</a></li>
-            <li><a asp-page="auth/Logout">🚪 Déconnexion</a></li>
-        </ul>
-    </div>
+    </header>
 
-    <!-- 🔳 CONTENU CENTRAL -->
-    <div class="glass-panel">
-        <div class="content">
-            <div class="npi-table">
-                <h3> Liste des Prototypes </h3>
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Gestion des Prototypes</h1>
+            <p class="page-subtitle">Gérez et suivez tous vos prototypes NPI</p>
+        </div>
 
-                <!-- 🔍 Barre de recherche -->
-                <form id="filter-form" method="get" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-                    <input type="text" id="search-input" name="SearchTerm" value="@Model.SearchTerm" placeholder="🔍 Rechercher..." style="flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc;" autocomplete="off" />
-                    <select id="statut-select" name="SelectedStatut" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc;">
+        <div class="content-container fade-in">
+          
+            <form id="filter-form" method="get">
+                <div class="search-container">
+                    <div style="position: relative; flex: 1;">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search-input" name="SearchTerm" value="@Model.SearchTerm"
+                               placeholder="Rechercher par référence, client..." class="search-input" autocomplete="off" />
+                    </div>
+                    <select id="statut-select" name="SelectedStatut" class="status-select">
                         <option value="">Tous les statuts</option>
                         <option value="inactive" selected="@(Model.SelectedStatut == "inactive")">Création</option>
                         <option value="active" selected="@(Model.SelectedStatut == "active")">Validé</option>
                     </select>
-                </form>
-
-                <!-- 🔁 Résultats -->
-                <div id="npi-results">
-                    @if (Model.Protos == null || !Model.Protos.Any())
-                    {
-                        <p style="color: red; font-weight: bold;">❌ Aucun résultat trouvé.</p>
-                    }
-                    else
-                    {
-                        <table class="table-npi">
-                            <thead>
-                                <tr>
-                                    <th>Référence</th>
-                                    <th>Statut</th>
-                                    <th>Client</th>
-                                    <th>Date</th>
-                                    <th>PCB</th>
-                                    <th>ligne CMS</th>
-                                    <th>ligne Production</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var proto in Model.Protos)
-                                {
-                                    <tr>
-                                        <td>@proto.RefProduit</td>
-                                        <td>@proto.Statut</td>
-                                        <td>@proto.Client</td>
-                                        <td>@proto.Date.ToString("dd/MM/yyyy")</td>
-                                        <td>@proto.PCB</td>
-                                        <td>@proto.LigneProductionCms</td>
-                                        <td>@proto.LigneProduction</td>
-                                        <td>
-                                            <a href="#" class="btn btn-view" data-ref="@proto.RefProduit">👁 Voir</a>
-                                            <button type="button" class="btn btn-edit" data-ref="@proto.RefProduit">✏ Modifier</button>
-                                            <form method="post" asp-page-handler="Delete" class="delete-form" data-ref="@proto.RefProduit" style="display:inline;">
-                                                <input type="hidden" name="refProduit" value="@proto.RefProduit" />
-                                                <button type="button" class="btn btn-delete btn-show-modal">🗑 Supprimer</button>
-                                                <a class="btn btn-info" href="/Production/DetailsProduction?refProduit=@proto.RefProduit">🔍 Détails</a>
-                                                <button class="btn btn-secondary" type="button" onclick="ouvrirPopupAffectation('@proto.RefProduit')">👥 Affecter utilisateurs</button>
-                                                <button class="btn btn-tertiary" type="button" onclick="voirUtilisateursAffectes('@proto.RefProduit')">
-                                                    📋 Liste utilisateurs
-                                                </button>
-
-
-                                            </form>
-                                        </td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    }
-                 
                 </div>
+            </form>
+            <div id="npi-results">
+                @if (Model.Protos == null || !Model.Protos.Any())
+                {
+                    <div class="empty-message">
+                        <div class="empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <p>Aucun prototype trouvé pour les critères sélectionnés</p>
+                    </div>
+                }
+                else
+                {
+                   <table class="modern-table">
+    <thead>
+        <tr>
+            <th>Reference</th>
+            <th>Statut</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>PCB</th>
+            <th>Ligne CMS</th>
+            <th>Ligne Production</th>
+            <th>Contenue laser</th>
+            <th>Affecté par</th>
+            <th>Actions</th>
+            <th>Affectation</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var proto in Model.Protos)
+        {
+            <tr>
+                <td><strong>@proto.RefProduit</strong></td>
+                <td>
+                    <span class="status-badge @(proto.Statut?.ToString() == "inactive" ? "status-creation" : "status-valide")">
+                        @(proto.Statut?.ToString() == "inactive" ? "Création" : "Validé")
+                    </span>
+                </td>
+                <td>@proto.Client</td>
+                <td>@proto.Date.ToString("dd/MM/yyyy")</td>
+                <td>@proto.PCB</td>
+                <td>@proto.LigneProductionCms</td>
+                <td>@proto.LigneProduction</td>
+                <td>@(string.IsNullOrWhiteSpace(proto.ContenueLaser) ? "-" : proto.ContenueLaser)</td>
+                
+                <!-- ✅ Affichage du pilote -->
+                <td>@(string.IsNullOrWhiteSpace(proto.AffectePar) ? "-" : proto.AffectePar)</td>
+
+                <!-- ✅ Colonne ACTIONS -->
+                <td>
+                    <div class="actions-menu">
+                        <button class="actions-trigger" onclick="toggleActionsMenu(this)">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="actions-dropdown">
+                            <a href="#" class="action-item action-view" data-ref="@proto.RefProduit">
+                                <i class="fas fa-eye"></i> Voir détails
+                            </a>
+                            <button type="button" class="action-item action-edit" data-ref="@proto.RefProduit">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <div class="action-separator"></div>
+                            <a class="action-item action-info" href="/Production/DetailsProduction?refProduit=@proto.RefProduit">
+                                <i class="fas fa-info-circle"></i> Voir production
+                            </a>
+                            <button class="action-item action-assign" type="button" onclick="ouvrirPopupAffectation('@proto.RefProduit'); closeAllMenus();">
+                                <i class="fas fa-user-plus"></i> Affecter utilisateurs
+                            </button>
+                            <button class="action-item action-list" type="button" onclick="voirUtilisateursAffectes('@proto.RefProduit'); closeAllMenus();">
+                                <i class="fas fa-users"></i> Liste utilisateurs
+                            </button>
+                            <div class="action-separator"></div>
+                            <form method="post" asp-page-handler="Delete" class="delete-form" data-ref="@proto.RefProduit" style="margin: 0;">
+                                <input type="hidden" name="refProduit" value="@proto.RefProduit" />
+                                <button type="button" class="action-item action-delete btn-show-modal">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    @if (proto.Presences == StatutAffectation.EN_ATTENTE)
+                    {
+                        <button class="btn btn-success" onclick="accepterAffectation('@proto.RefProduit')">✅ Accepter</button>
+                        <button class="btn btn-danger" onclick="refuserAffectation('@proto.RefProduit')">❌ Refuser</button>
+                    }
+                    else if (proto.Presences == StatutAffectation.ACCEPTE)
+                    {
+                        <span class="status-badge status-accepte">✅ Acceptée</span>
+                    }
+                    else if (proto.Presences == StatutAffectation.REFUSE)
+                    {
+                        <span class="status-badge status-refuse">❌ Refusée</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+                }
             </div>
         </div>
-    </div>
-
-
-    <div id="modalUtilisateursAffectes" class="modal" style="display:none;">
-        <div class="modal-content" style="width: 700px;">
-            <span onclick="fermerListeUtilisateurs()" style="float:right; cursor:pointer;">❌</span>
+    </main>
+    <div id="modalUtilisateursAffectes" class="modal">
+        <div class="modal-content" style="width: 800px;">
+            <button class="close-modal" onclick="fermerListeUtilisateurs()">
+                <i class="fas fa-times"></i>
+            </button>
             <div id="utilisateurs-proto-section"></div>
         </div>
     </div>
-
-    <!-- ❌ Modale de confirmation -->
     <div id="deleteModal" class="modal">
-        <div class="modal-content">
-            <p id="deleteMessage">❗ vous etes sûr de vouloir supprimer ce prototype ?</p>
-            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
-                <button id="confirmDelete" class="btn-confirm" title="Oui">✅</button>
-                <button id="cancelDelete" class="btn-cancel" title="Annuler">❌</button>
+        <div class="modal-content" style="width: 400px;">
+            <h3 style="text-align: center; color: #dc2626;">
+                <i class="fas fa-exclamation-triangle"></i> Confirmation
+            </h3>
+            <p id="deleteMessage" style="text-align: center; margin: 1rem 0;">
+                Êtes-vous sûr de vouloir supprimer ce prototype ?
+            </p>
+            <div class="modal-actions">
+                <button id="confirmDelete" class="btn-confirm">
+                    <i class="fas fa-check"></i> Confirmer
+                </button>
+                <button id="cancelDelete" class="btn-cancel">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
             </div>
         </div>
     </div>
-    <!-- Modal pour Modifier le Prototype -->
     <div id="updateModal" class="modal">
-        <div class="modal-content">
-            <h3>Modifier le Prototype</h3>
+        <div class="modal-content" style="width: 600px;">
+            <button class="close-modal" id="cancelUpdate">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3><i class="fas fa-edit"></i> Modifier le Prototype</h3>
             <form id="updateForm" method="post" asp-page-handler="Update">
                 <input type="hidden" id="updateRefProduit" name="RefProduit" />
 
-                <label for="updateClient">Client :</label>
+                <label for="updateClient"><i class="fas fa-building"></i> Client :</label>
                 <input type="text" id="updateClient" name="Client" />
 
-                <label for="updateDate">Date de production :</label>
+                <label for="updateDate"><i class="fas fa-calendar"></i> Date de production :</label>
                 <input type="date" id="updateDate" name="Date" />
 
-                <label for="updateLigneProduction">Ligne de production :</label>
+                <label for="updateLigneProduction"><i class="fas fa-cogs"></i> Ligne de production :</label>
                 <input type="text" id="updateLigneProduction" name="LigneProduction" />
 
-                <label for="updateLigneCms">Ligne CMS :</label>
+                <label for="updateLigneCms"><i class="fas fa-industry"></i> Ligne CMS :</label>
                 <select id="updateLigneCms" name="LigneProductionCms">
                     <option value="">-- Sélectionner une ligne --</option>
                     <option value="L1">L1</option>
@@ -152,70 +225,71 @@
                     <option value="L7">L7</option>
                 </select>
 
-                <label for="updatePcb">PCB :</label>
+                <label for="updatePcb"><i class="fas fa-microchip"></i> PCB :</label>
                 <input type="text" id="updatePcb" name="PCB" />
 
-                <label for="updateContenuLaser">Contenu Laser :</label>
+                <label for="updateContenuLaser"><i class="fas fa-laser"></i> Contenu Laser :</label>
                 <input type="text" id="updateContenuLaser" name="ContenueLaser" />
 
-
-                <label for="updateReunion">Réunion J-1 :</label>
+                <label for="updateReunion"><i class="fas fa-users"></i> Réunion J-1 :</label>
                 <select id="updateReunion" name="Reunion">
                     <option value="">-- Choisir --</option>
                     <option value="true">✅ Oui</option>
                     <option value="false">❌ Non</option>
                 </select>
 
-                <label for="updateStatut">Statut :</label>
+                <label for="updateStatut"><i class="fas fa-info-circle"></i> Statut :</label>
                 <select id="updateStatut" name="Statut">
                     <option value="">-- Choisir un statut --</option>
                     <option value="inactive">Création</option>
                     <option value="active">Validé</option>
                 </select>
 
-                <label for="updateCommentaire">📝 Commentaire :</label>
-                <textarea id="updateCommentaire" name="Commentaire" rows="3" placeholder="Indiquez un commentaire si réunion non faite" style="width:100%; padding:6px; border-radius:6px;"></textarea>
+                <label for="updateCommentaire"><i class="fas fa-comment"></i> Commentaire :</label>
+                <textarea id="updateCommentaire" name="Commentaire" rows="3" placeholder="Indiquez un commentaire si réunion non faite"></textarea>
 
-
-                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 15px;">
-                    <button type="submit" class="btn-confirm">✅ Enregistrer</button>
-                    <button type="button" id="cancelUpdate" class="btn-cancel">❌ Annuler</button>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-confirm">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('updateModal').style.display='none'">
+                        <i class="fas fa-times"></i> Annuler
+                    </button>
                 </div>
             </form>
         </div>
     </div>
-    <!-- Modal de Détails -->
+
     <div id="detailModal" class="modal">
-        <div class="modal-blur-background"></div> <!-- fond flou -->
-        <div class="modal-content">
-            <span id="closeModal">❌ <span style="font-size:14px;">Fermer</span></span>
-            <h3>Détails du prototype</h3>
-            <div id="detailContent" class="modal-grid">Chargement...</div>
+        <div class="modal-content" style="width: 700px;">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3><i class="fas fa-info-circle"></i> Détails du prototype</h3>
+            <div id="detailContent">Chargement...</div>
         </div>
     </div>
-    <div id="affectationPopup" class="modal" style="display:none;">
-        <div class="modal-content" style="width:600px;">
-            <h3>👥 Affecter des utilisateurs à <span id="ref-proto-cible" style="color:blue;"></span></h3>
-            <input type="text" id="search-user" placeholder="🔍 Rechercher un utilisateur..." oninput="filtrerUtilisateurs()" style="width:100%; margin-bottom:10px;" />
-            <div id="liste-users" style="max-height:300px; overflow-y:auto;"></div>
-            <div style="text-align:right; margin-top:10px;">
-                <button class="btn-confirm" onclick="envoyerAffectation()">✅ Affecter</button>
-                <button class="btn-cancel" onclick="fermerPopupAffectation()">❌ Annuler</button>
-            </div>
-        </div>
-    </div>
-    <div id="affectationPopup" class="modal" style="display:none;">
-        <div class="modal-content" style="width:600px;">
-            <h3>👥 Affecter des utilisateurs à <span id="ref-proto-cible" style="color:blue;"></span></h3>
+
+    <div id="affectationPopup" class="modal">
+        <div class="modal-content" style="width: 700px;">
+            <button class="close-modal" onclick="fermerPopupAffectation()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3><i class="fas fa-user-plus"></i> Affecter des utilisateurs à <span id="ref-proto-cible" style="color: #667eea; font-weight: bold;"></span></h3>
 
             <input type="text" id="search-user" placeholder="🔍 Rechercher par nom ou prénom..."
-                   oninput="filtrerUtilisateurs()" style="width:100%; margin-bottom:10px;" />
+                   oninput="filtrerUtilisateurs()" style="width: 100%; margin-bottom: 1rem; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 12px;" />
 
-            <div id="liste-users" style="max-height:300px; overflow-y:auto;"></div>
+            <div id="liste-users" style="max-height: 400px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem;"></div>
 
-            <div style="text-align:right; margin-top:10px;">
-                <button class="btn-confirm" onclick="envoyerAffectation()">✅ Affecter</button>
-                <button class="btn-cancel" onclick="fermerPopupAffectation()">❌ Annuler</button>
+           
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="envoyerAffectation()">
+                    <i class="fas fa-check"></i> Affecter
+                </button>
+                <button class="btn-cancel" onclick="fermerPopupAffectation()">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
             </div>
         </div>
     </div>
@@ -223,10 +297,12 @@
     @if (TempData["SuccessMessage"] != null)
     {
         <div id="successModal" class="modal" style="display:flex;">
-            <div class="modal-content">
-                <h3 style="text-align: center; color: #28a745;">✅ Succès</h3>
-                <p style="text-align: center;">@TempData["SuccessMessage"]</p>
-                <div style="display: flex; justify-content: center; margin-top: 15px;">
+            <div class="modal-content" style="width: 400px;">
+                <h3 style="text-align: center; color: #10b981;">
+                    <i class="fas fa-check-circle"></i> Succès
+                </h3>
+                <p style="text-align: center; margin: 1rem 0;">@TempData["SuccessMessage"]</p>
+                <div class="modal-actions">
                     <button onclick="closeSuccessModal()" class="btn-confirm">Fermer</button>
                 </div>
             </div>
@@ -234,6 +310,7 @@
     }
 
     <script>
+        const currentMatricule = "@User.FindFirst("matricule")?.Value";
         let utilisateurs = [];
         let refProduitSelectionne = "";
 
@@ -242,26 +319,72 @@
             document.getElementById("ref-proto-cible").textContent = refProduit;
 
             const res = await fetch("/a/protos/all", { credentials: "include" });
-
             utilisateurs = await res.json();
 
             afficherUtilisateurs(utilisateurs);
             document.getElementById("affectationPopup").style.display = "flex";
         }
 
-        function afficherUtilisateurs(list) {
+     /*   function afficherUtilisateurs(list) {
             const container = document.getElementById("liste-users");
             container.innerHTML = "";
             list.forEach(u => {
                 const div = document.createElement("div");
+                div.style.cssText = "padding: 0.75rem; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 0.75rem;";
                 div.innerHTML = `
-                    <label>
-                        <input type="checkbox" class="user-checkbox" value="${u.matricule}" />
-                        ${u.nom} ${u.prenom} — ${u.email}
-                    </label>`;
+                                    <input type="checkbox" class="user-checkbox" value="${u.matricule}" style="width: 18px; height: 18px;" />
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 500; color: #1e293b;">${u.nom} ${u.prenom}</div>
+                                        <div style="font-size: 0.85rem; color: #64748b;">${u.email}</div>
+                                    </div>`;
                 container.appendChild(div);
             });
+        }*/
+        function afficherUtilisateurs(list) {
+            const container = document.getElementById("liste-users");
+            container.innerHTML = "";
+
+            list.forEach(u => {
+                const div = document.createElement("div");
+                div.style.cssText = "padding: 0.75rem; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 0.75rem;";
+                div.innerHTML = `
+                    <input type="checkbox" class="user-checkbox" value="${u.matricule}" style="width: 18px; height: 18px;" />
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #1e293b;">${u.nom} ${u.prenom}</div>
+                        <div style="font-size: 0.85rem; color: #64748b;">${u.email}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            // Ajouter le champ commentaire global en bas
+            const commentaireDiv = document.createElement("div");
+            commentaireDiv.style.cssText = "padding: 0.75rem; margin-top: 1rem; border-top: 1px solid #ccc;";
+            commentaireDiv.innerHTML = `
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Commentaire / Nom externe :</label>
+                <textarea id="nomExterneGlobal" placeholder="Ajouter un commentaire global" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+            `;
+            container.appendChild(commentaireDiv);
         }
+        async function afficherNomsExternes(refProduit) {
+            try {
+                const res = await fetch(`/a/Pprotos/${refProduit}/noms-externes`, { credentials: "include" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const nomsExternes = await res.json();
+
+                const container = document.getElementById("noms-externes-container");
+                if (nomsExternes.length === 0) {
+                    container.innerHTML = "<p><em>Aucun nom externe trouvé.</em></p>";
+                } else {
+                    container.innerHTML = "<ul>" + nomsExternes.map(n => `<li>${n}</li>`).join("") + "</ul>";
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById("noms-externes-container").innerHTML = `<p style="color:red;">Erreur lors du chargement des noms externes.</p>`;
+            }
+        }
+
 
         function filtrerUtilisateurs() {
             const val = document.getElementById("search-user").value.toLowerCase();
@@ -270,10 +393,12 @@
             );
             afficherUtilisateurs(filtres);
         }
-
+       /*
+       
         async function envoyerAffectation() {
             const selected = Array.from(document.querySelectorAll(".user-checkbox:checked")).map(c => parseInt(c.value));
             if (selected.length === 0) return alert("❌ Sélectionnez au moins un utilisateur.");
+
             const res = await fetch(`/a/protos/${refProduitSelectionne}/affecter-utilisateurs`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -285,59 +410,243 @@
                 alert("✅ Utilisateurs affectés !");
                 fermerPopupAffectation();
             } else {
-                alert("❌ Erreur lors de l’affectation.");
+                alert("❌ Erreur lors de l'affectation.");
             }
         }
-        function voirUtilisateursAffectes(refProduit) {
-            const section = document.getElementById("utilisateurs-proto-section");
-            section.innerHTML = `<h3>⏳ Chargement des utilisateurs pour ${refProduit}...</h3>`;
-            document.getElementById("modalUtilisateursAffectes").style.display = "flex";
+        */
+        async function envoyerAffectation() {
+            const selected = Array.from(document.querySelectorAll(".user-checkbox:checked")).map(c => parseInt(c.value));
+            const nomExterne = document.getElementById("nomExterneGlobal").value || null;
 
-            fetch(`/api/user/${refProduit}/utilisateurs-affectes`, { credentials: "include" })
-                .then(res => res.json())
-                .then(users => {
-                    let html = `<h3>👥 Utilisateurs affectés à <span style="color:blue">${refProduit}</span></h3>`;
-                    html += `<table class="table-npi"><thead>
-                                <tr>
-                                    <th>Nom</th>
-                                    <th>Prénom</th>
-                                    <th>Email</th>
-                                    <th>Rôle</th>
-                                    <th>Présent ?</th>
-                                    <th>Motif (si absent)</th>
-                                </tr>
-                            </thead><tbody>`;
+            if (selected.length === 0) {
+                return alert("❌ Sélectionnez au moins un utilisateur.");
+            }
 
-                    users.forEach((u, index) => {
-                        const checkboxId = `present-${index}`;
-                        const motifId = `motif-${index}`;
-                        html += `
-                            <tr>
-                                <td>${u.nom}</td>
-                                <td>${u.prenom}</td>
-                                <td>${u.email}</td>
-                                <td>${u.role}</td>
-                                <td>
-                                    <input type="checkbox" id="${checkboxId}" data-matricule="${u.matricule}" onchange="toggleMotif('${checkboxId}', '${motifId}')" checked />
-                                </td>
-                                <td>
-                                    <input type="text" id="${motifId}" placeholder="Motif d'absence" disabled style="width: 100%;" />
-                                </td>
-                            </tr>`;
-                    });
+            const body = {
+                utilisateurs: selected,
+                nomExterne: nomExterne
+            };
 
-                    html += `</tbody></table>
-                             <div style="text-align: right; margin-top: 10px;">
-                                <button class="btn-confirm" onclick="enregistrerAbsences('${refProduit}')">📤 Enregistrer</button>
-                             </div>`;
+            const res = await fetch(`/a/protos/${refProduitSelectionne}/affecter-utilisateurs`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify(body)
+            });
 
-                    section.innerHTML = html;
-                })
-                .catch(err => {
-                    section.innerHTML = `<p style="color:red;">❌ Erreur de chargement des utilisateurs.</p>`;
-                });
+            if (res.ok) {
+                alert("✅ Utilisateurs affectés !");
+                fermerPopupAffectation();
+            } else {
+                alert("❌ Erreur lors de l'affectation.");
+            }
         }
 
+        // Badge joli pour le statut
+        function renderBadge(statut) {
+            if (!statut || statut === "EN_ATTENTE") return '<span class="status-badge status-attente">🕒 En attente</span>';
+            if (statut === "ACCEPTE") return '<span class="status-badge status-accepte">✅ Accepté</span>';
+            if (statut === "REFUSE") return '<span class="status-badge status-refuse">❌ Refusé</span>';
+            return `<span class="status-badge">${statut}</span>`;
+        }
+
+        // Met à jour le statut (DOM) d'une ligne
+        function setRowStatut(row, newStatut) {
+            const statutCell = row.querySelector(".js-statut");
+            const actionCell = row.querySelector(".js-action");
+            if (statutCell) statutCell.innerHTML = renderBadge(newStatut);
+            if (actionCell) actionCell.innerHTML = ""; // on enlève les boutons après action
+        }
+        function accepterAffectation(refProduit) {
+            accepterAffectationInline(refProduit, event.currentTarget);
+        }
+        function refuserAffectation(refProduit) {
+            refuserAffectationInline(refProduit, event.currentTarget);
+        }
+
+        
+        function setRowStatut(row, statut) {
+            const td = row.querySelector('td:last-child');
+            if (!td) return;
+            td.innerHTML = (statut === 'ACCEPTE')
+                ? '<span class="status-badge status-accepte">✅ Acceptée</span>'
+                : '<span class="status-badge status-refuse">❌ Refusée</span>';
+        }
+
+        async function accepterAffectationInline(refProduit, btn) {
+            const row = btn.closest('tr');
+            const res = await fetch('/api/user/accepter', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ refProduit, matricule: currentMatricule })
+            });
+            if (res.ok) setRowStatut(row, 'ACCEPTE');
+            else alert('❌ Erreur.');
+        }
+
+        async function refuserAffectationInline(refProduit, btn) {
+            const row = btn.closest('tr');
+            const res = await fetch('/api/user/refuser', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ refProduit, matricule: currentMatricule })
+            });
+            if (res.ok) setRowStatut(row, 'REFUSE');
+            else alert('❌ Erreur.');
+        }
+
+        
+        function toggleMotif(checkboxId, motifId) {
+            const checked = document.getElementById(checkboxId).checked;
+            const motif = document.getElementById(motifId);
+            motif.disabled = checked;
+            if (checked) motif.value = "";
+        }
+        // 1. Modifiez la fonction voirUtilisateursAffectes pour inclure l'affichage des noms externes
+        async function voirUtilisateursAffectes(refProduit) {
+            const section = document.getElementById("utilisateurs-proto-section");
+            section.innerHTML = `<h3 style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Chargement des utilisateurs pour ${refProduit}...</h3>`;
+            document.getElementById("modalUtilisateursAffectes").style.display = "flex";
+
+            try {
+                // Charger les utilisateurs affectés
+                const resUsers = await fetch(`/api/user/${refProduit}/utilisateurs-affectes`, { credentials: "include" });
+                if (!resUsers.ok) throw new Error(`HTTP ${resUsers.status}`);
+                const users = await resUsers.json();
+
+                // Charger les noms externes
+                const resNoms = await fetch(`/a/protos/${refProduit}/noms-externes`, { credentials: "include" });
+                let nomsExternes = [];
+                if (resNoms.ok) {
+                    nomsExternes = await resNoms.json();
+                }
+
+                let html = `
+                    <h3><i class="fas fa-users"></i> Utilisateurs affectés à
+                      <span style="color:#667eea;font-weight:bold;">${refProduit}</span></h3>
+
+                    <!-- Onglets -->
+                    <div class="tabs-container" style="margin: 1rem 0;">
+                        <button class="tab-button active" onclick="switchTab('utilisateurs', this)">
+                            <i class="fas fa-users"></i> Utilisateurs (${users.length})
+                        </button>
+                        <button class="tab-button" onclick="switchTab('noms-externes', this)">
+                            <i class="fas fa-user-tag"></i> Noms externes (${nomsExternes.length})
+                        </button>
+                    </div>
+
+                    <!-- Contenu onglet Utilisateurs -->
+                    <div id="tab-utilisateurs" class="tab-content active">
+                        <table class="modern-table" style="margin-top:1rem;">
+                          <thead>
+                            <tr>
+                              <th>Nom</th>
+                              <th>Prénom</th>
+                              <th>Email</th>
+                              <th>Rôle</th>
+                              <th>Statut affectation</th>
+                              <th>Présent ?</th>
+                              <th>Motif (si absent)</th>
+                            </tr>
+                          </thead>
+                          <tbody>`;
+
+                users.forEach((u, index) => {
+                    const checkboxId = `present-${index}`;
+                    const motifId = `motif-${index}`;
+                    const statut = (u.statut ?? "EN_ATTENTE").toString();
+                    const estPresent = (u.estPresent !== undefined) ? !!u.estPresent : true;
+                    const motif = u.motif ?? "";
+
+                    html += `
+                      <tr>
+                        <td>${u.nom ?? ""}</td>
+                        <td>${u.prenom ?? ""}</td>
+                        <td>${u.email ?? ""}</td>
+                        <td><span class="status-badge status-valide">${u.role ?? ""}</span></td>
+                        <td class="js-statut">${renderBadge(statut)}</td>
+                        <td style="text-align:center;">
+                          <input type="checkbox" id="${checkboxId}" data-matricule="${u.matricule}"
+                                 onchange="toggleMotif('${checkboxId}', '${motifId}')"
+                                 ${estPresent ? "checked" : ""} style="width:18px;height:18px;" />
+                        </td>
+                        <td>
+                          <input type="text" id="${motifId}" placeholder="Motif d'absence"
+                                 ${estPresent ? "disabled" : ""} value="${motif}"
+                                 style="width:100%;padding:0.5rem;border:1px solid #e5e7eb;border-radius:8px;" />
+                        </td>
+                      </tr>`;
+                });
+
+                html += `
+                          </tbody>
+                        </table>
+                        <div class="modal-actions" style="margin-top: 1rem;">
+                             <button class="btn-confirm" onclick="enregistrerAbsences('${refProduit}')">
+                               <i class="fas fa-save"></i> Enregistrer
+                             </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenu onglet Noms externes -->
+                    <div id="tab-noms-externes" class="tab-content" style="display: none;">`;
+
+                if (nomsExternes.length === 0) {
+                    html += `
+                        <div class="empty-message" style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-user-slash" style="font-size: 3rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+                            <p style="color: #64748b; font-size: 1.1rem;">Aucun nom externe associé à ce prototype</p>
+                        </div>`;
+                } else {
+                    html += `
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; margin-top: 1rem;">
+                            <h4 style="color: #1e293b; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-list"></i> Liste des noms externes
+                            </h4>
+                            <div class="noms-externes-grid" style="display: grid; gap: 0.75rem;">`;
+
+                    nomsExternes.forEach((nom, index) => {
+                        html += `
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #667eea; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user" style="color: #667eea;"></i>
+                                    <span style="font-weight: 500; color: #1e293b;">${nom}</span>
+                                </div>
+                            </div>`;
+                    });
+
+                    html += `
+                            </div>
+                        </div>`;
+                }
+
+                html += `</div>`;
+
+                section.innerHTML = html;
+
+            } catch (err) {
+                console.error(err);
+                section.innerHTML = `<p style="color:#dc2626;text-align:center;">
+                    <i class="fas fa-exclamation-triangle"></i> Erreur de chargement des données.
+                  </p>`;
+            }
+        }
+        function switchTab(tabName, button) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+                content.classList.remove('active');
+            });
+            button.classList.add('active');
+            const content = document.getElementById(`tab-${tabName}`);
+            if (content) {
+                content.style.display = 'block';
+                content.classList.add('active');
+            }
+        }
+      
         async function enregistrerAbsences(refProduit) {
             const rows = document.querySelectorAll("#utilisateurs-proto-section table tbody tr");
             const absences = [];
@@ -368,6 +677,7 @@
                 alert("❌ Erreur lors de l'enregistrement.");
             }
         }
+
         function toggleMotif(checkboxId, motifId) {
             const isChecked = document.getElementById(checkboxId).checked;
             const motifInput = document.getElementById(motifId);
@@ -384,56 +694,164 @@
             refProduitSelectionne = "";
         }
 
-        function fermerPopupAffectation() {
-            document.getElementById("affectationPopup").style.display = "none";
-            refProduitSelectionne = "";
-        }
+     
+
         const searchInput = document.getElementById("search-input");
         const statutSelect = document.getElementById("statut-select");
-        let timeoutId;
+        let searchTimeout;
 
-        function lancerRechercheAuto() {
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(async () => {
-                const searchTerm = searchInput.value;
-                const selectedStatut = statutSelect.value;
-                const url = `?SearchTerm=${encodeURIComponent(searchTerm)}&SelectedStatut=${encodeURIComponent(selectedStatut)}`;
+        function performSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const searchTerm = searchInput.value.trim();
+                    const selectedStatut = statutSelect.value;
 
-                const response = await fetch(url, {
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                });
+                    const params = new URLSearchParams();
+                    if (searchTerm) params.append('SearchTerm', searchTerm);
+                    if (selectedStatut) params.append('SelectedStatut', selectedStatut);
 
-                const html = await response.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const newResults = doc.querySelector('#npi-results');
-                const currentResults = document.querySelector('#npi-results');
+                    const url = window.location.pathname + '?' + params.toString();
 
-                if (newResults && currentResults) {
-                    currentResults.innerHTML = newResults.innerHTML;
+                    const resultsContainer = document.getElementById('npi-results');
+                    const originalContent = resultsContainer.innerHTML;
+                    resultsContainer.innerHTML = `
+                                        <div style="text-align: center; padding: 2rem;">
+                                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #667eea;"></i>
+                                            <p style="margin-top: 1rem; color: #64748b;">Recherche en cours...</p>
+                                        </div>`;
+
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'text/html'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const html = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const newResults = doc.querySelector('#npi-results');
+
+                    if (newResults) {
+                        resultsContainer.innerHTML = newResults.innerHTML;
+                        resultsContainer.classList.add('fade-in');
+
+                        setTimeout(() => {
+                            bindAllEvents();
+                        }, 100);
+                    } else {
+                        resultsContainer.innerHTML = originalContent;
+                    }
+
+                } catch (error) {
+                    console.error('Erreur lors de la recherche:', error);
+                   
+                    const resultsContainer = document.getElementById('npi-results');
+                    resultsContainer.innerHTML = `
+                                        <div class="empty-message">
+                                            <div class="empty-icon">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <p>Erreur lors de la recherche. Veuillez réessayer.</p>
+                                        </div>`;
                 }
+            }, 250); 
+        }
+        function bindAllEvents() {
+            bindDeleteButtons();
+            bindEditButtons();
+            bindViewButtons();
+        }
+        if (searchInput) {
+            searchInput.addEventListener("input", performSearch);
+            searchInput.addEventListener("keyup", performSearch);
+        }
+        if (statutSelect) {
+            statutSelect.addEventListener("change", performSearch);
+        }
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
 
-                bindDeleteButtons();
-            }, 300);
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+
+            if (isDark) {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Mode Sombre';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Mode Clair';
+            }
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
         }
 
-        searchInput.addEventListener("input", lancerRechercheAuto);
-        statutSelect.addEventListener("change", lancerRechercheAuto);
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').className = 'fas fa-moon';
+                document.getElementById('theme-text').textContent = 'Mode Sombre';
+            }
+        });
+
+        function toggleActionsMenu(trigger) {
+            const dropdown = trigger.nextElementSibling;
+            const row = trigger.closest('tr');
+            const isOpen = dropdown.classList.contains('show');
+
+            closeAllMenus();
+
+            if (!isOpen) {
+                dropdown.classList.add('show');
+               
+                row.classList.add('menu-open');
+            }
+        }
+
+        function closeAllMenus() {
+            document.querySelectorAll('.actions-dropdown.show').forEach(menu => {
+                menu.classList.remove('show');
+            });
+           
+            document.querySelectorAll('tr.menu-open').forEach(row => {
+                row.classList.remove('menu-open');
+            });
+        }
+
+         document.addEventListener('click', function (e) {
+            if (!e.target.closest('.actions-menu')) {
+                closeAllMenus();
+            }
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
 
         let formToDelete = null;
+
         function bindDeleteButtons() {
             document.querySelectorAll(".btn-show-modal").forEach(button => {
                 button.addEventListener("click", function () {
                     const form = this.closest("form");
                     const ref = form.getAttribute("data-ref");
                     formToDelete = form;
-                    document.getElementById("deleteMessage").textContent = `❗ Tu es sûr de vouloir supprimer le proto N°${ref} ?`;
+                    document.getElementById("deleteMessage").innerHTML = `
+                                        <i class="fas fa-exclamation-triangle" style="color: #dc2626; font-size: 2rem; margin-bottom: 1rem;"></i><br>
+                                        Êtes-vous sûr de vouloir supprimer le prototype <strong style="color: #667eea;">${ref}</strong> ?
+                                    `;
                     document.getElementById("deleteModal").style.display = "flex";
+                    closeAllMenus(); 
                 });
             });
         }
-
-        bindDeleteButtons();
 
         document.getElementById("confirmDelete").addEventListener("click", function () {
             if (formToDelete) formToDelete.submit();
@@ -444,83 +862,145 @@
             formToDelete = null;
         });
 
-        function toggleSidebar() {
-            document.getElementById("sidebar").classList.toggle("hidden");
-        }
+        function bindViewButtons() {
+            document.querySelectorAll(".action-view").forEach(button => {
+                button.addEventListener("click", async function (e) {
+                    e.preventDefault();
+                    closeAllMenus(); 
+                    const ref = this.getAttribute("data-ref");
 
-        document.querySelectorAll(".btn-view").forEach(button => {
-            button.addEventListener("click", async function (e) {
-                e.preventDefault();
-                const ref = this.getAttribute("data-ref");
-                const response = await fetch(`/a/protos/details/${ref}`);
-                const body = document.body;
-
-                if (!response.ok) {
-                    document.getElementById("detailContent").innerHTML = "❌ Erreur lors du chargement.";
+                    document.getElementById("detailContent").innerHTML = `
+                                        <div style="text-align: center; padding: 2rem;">
+                                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #667eea;"></i>
+                                            <p style="margin-top: 1rem;">Chargement des détails...</p>
+                                        </div>`;
                     document.getElementById("detailModal").style.display = "flex";
-                    body.classList.add("modal-open");
-                    return;
-                }
 
-                const data = await response.json();
-                const html = `
-                            <p><strong>Référence :</strong> ${data.refProduit}</p>
-                            <p><strong>Client :</strong> ${data.client}</p>
-                            <p><strong>Date :</strong> ${new Date(data.date).toLocaleDateString()}</p>
-                            <p><strong>PCB :</strong> ${data.pcb}</p>
-                            <p><strong>Ligne CMS :</strong> ${data.ligneProductionCms}</p>
-                            <p><strong>Ligne de production :</strong> ${data.ligneProduction}</p>
-                         
-                            <p><strong>Réunion J-1 :</strong> ${data.reunion ? "✅" : "❌"}</p>
-                            <p><strong>Fichier PLM :</strong> <a href='/Uploads/${data.refProduit}/PLM_${data.refProduit}.xlsx' target='_blank'>📄 Télécharger</a></p>
-                            <p><strong>Fichier PRG :</strong> <a href='/Uploads/${data.refProduit}/PRG_${data.refProduit}.xlsx' target='_blank'>📄 Télécharger</a></p>
-                        `;
-                document.getElementById("detailContent").innerHTML = html;
-                document.getElementById("detailModal").style.display = "flex";
-                body.classList.add("modal-open");
+                    const response = await fetch(`/a/protos/details/${ref}`);
+
+                    if (!response.ok) {
+                        document.getElementById("detailContent").innerHTML = `
+                                            <div style="text-align: center; color: #dc2626;">
+                                                <i class="fas fa-exclamation-triangle" style="font-size: 2rem;"></i>
+                                                <p style="margin-top: 1rem;">Erreur lors du chargement des détails.</p>
+                                            </div>`;
+                        return;
+                    }
+
+                    const data = await response.json();
+                    const html = `
+                                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                                            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px;">
+                                                <h4 style="color: #1e293b; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                                    <i class="fas fa-info-circle"></i> Informations générales
+                                                </h4>
+                                                <p><strong>Référence :</strong> <span style="color: #667eea;">${data.refProduit}</span></p>
+                                                <p><strong>Client :</strong> ${data.client}</p>
+                                                <p><strong>Date :</strong> ${new Date(data.date).toLocaleDateString('fr-FR')}</p>
+                                                <p><strong>PCB :</strong> ${data.pcb}</p>
+                                            </div>
+                                            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px;">
+                                                <h4 style="color: #1e293b; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                                    <i class="fas fa-industry"></i> Production
+                                                </h4>
+                                                <p><strong>Ligne CMS :</strong> ${data.ligneProductionCms}</p>
+                                                <p><strong>Ligne de production :</strong> ${data.ligneProduction}</p>
+                                                <p><strong>Réunion J-1 :</strong>
+                                                    <span style="color: ${data.reunion ? '#10b981' : '#dc2626'};">
+                                                        ${data.reunion ? '✅ Effectuée' : '❌ Non effectuée'}
+                                                    </span>
+                                                </p>
+                                            </div>
+                                            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; grid-column: 1 / -1;">
+                                                <h4 style="color: #1e293b; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                                    <i class="fas fa-file-download"></i> Fichiers
+                                                </h4>
+                                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                                    <a href='/Uploads/${data.refProduit}/PLM_${data.refProduit}.xlsx' target='_blank'
+                                                       style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem;
+                                                              background: linear-gradient(135deg, #10b981, #059669); color: white;
+                                                              text-decoration: none; border-radius: 10px; font-weight: 500;">
+                                                        <i class="fas fa-file-excel"></i> Fichier PLM
+                                                    </a>
+                                                    <a href='/Uploads/${data.refProduit}/PRG_${data.refProduit}.xlsx' target='_blank'
+                                                       style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem;
+                                                              background: linear-gradient(135deg, #3b82f6, #2563eb); color: white;
+                                                              text-decoration: none; border-radius: 10px; font-weight: 500;">
+                                                        <i class="fas fa-file-excel"></i> Fichier PRG
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>`;
+                    document.getElementById("detailContent").innerHTML = html;
+                });
             });
-        });
+        }
 
         document.getElementById("closeModal").addEventListener("click", () => {
             document.getElementById("detailModal").style.display = "none";
-            document.body.classList.remove("modal-open");
         });
 
-        // Add Update Prototype Modal Logic
-        document.querySelectorAll(".btn-edit").forEach(button => {
-            button.addEventListener("click", function (e) {
-                e.preventDefault();
-                const ref = this.getAttribute("data-ref");
+        function bindEditButtons() {
+            document.querySelectorAll(".action-edit").forEach(button => {
+                button.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    closeAllMenus(); 
+                    const ref = this.getAttribute("data-ref");
+                    const row = this.closest("tr");
 
-                document.getElementById("updateRefProduit").value = ref;
+                    document.getElementById("updateRefProduit").value = ref;
 
-                const client = this.closest("tr").querySelector("td:nth-child(3)").innerText;
-                const pcb = this.closest("tr").querySelector("td:nth-child(5)").innerText;
-                const statut = this.closest("tr").querySelector("td:nth-child(2)").innerText;
+                    const client = row.querySelector("td:nth-child(3)").innerText;
+                    const pcb = row.querySelector("td:nth-child(5)").innerText;
+                    const statutText = row.querySelector("td:nth-child(2) .status-badge").innerText.trim();
 
-                document.getElementById("updateClient").value = client;
-                document.getElementById("updatePcb").value = pcb;
-                document.getElementById("updateStatut").value = statut === "Création" ? "inactive" : "active";
+                    document.getElementById("updateClient").value = client;
+                    document.getElementById("updatePcb").value = pcb;
+                    document.getElementById("updateStatut").value = statutText === "Création" ? "inactive" : "active";
 
-                document.getElementById("updateModal").style.display = "flex";
-                document.body.classList.add("modal-open");
+                    document.getElementById("updateModal").style.display = "flex";
+                });
             });
-        });
-
+        }
         document.getElementById("cancelUpdate").addEventListener("click", () => {
             document.getElementById("updateModal").style.display = "none";
-            document.body.classList.remove("modal-open");
         });
+
         function closeSuccessModal() {
             const modal = document.getElementById("successModal");
             if (modal) {
                 modal.style.display = "none";
-                document.body.classList.remove("modal-open");
+            }
+        }
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').className = 'fas fa-moon';
+                document.getElementById('theme-text').textContent = 'Mode Sombre';
             }
 
+            bindAllEvents();
 
-        }
+            document.querySelector('.content-container').classList.add('fade-in');
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeAllMenus();
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                }
+            });
+        });
     </script>
-    <script src="~/js/api-utils.js"></script>
 </body>
+@await Html.PartialAsync("_Pagination")
 </html>

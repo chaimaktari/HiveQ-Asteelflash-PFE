@@ -1,4 +1,6 @@
 ﻿using Asteel.ApplicationCore.Interfaces.IProto;
+using Asteel.ApplicationCore.Record.Derogation;
+//using Asteel.ApplicationCore.Record.DtoDerogation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

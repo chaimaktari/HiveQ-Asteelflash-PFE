@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Asteel.ApplicationCore.Interfaces.IProto;
 using ProtoEntity = Asteel.ApplicationCore.Domain.Entite.Proto;
-using Asteel.ApplicationCore.Services.ProtoService;
-using Azure.Core;
 using Asteel.ApplicationCore.Record.Proto;
 using System.Security.Claims;
+using Asteel.ApplicationCore.Domain.Entite;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Examen.WEB.Pages.BackOfficeAdmin
 {
@@ -22,44 +22,51 @@ namespace Examen.WEB.Pages.BackOfficeAdmin
 
         [BindProperty(SupportsGet = true)]
         public string SelectedStatut { get; set; } = string.Empty;
+        public string? AffectePar { get; set; }
 
         public GestionNpiModel(IProtoService protoService)
         {
             _protoService = protoService;
         }
+        public Dictionary<string, string> AbsenceParProto { get; set; } = new();
 
-        public IActionResult OnGet()
-        {
-            var liste = _protoService.ObtenirTousLesProtos();
-
-            if (!string.IsNullOrWhiteSpace(SearchTerm))
-            {
-                var lower = SearchTerm.Trim().ToLower();
-                liste = liste.Where(p =>
-                    (!string.IsNullOrEmpty(p.RefProduit) && p.RefProduit.ToLower().Contains(lower)) ||
-                    (!string.IsNullOrEmpty(p.Client) && p.Client.ToLower().Contains(lower)) ||
-                    (!string.IsNullOrEmpty(p.LigneProduction) && p.LigneProduction.ToLower().Contains(lower))
-                ).ToList();
-            }
-
-            if (!string.IsNullOrEmpty(SelectedStatut))
-            {
-                liste = liste
-                    .Where(p => !string.IsNullOrEmpty(p.Statut) && p.Statut.Equals(SelectedStatut, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-            }
+        public StatutAffectation? StatutPourUserConnecte { get; set; }
 
 
-            Protos = liste.OrderByDescending(p => p.Date).ToList();
+       public async Task<IActionResult> OnGetAsync()
+{
+    var matricule = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
 
-            // 🔁 Si c’est un appel AJAX, retourner juste la page (le script va remplacer uniquement le HTML)
-            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
-            {
-                return Page();
-            }
+    var liste = await _protoService.ObtenirTousAvecStatutPour(matricule);
 
-            return Page();
-        }
+    if (!string.IsNullOrWhiteSpace(SearchTerm))
+    {
+        var lower = SearchTerm.Trim().ToLower();
+        liste = liste.Where(p =>
+            (!string.IsNullOrEmpty(p.RefProduit) && p.RefProduit.ToLower().Contains(lower)) ||
+            (!string.IsNullOrEmpty(p.Client) && p.Client.ToLower().Contains(lower)) ||
+            (!string.IsNullOrEmpty(p.LigneProduction) && p.LigneProduction.ToLower().Contains(lower))
+        ).ToList();
+    }
+
+    if (!string.IsNullOrEmpty(SelectedStatut))
+    {
+        liste = liste
+            .Where(p => !string.IsNullOrEmpty(p.Statut) && p.Statut.Equals(SelectedStatut, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    Protos = liste.OrderByDescending(p => p.Date).ToList();
+
+    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        return Page(); // pour AJAX
+    }
+
+    return Page(); // affichage classique
+}
+    
+
 
         public IActionResult OnPostDelete(string refProduit)
         {
@@ -70,49 +77,11 @@ namespace Examen.WEB.Pages.BackOfficeAdmin
             if (proto == null)
                 return NotFound("Prototype introuvable.");
 
-            _protoService.SupprimerProtoAsync(refProduit).Wait(); // ou utiliser async Task et await
+            _protoService.SupprimerProtoAsync(refProduit).Wait(); 
             return RedirectToPage();
         }
 
 
-        /*update sans log
-                public async Task<IActionResult> OnPostUpdateAsync()
-                {
-                    var form = Request.Form;
-
-                    var refProduit = form["RefProduit"];
-                    var client = form["Client"];
-                    var dateStr = form["Date"];
-                    var ligneProd = form["LigneProduction"];
-                    var ligneCms = form["LigneProductionCms"];
-                    var pcb = form["PCB"];
-                    var contenuLaser = form["ContenueLaser"];
-                    var plm = form["PLM"];
-                    var reunion = form["Reunion"];
-                    var statut = form["Statut"];
-
-                    // 🛡 Vérification basique
-                    if (string.IsNullOrEmpty(refProduit)) return Page();
-
-                    var proto = _protoService.ObtenirProtoParRef(refProduit);
-                    if (proto == null) return NotFound();
-
-                    // ✏️ Mise à jour des champs
-                    proto.Client = client;
-                    proto.Date = DateTime.TryParse(dateStr, out var parsedDate) ? parsedDate : DateTime.UtcNow;
-                    proto.LigneProduction = ligneProd;
-                    proto.LigneProductionCms = ligneCms;
-                    proto.PCB = pcb;
-                    proto.ContenueLaser = contenuLaser;
-                    proto.PLM = bool.TryParse(plm, out var bPlm) ? bPlm : false;
-                    proto.Reunion = bool.TryParse(reunion, out var bReunion) ? bReunion : false;
-                    proto.Statut = statut;
-
-                      _protoService.MettreAJourProto(proto);
-
-                    TempData["SuccessMessage"] = " Prototype mis à jour avec succès.";
-                    return RedirectToPage();
-                } */
         public async Task<IActionResult> OnPostUpdateAsync()
         {
             var form = Request.Form;
@@ -121,10 +90,9 @@ namespace Examen.WEB.Pages.BackOfficeAdmin
             if (string.IsNullOrWhiteSpace(refProduit))
                 return BadRequest("Référence manquante.");
 
-            // ✅ Lecture sécurisée du matricule à partir de plusieurs types possibles
             var claim = User.FindFirst("matricule") ?? User.FindFirst(ClaimTypes.NameIdentifier);
             if (claim == null || !int.TryParse(claim.Value, out var userMatricule))
-                return Unauthorized(); // renvoie 401 si token sans info
+                return Unauthorized();
 
             var dto = new UpdateProtoDto
             {

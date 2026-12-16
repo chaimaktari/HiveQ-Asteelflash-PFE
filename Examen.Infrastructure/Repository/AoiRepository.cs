@@ -80,7 +80,9 @@ namespace Examen.Infrastructure.Repository
                     {
                         Repere_Topo = d.Repere_Topo,
                         Defaut = d.Defaut,
-                        Position = d.Position
+                        Position = d.Position,
+                        EstDetecte = d.EstDetecte
+
                     }).ToList()
                 })
                 .ToListAsync();

@@ -16,10 +16,15 @@ namespace Asteel.ApplicationCore.Domain.Entite.serie
             public int Quantite { get; set; }
             public int Defauts { get; set; }
             [Column(TypeName = "decimal(18,3)")]
-            public decimal PPM { get; set; }
+            public decimal PPM { get; set; } //ppm carte
             [Column(TypeName = "decimal(18,3)")]
-            public decimal PPMCarte { get; set; }
+            public decimal PPMCarte { get; set; } // a ssuppr
+            [Column(TypeName = "decimal(18,3)")]
+            public decimal PPM_Composant { get; set; }
 
+            public int GoodPcb { get; set; }
+
+            public DateTime DateImport { get; set; }
             [Column(TypeName = "decimal(18,3)")]
             public decimal FPY { get; set; }
             public string? Ligne { get; set; }

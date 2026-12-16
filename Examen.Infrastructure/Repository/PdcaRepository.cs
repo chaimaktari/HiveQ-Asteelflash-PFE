@@ -23,6 +23,7 @@ namespace Examen.Infrastructure.Repository
         {
             return await _context.Pdcas
                 .Where(p => p.RefProduit == refProduit)
+
                 .ToListAsync();
         }
 

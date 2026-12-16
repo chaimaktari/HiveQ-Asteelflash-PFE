@@ -12,5 +12,8 @@ namespace Asteel.ApplicationCore.Interfaces.IProto
         Task<List<Derogation>> ObtenirParRefProduitAsync(string refProduit);
         Task<List<Derogation>> ObtenirParEtapeAsync(string refProduit, string etape);
         Task<Derogation?> ObtenirParIdAsync(int DerogationReference);
+      //a spr
+        Task<List<Derogation>> ObtenirParRefAsync(string refProduit);
+       
     }
 }

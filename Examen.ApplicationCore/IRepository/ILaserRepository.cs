@@ -1,6 +1,5 @@
 ﻿using Asteel.ApplicationCore.Domain.Entite;
 using Asteel.ApplicationCore.Record.AuthentificationRecord;
-using Asteel.ApplicationCore.Record.Serie.avis_de_modif;
 
 
 namespace Asteel.ApplicationCore.IRepository

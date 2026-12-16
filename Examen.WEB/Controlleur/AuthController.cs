@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace Asteel.Examen.WEB.Controllers
 {
+   // [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
     [ApiController]
     [Route("api/auth")]
     public class AuthController : ControllerBase
@@ -24,7 +25,7 @@ namespace Asteel.Examen.WEB.Controllers
             _signUpService = signUpService;
             _signInService = signInService;
             _emailService = emailService;
-            _userRepository = userRepository; 
+            _userRepository = userRepository;
 
         }
 
@@ -50,7 +51,7 @@ namespace Asteel.Examen.WEB.Controllers
         }
 
         // add user by admin
-       
+
         [Authorize(Roles = "ADMIN,ING_QUALITE,ING_PROD")]
         [HttpPost("ajouter")]
         [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
@@ -85,7 +86,6 @@ namespace Asteel.Examen.WEB.Controllers
 
 
         [HttpPost("signin")]
-   
         public async Task<IActionResult> SignIn([FromBody] SignInDto dto)
         {
             if (!ModelState.IsValid)
@@ -168,37 +168,30 @@ namespace Asteel.Examen.WEB.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
-    
-        [Authorize(Roles = "ADMIN")]
+   
+        [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+       // [Authorize(Roles = "ADMIN")]
         [HttpDelete("delete/{matricule}")]
+        [Authorize] // Vérifie simplement que l'utilisateur est connecté
         public async Task<IActionResult> DeleteUser(int matricule)
         {
-            // Vérifie et affiche le rôle de l'utilisateur connecté
-            var userRole = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
-            if (userRole != "ADMIN")
-            {
-                return Forbid();
-            }
-            Console.WriteLine($"Rôle de l'utilisateur connecté : {userRole}");
+            if (!User.Identity.IsAuthenticated)
+                return Unauthorized(new { message = "Utilisateur non connecté." });
 
             if (matricule <= 0)
-            {
                 return BadRequest(new { message = "Matricule invalide." });
-            }
 
             try
             {
                 var success = await _signInService.DeleteUserAsync(matricule);
                 if (!success)
-                {
                     return NotFound(new { message = "Utilisateur non trouvé." });
-                }
 
                 return Ok(new { message = "Utilisateur supprimé avec succès." });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Une erreur interne est survenue.", error = ex.Message });
+                return StatusCode(500, new { message = "Erreur serveur.", error = ex.Message });
             }
         }
 
@@ -223,22 +216,54 @@ namespace Asteel.Examen.WEB.Controllers
 
             return result;
         }
+        /* [HttpPost("refresh")]
+         public async Task<IActionResult> RefreshToken()
+         {
+             if (!Request.Cookies.TryGetValue("RefreshToken", out var refreshToken) || string.IsNullOrEmpty(refreshToken))
+                 return BadRequest(new { message = "Token manquant." });
+
+             var authResponse = await _signInService.RefreshTokenAsync(refreshToken);
+             if (authResponse == null)
+                 return Unauthorized(new { message = "Token invalide ou expiré." });
+
+             // Réécrire les cookies
+             Response.Cookies.Append("AccessToken", authResponse.Token, new CookieOptions
+             {
+                 HttpOnly = true,
+                 Secure = true,
+                 SameSite = SameSiteMode.Strict,
+                 Expires = authResponse.ExpirationTime
+             });
+
+             Response.Cookies.Append("RefreshToken", authResponse.RefreshToken, new CookieOptions
+             {
+                 HttpOnly = true,
+                 Secure = true,
+                 SameSite = SameSiteMode.Strict,
+                 Expires = DateTime.UtcNow.AddDays(7)
+             });
+
+             return Ok("✅ Token rafraîchi !");
+         }
+         */
+
+        [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
         [HttpPost("refresh")]
         public async Task<IActionResult> RefreshToken()
         {
-            if (!Request.Cookies.TryGetValue("RefreshToken", out var refreshToken) || string.IsNullOrEmpty(refreshToken))
-                return BadRequest(new { message = "Token manquant." });
+            if (!Request.Cookies.TryGetValue("RefreshToken", out var refreshToken) || string.IsNullOrWhiteSpace(refreshToken))
+                return BadRequest(new { message = "❌ Refresh token manquant." });
 
             var authResponse = await _signInService.RefreshTokenAsync(refreshToken);
-            if (authResponse == null)
-                return Unauthorized(new { message = "Token invalide ou expiré." });
 
-            // Réécrire les cookies
+            if (authResponse == null)
+                return Unauthorized(new { message = "❌ Refresh token expiré ou invalide." });
+
             Response.Cookies.Append("AccessToken", authResponse.Token, new CookieOptions
             {
                 HttpOnly = true,
                 Secure = true,
-                SameSite = SameSiteMode.Strict,
+                SameSite = SameSiteMode.Lax,
                 Expires = authResponse.ExpirationTime
             });
 
@@ -246,12 +271,13 @@ namespace Asteel.Examen.WEB.Controllers
             {
                 HttpOnly = true,
                 Secure = true,
-                SameSite = SameSiteMode.Strict,
-                Expires = DateTime.UtcNow.AddDays(7)
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddDays(20)
             });
 
             return Ok("✅ Token rafraîchi !");
         }
+
 
 
     }

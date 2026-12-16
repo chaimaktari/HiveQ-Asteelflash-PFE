@@ -1,0 +1,298 @@
+﻿@page
+@model RebutAnnuelModel
+@{
+    ViewData["Title"] = "Rebut Annuel";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AsteelFlash</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/RebutAnnuel.css" />
+</head>
+
+<body>
+    <!-- Header moderne -->
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test">Accueil</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmJournalier">PPM Journalier</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParSemaine">PPM Hebdo</a></li>
+                    <li><a href="/Serie/ScoreCard/PpmParMois">PPM Mensuel</a></li>
+
+                    @if (Model.IsAdminRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/RebutAnnuel" class="active">Rebut Annuel</a></li>
+                        <li><a href="/BackOfficeAdmin/TousAuditFlash">Tous Audits</a></li>
+                    }
+
+                    @if (Model.IsOperatorRole)
+                    {
+                        <li><a href="/Serie/ScoreCard/AuditFlash">Audit Flash</a></li>
+                    }
+
+                    <li><a href="/Serie/ScoreCard/TopDefauts">Top Défauts</a></li>
+                    <li><a href="/BackOfficeAdmin/BilanAudit">Bilan Audit</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="table-container">
+        <h3>📊 Suivi Rebut Hebdomadaire - @Model.Annee</h3>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Semaine</th>
+                    <th>Mois</th>
+                    <th>Année</th>
+                    <th>Valeur Rebut (€)</th>
+                    <th>Valeur CA (€)</th>
+                    <th>Taux Rebut (%)</th>
+                    <th>Objectif</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var ligne in Model.Historique.OrderBy(r => r.Semaine))
+                {
+                    var isCurrent = ligne.Semaine == Model.SemaineActuelle;
+
+                    <tr @(isCurrent ? "class=current-week" : "")>
+                        <td><strong>@ligne.Semaine</strong></td>
+                        <td>@ligne.Mois</td>
+                        <td>@ligne.Annee</td>
+                        <td class="editable" ondblclick="enableEdit(this, 'rebut', @ligne.Semaine)">
+                            <span id="rebut_val_@ligne.Semaine">@ligne.ValeurRebutEuros.ToString("0.00") €</span>
+                        </td>
+                        <td class="editable" ondblclick="enableEdit(this, 'ca', @ligne.Semaine)">
+                            <span id="ca_val_@ligne.Semaine">@ligne.ValeurCaEuros.ToString("0.00") €</span>
+                        </td>
+                        <td id="taux_@ligne.Semaine">@ligne.TauxRebutPourcent.ToString("0.00") %</td>
+                        <td class="objectif-cell">0.25 %</td>
+                        <td>
+                            <div id="actions_@ligne.Semaine" style="display:none">
+                                <button class="btn btn-sm btn-success" onclick="saveEdit(@ligne.Semaine)">
+                                    <span>Enregistrer</span>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="cancelEdit(@ligne.Semaine)">
+                                    <span>Annuler</span>
+                                </button>
+                            </div>
+                            <span id="etat_@ligne.Semaine" class="saved-state">Enregistré</span>
+                        </td>
+                    </tr>
+                }
+
+                @{
+                    var currentWeekData = Model.Historique.FirstOrDefault(r => r.Semaine == Model.SemaineActuelle);
+                    if (currentWeekData == null)
+                    {
+                        <tr class="current-week">
+                            <td><strong>@Model.SemaineActuelle</strong></td>
+                            <td>@Model.MoisActuel</td>
+                            <td>@Model.Annee</td>
+                            <td><input type="number" id="rebutInput" class="form-control" step="0.01" placeholder="0.00" /></td>
+                            <td><input type="number" id="caInput" class="form-control" step="0.01" placeholder="0.00" /></td>
+                            <td id="tauxCell">-</td>
+                            <td class="objectif-cell">0.25 %</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="ajouterRebut()">
+                                    <span>Ajouter</span>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Gestion du thème
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+        });
+
+        function toggleTheme() {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(newTheme);
+        }
+
+        function setTheme(theme) {
+            document.body.className = theme === 'dark' ? 'dark-mode' : '';
+            localStorage.setItem('theme', theme);
+
+            const themeText = document.getElementById('theme-text');
+            const themeIcon = document.querySelector('.theme-toggle i');
+
+            if (theme === 'dark') {
+                themeText.textContent = 'Mode Clair';
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeText.textContent = 'Mode Sombre';
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+
+        // Fonctions d'édition
+        function enableEdit(td, field, semaine) {
+            const span = document.getElementById(`${field}_val_${semaine}`);
+            const val = span.innerText.replace(' €', '').replace(',', '.');
+            td.innerHTML = `<input type="number" class="form-control-inline" id="${field}_edit_${semaine}" value="${val}" step="0.01" />`;
+            document.getElementById(`actions_${semaine}`).style.display = "inline-block";
+            document.getElementById(`etat_${semaine}`).style.display = "none";
+        }
+
+        function cancelEdit(semaine) {
+            const rebutSpan = document.getElementById(`rebut_val_${semaine}`);
+            const caSpan = document.getElementById(`ca_val_${semaine}`);
+            const tauxSpan = document.getElementById(`taux_${semaine}`);
+
+            if (document.getElementById(`rebut_edit_${semaine}`)) {
+                document.getElementById(`rebut_edit_${semaine}`).parentElement.innerHTML =
+                    `<span id="rebut_val_${semaine}">${rebutSpan.textContent}</span>`;
+            }
+            if (document.getElementById(`ca_edit_${semaine}`)) {
+                document.getElementById(`ca_edit_${semaine}`).parentElement.innerHTML =
+                    `<span id="ca_val_${semaine}">${caSpan.textContent}</span>`;
+            }
+
+            document.getElementById(`actions_${semaine}`).style.display = "none";
+            document.getElementById(`etat_${semaine}`).style.display = "inline-block";
+        }
+
+        async function saveEdit(semaine) {
+            const rebutInput = document.getElementById(`rebut_edit_${semaine}`);
+            const caInput = document.getElementById(`ca_edit_${semaine}`);
+
+            // Lire les anciennes valeurs depuis les spans (si existants)
+            const spanRebut = document.getElementById(`rebut_val_${semaine}`);
+            const spanCa = document.getElementById(`ca_val_${semaine}`);
+
+            const oldRebut = spanRebut ? parseFloat(spanRebut.textContent.replace(" €", "").replace(",", ".")) : 0;
+            const oldCa = spanCa ? parseFloat(spanCa.textContent.replace(" €", "").replace(",", ".")) : 0;
+
+            // Lire les nouvelles valeurs si elles ont été modifiées
+            const newRebut = rebutInput ? parseFloat(rebutInput.value) : oldRebut;
+            const newCa = caInput ? parseFloat(caInput.value) : oldCa;
+
+            // Valider les valeurs
+            if (isNaN(newRebut) || isNaN(newCa) || newCa <= 0) {
+                alert("❌ Valeurs invalides. Le CA doit être > 0.");
+                return;
+            }
+
+            const now = new Date();
+            const data = {
+                Annee: now.getFullYear(),
+                Mois: now.getMonth() + 1,
+                Semaine: semaine,
+                ValeurRebutEuros: newRebut,
+                ValeurCaEuros: newCa
+            };
+
+            try {
+                const res = await fetch("/api/RebutAnnuel/modifier", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify(data)
+                });
+
+                if (!res.ok) {
+                    const message = await res.text();
+                    alert("❌ Erreur : " + message);
+                    return;
+                }
+
+                // Remplace uniquement ce qui a été édité
+                if (rebutInput) {
+                    const rebutTd = rebutInput.parentElement;
+                    rebutTd.innerHTML = `<span id="rebut_val_${semaine}">${newRebut.toFixed(2)} €</span>`;
+                }
+
+                if (caInput) {
+                    const caTd = caInput.parentElement;
+                    caTd.innerHTML = `<span id="ca_val_${semaine}">${newCa.toFixed(2)} €</span>`;
+                }
+
+                // Mise à jour du taux
+                const taux = (newRebut / newCa * 100).toFixed(2);
+                document.getElementById(`taux_${semaine}`).textContent = `${taux} %`;
+
+                // Affiche ✔️ et cache les boutons
+                document.getElementById(`actions_${semaine}`).style.display = "none";
+                document.getElementById(`etat_${semaine}`).style.display = "inline-block";
+
+                console.log("✅ Mise à jour réussie");
+            } catch (err) {
+                console.error("❌ Erreur JS :", err);
+                alert("❌ Erreur JS, voir console.");
+            }
+        }
+
+        async function ajouterRebut() {
+            const rebut = parseFloat(document.getElementById("rebutInput").value);
+            const ca = parseFloat(document.getElementById("caInput").value);
+            if (isNaN(rebut) || isNaN(ca) || ca <= 0) {
+                alert("❌ Veuillez saisir des valeurs valides.");
+                return;
+            }
+            const now = new Date();
+            const semaine = getWeekNumber(now);
+            const data = {
+                Annee: now.getFullYear(),
+                Mois: now.getMonth() + 1,
+                Semaine: semaine,
+                ValeurRebutEuros: rebut,
+                ValeurCaEuros: ca
+            };
+            try {
+                const res = await fetch("/api/RebutAnnuel/ajouter", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    const taux = (rebut / ca * 100).toFixed(2);
+                    document.getElementById("tauxCell").textContent = `${taux} %`;
+                    alert("✅ Rebut enregistré avec succès !");
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    const message = await res.text();
+                    alert("❌ Erreur : " + message);
+                }
+            } catch (err) {
+                alert("❌ Problème réseau.");
+            }
+        }
+
+        function getWeekNumber(d) {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+    </script>
+</body>
+</html>

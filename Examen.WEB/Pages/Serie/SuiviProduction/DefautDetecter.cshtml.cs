@@ -1,4 +1,5 @@
 ﻿using Asteel.ApplicationCore.Domain.Entite;
+using Asteel.ApplicationCore.InterfacesService.ISerie.ICahier_de_Passasion;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
@@ -8,13 +9,22 @@ namespace Examen.WEB.Pages.Serie.SuiviProduction
 {
     public class DefautDetecterModel : PageModel
     {
+
+        private readonly IGestionProduitsService _gestionProduitsService;
+
+        public DefautDetecterModel(IGestionProduitsService gestionProduitsService)
+        {
+            _gestionProduitsService = gestionProduitsService;
+        }
+
         [BindProperty(SupportsGet = true)]
         public string? ReferanceCartes { get; set; }
 
         public List<LigneExcelDto> LignesExcel { get; private set; } = new();
         public List<string> Typologies { get; } = TypologieDefaut.Liste;
 
-        public IActionResult OnGet()
+        /*    public IActionResult OnGet() */
+        public async Task<IActionResult> OnGet()
         {
             if (string.IsNullOrWhiteSpace(ReferanceCartes))
             {
@@ -22,35 +32,25 @@ namespace Examen.WEB.Pages.Serie.SuiviProduction
                 return BadRequest("La référence de la carte est requise");
             }
 
-            Console.WriteLine($"🔍 Recherche données pour la carte: {ReferanceCartes}");
+            Console.WriteLine($"🔍 Recherche données en base pour la carte: {ReferanceCartes}");
 
             try
             {
-                var cheminFichier = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads", "DefautsDetectes", "defauts_detectes.xlsx");
-                Console.WriteLine($"📂 Chemin du fichier: {cheminFichier}");
+                // ✅ Appel de la bonne méthode ici
+                var references = await _gestionProduitsService.GetReferencesByReferanceCartesAsync(ReferanceCartes);
 
-                if (!System.IO.File.Exists(cheminFichier))
+                if (!references.Any())
                 {
-                    Console.WriteLine("❌ Fichier Excel introuvable");
-                    return NotFound("Fichier source des défauts introuvable");
+                    Console.WriteLine($"❌ Aucune référence trouvée pour : {ReferanceCartes}");
+                    return NotFound($"Aucune référence trouvée pour la carte {ReferanceCartes}");
                 }
 
-                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-                using var package = new ExcelPackage(new FileInfo(cheminFichier));
+                LignesExcel = references
+                    .Where(r => !string.IsNullOrWhiteSpace(r.PartNumber) && !r.PartNumber.Equals("SKIP", StringComparison.OrdinalIgnoreCase))
+                    .Select(r => new LigneExcelDto(r.Ref, r.PartNumber))
+                    .ToList();
 
-                var feuille = package.Workbook.Worksheets
-                    .FirstOrDefault(f => f.Name?.Trim().Equals(ReferanceCartes.Trim(), StringComparison.OrdinalIgnoreCase) ?? false);
-
-                if (feuille == null)
-                {
-                    Console.WriteLine($"❌ Feuille '{ReferanceCartes}' non trouvée");
-                    return NotFound($"Feuille pour la carte {ReferanceCartes} introuvable");
-                }
-
-                Console.WriteLine($"✅ Feuille trouvée: {feuille.Name}");
-
-                LignesExcel = ParseFeuilleExcel(feuille);
-                Console.WriteLine($"📊 {LignesExcel.Count} lignes valides extraites");
+                Console.WriteLine($"📊 {LignesExcel.Count} lignes extraites depuis la base");
 
                 return Page();
             }

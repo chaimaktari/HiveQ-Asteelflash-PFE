@@ -21,5 +21,6 @@ namespace Asteel.ApplicationCore.IRepository.ISerieRepo.Cahier
         Task EnregistrerCyclesAsync(List<RecordSuiviHoraire> cycles);
         //histo
         Task<List<SuiviHoraireWithUserDto>> GetAllHorairesAsync();
+
     }
 }

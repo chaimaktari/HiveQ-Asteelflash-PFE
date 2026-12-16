@@ -23,6 +23,9 @@ namespace Examen.WEB.Controlleur
         private readonly IRxService _rxService;
         private readonly IMachineService _machineService;
         private readonly IVerificationCarteService _verificationCarteService;
+        private readonly IDerogationService _derogationService;
+        private readonly IPdcaService _pdcaService;
+
         public ProcessusController(
             IVppService vppService,
             ILaserService laserService,
@@ -33,7 +36,10 @@ namespace Examen.WEB.Controlleur
             IFourService fourService,
             IRxService rxService,
             IMachineService machineService,
-            IVerificationCarteService verificationCarteService)
+            IVerificationCarteService verificationCarteService,
+             IDerogationService derogationService,
+              IPdcaService pdcaService
+            )
         {
             _vppService = vppService;
             _laserService = laserService;
@@ -45,66 +51,10 @@ namespace Examen.WEB.Controlleur
             _rxService = rxService;
             _machineService = machineService;
             _verificationCarteService = verificationCarteService;
-
+            _derogationService = derogationService;
+            _pdcaService = pdcaService;
         }
-        /*
-        [Authorize]
-        [HttpGet("{refProduit}")]
-        //pr verifier si les etapes sont terminer
-        public async Task<IActionResult> GetEtapesParRefProduit(string refProduit)
-        {
-            var resultat = new Dictionary<string, object>
-            {
-               ["VPP"] = await _vppService.GetAllAvecNomAsync(refProduit),
-                ["Laser"] = await _laserService.GetAllLaserByRefProduit(refProduit),
-                ["DEK"] = await _dekService.GetDekByRefProduitAsync(refProduit),
-                ["Four"] = await _fourService.GetFourAvecNomByRefAsync(refProduit),
-                 ["SPI"] = await _spiService.EstCompletSpi(refProduit),
-                  ["FAI"] = await _faiService.EstCompletFais(refProduit),
-                  ["AOI"] = await _aoiService.EstCompletAoi(refProduit),
-                  ["RX"] = await _rxService.EstCompletRx(refProduit)
-            };
-
-            return Ok(resultat);
-        }
-        */
-
-        //pr get tt les etapes cms terminer
-
-
-        /*
-        [HttpGet("process/details/{refProduit}")]
-        public async Task<IActionResult> GetProcessDetails(string refProduit)
-        {
-            var vpp = await _vppService.GetAllAvecNomAsync(refProduit);
-            var laser = await _laserService.GetAllLaserByRefProduit(refProduit);
-            var dek = await _dekService.GetDekAvecNomByRefAsync(refProduit);
-            var spi = await _spiService.GetSpiAvecNomByRefAsync(refProduit);
-            var machine = await _machineService.GetMachineDePoseAvecNomByRefAsync(refProduit);
-            var four = await _fourService.GetFourAvecNomByRefAsync(refProduit);
-            var fai = await _faiService.GetFaiFullByRefAsync(refProduit);
-            var aoi = await _aoiService.GetAoiAvecNomByRefAsync(refProduit);
-            var rx = await _rxService.GetRxAvecNomByRefAsync(refProduit);
-            var verification = await _verificationCarteService.GetDetailsByRefProduitAsync(refProduit);
-            var details = new
-            {
-                Vpp = vpp,
-                Laser = laser,
-                Dek = dek,
-                Spi = spi,
-                Machine = machine,
-                Four = four,   
-                Fai = fai,
-                Aoi = aoi,
-                Rx = rx,
-                Verification = verification 
-            };
-
-            return Ok(details);
-        }
-
-
-        */
+        
         [HttpGet("process/details/{refProduit}")]
         public async Task<IActionResult> GetProcessDetails(string refProduit)
         {
@@ -121,17 +71,13 @@ namespace Examen.WEB.Controlleur
                 Aoi = await _aoiService.GetAllAoiAvecNomByRefAsync(refProduit),
                 Rx = await _rxService.GetAllRxAvecNomByRefAsync(refProduit),
                 carte = await _verificationCarteService.GetDetailsByRefProduitAsync(refProduit),
+                Derogations = await _derogationService.ObtenirParRefProduitAsync(refProduit),
+                Pdcas = await _pdcaService.GetPdcasGroupesParEtapeAsync(refProduit),
 
             };
 
             return Ok(details);
         }
-
-
-
-
-
-
 
 
     }

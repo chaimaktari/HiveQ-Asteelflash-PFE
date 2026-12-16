@@ -47,7 +47,7 @@ namespace Examen.WEB.Pages.Proto
                // ModelState.Clear();
 
                 TempData["Message"] = $"✅ Prototype {Proto.RefProduit} ajouté avec succès.";
-                //  return RedirectToPage("/FrontOffice/FrontOffice");
+        ;
                 return RedirectToPage("/Proto/ValidationProto", new { refProduit = Proto.RefProduit });
 
             }
