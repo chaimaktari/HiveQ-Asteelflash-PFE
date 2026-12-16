@@ -1,4 +1,4 @@
-﻿using Asteel.ApplicationCore.Domain.Entite;
+using Asteel.ApplicationCore.Domain.Entite;
 using Asteel.ApplicationCore.Domain.Entite.serie.Cahier_de_passasion;
 using Asteel.ApplicationCore.Interfaces.ISerie.ICahier_de_Passasion;
 using Asteel.ApplicationCore.IRepository.ISerieRepo.Cahier;
@@ -59,7 +59,7 @@ namespace Asteel.ApplicationCore.Services.Serie.Cahier_de_Passasion
         public async Task AjouterDefautUniqueAsync(string refCarte, FlashImportDefautDto dto, int userMatricule)
         {
             // 1. Définir le chemin exact
-            var cheminBase = @"C:\Users\ktari\Desktop\pfe1\Asteel\Examen.WEB\wwwroot\Uploads\DefautsDetectes";
+            var cheminBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads", "DefautsDetectes");
             var cheminFichier = Path.Combine(cheminBase, "defauts_detectes.xlsx");
 
             // 2. Vérification complète
@@ -142,7 +142,7 @@ namespace Asteel.ApplicationCore.Services.Serie.Cahier_de_Passasion
         //hethi 
         public async Task AjouterDefautsAsync(string refCarte, List<FlashImportDefautDto> dtos, int userMatricule)
         {
-            var cheminBase = @"C:\Users\ktari\Desktop\pfe1\Asteel\Examen.WEB\wwwroot\Uploads\DefautsDetectes";
+            var cheminBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads", "DefautsDetectes");
             var cheminFichier = Path.Combine(cheminBase, "defauts_detectes.xlsx");
 
             if (!Directory.Exists(cheminBase))

@@ -1,4 +1,4 @@
-﻿using Asteel.ApplicationCore.Domain.Entite;
+using Asteel.ApplicationCore.Domain.Entite;
 using Asteel.ApplicationCore.Interfaces.IProto;
 using Asteel.ApplicationCore.IRepository;
 using System.Diagnostics;
@@ -24,7 +24,7 @@ namespace Asteel.ApplicationCore.Services.ProtoService
         public async Task<KPI> AjouterKpiDepuisFichierAsync(string cheminFichier, int userMatricule, string refProduit)
         {
           string pythonExe = "python";
-          string scriptPath = @"C:\Users\ktari\Desktop\Nouveau dossier\Examen.ApplicationCore\PythonScripts\kpi_extractor.py";
+          string scriptPath = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", "Examen.ApplicationCore", "PythonScripts", "kpi_extractor.py"));
             ;
 
             if (!File.Exists(scriptPath))

@@ -1,6 +1,0 @@
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.csproj.AssemblyReference.cache
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.AssemblyInfoInputs.cache
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.AssemblyInfo.cs
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.csproj.CoreCompileInputs.cache
-C:\Users\ktari\Desktop\pfe1\Asteel\Examen.ApplicationCore\obj\Debug\net6.0\Asteel.ApplicationCore.sourcelink.json

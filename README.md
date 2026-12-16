@@ -137,17 +137,26 @@ DirectQuery connection to SQL Server views (e.g. top defective references, produ
 git clone -b Asteel https://github.com/chaimaktari/Asteel.git
 cd Asteel
 
-# 1. Configure Examen.WEB/appsettings.json (or user-secrets):
-#    ConnectionStrings:conn, Jwt:Key, SmtpSettings
-# 2. Install Python dependencies
+# 1. Python dependencies (used for PLM/PROG validation and KPI extraction)
 pip install pandas openpyxl
 
-# 3. Create the database
+# 2. Secrets — never stored in the repository (see Examen.WEB/appsettings.Example.json)
+cd Examen.WEB
+dotnet user-secrets set "Jwt:Key" "<random-secret-at-least-32-characters>"
+dotnet user-secrets set "SmtpSettings:SenderEmail" "your.email@gmail.com"
+dotnet user-secrets set "SmtpSettings:SenderPassword" "<gmail-app-password>"
+cd ..
+
+# 3. Database
 dotnet ef database update --project Examen.Infrastructure --startup-project Examen.WEB
 
-# 4. Run
-dotnet run --project Examen.WEB
+# 4. Run (from the web project so relative paths resolve)
+cd Examen.WEB && dotnet run
 ```
+
+> In production, provide the same settings as environment variables: `Jwt__Key`, `SmtpSettings__SenderEmail`, `SmtpSettings__SenderPassword`, `ConnectionStrings__conn`.
+>
+> Uploaded files are stored in `Examen.WEB/wwwroot/Uploads/` and are git-ignored. The series defect tracking expects a reference file at `wwwroot/Uploads/DefautsDetectes/defauts_detectes.xlsx`.
 
 ## 🧰 Tech stack
 

@@ -1,4 +1,4 @@
-﻿using Asteel.ApplicationCore.Domain.Entite;
+using Asteel.ApplicationCore.Domain.Entite;
 using Asteel.ApplicationCore.Interfaces;
 using Asteel.ApplicationCore.Interfaces.IProto;
 using Asteel.ApplicationCore.IRepository;
@@ -153,7 +153,7 @@ namespace Asteel.ApplicationCore.Services.ProtoService
         {
             try
             {
-                string pythonScript = "C:\\Users\\ktari\\Desktop\\pfe1\\Asteel\\Examen.ApplicationCore\\PythonScripts\\comparer_excel.py";
+                string pythonScript = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", "Examen.ApplicationCore", "PythonScripts", "comparer_excel.py"));
                 string pythonExe = "python";
 
                 if (!File.Exists(fichierPLM) || !File.Exists(fichierPRG))
