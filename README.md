@@ -22,7 +22,7 @@ A web platform that replaces paper-based tracking on SMT (CMS) production lines 
 
 ---
 
-## 📌 Context & problem
+## Context & problem
 
 Asteelflash Tunisia assembles electronic boards on SMT lines through a multi-step process (laser marking, solder-paste printing, SPI, pick-and-place, reflow, AOI, X-ray…). Before this project, defects, changes and validations were recorded **on paper**, which caused:
 
@@ -34,7 +34,7 @@ Asteelflash Tunisia assembles electronic boards on SMT lines through a multi-ste
 
 Commercial MES / traceability suites (Cogiscan, Cybord, iTAC.MES) were analysed, but their cost and integration effort justified a **custom solution tailored to the plant's processes**.
 
-## ✅ Solution
+## Solution
 
 **HiveQ** digitizes the whole prototype-to-series flow: every board, step, defect and corrective action is recorded, historized and measurable.
 
@@ -51,7 +51,7 @@ Commercial MES / traceability suites (Cogiscan, Cybord, iTAC.MES) were analysed,
 | **AI assistant** | Chat interface (in French) answering questions about prototypes, hourly tracking and production — powered by a **local LLM**, so no data leaves the plant. |
 | **Security & users** | JWT authentication stored in HttpOnly cookies, role-based permissions (Admin, Quality Engineer, Technician, Operator), password reset. |
 
-## 🏗️ Architecture
+## Architecture
 
 Layered monolith with clear separation of concerns:
 
@@ -104,7 +104,7 @@ Asteel.sln
 └── Examen.Console/
 ```
 
-## ⭐ Technical highlights
+## Technical highlights
 
 ### 1. Automated PLM ↔ placement-program validation (Python)
 Before a prototype is released, the BOM from PLM must match the pick-and-place machine program. This was a manual check on files with **1,000+ references**.
@@ -114,7 +114,7 @@ Before a prototype is released, the BOM from PLM must match the pick-and-place m
 - **Business filters** — excludes `SKIP` (non-critical) components and Level-0 rows, applies plant-specific rules.
 - **Diagnostic report** — on failure, lists mismatches by type (part numbers, BOM references), missing / extra items with location, and corrective recommendations.
 
-> ⏱️ **Validation time reduced from 15–20 minutes to ~30 seconds**, with no transcription or omission errors and a full audit trail.
+>  **Validation time reduced from 15–20 minutes to ~30 seconds**, with no transcription or omission errors and a full audit trail.
 
 ### 2. Excel-driven KPI automation
 Importing the Excel export of the **AOI machine** for a board reference and line automatically fills the AOI/SPI tables and computes **FPY, board PPM, component PPM, scrap, NG boards and produced quantity** — no manual data entry.
@@ -128,7 +128,7 @@ Importing the Excel export of the **AOI machine** for a board reference and line
 ### 4. Real-time Power BI reporting
 DirectQuery connection to SQL Server views (e.g. top defective references, production vs non-conformities per line) — a single source of truth with live data and no duplication.
 
-## 🚀 Getting started
+## Getting started
 
 **Prerequisites:** .NET 6 SDK · SQL Server / LocalDB · Python 3.11 with `pandas` and `openpyxl` · (optional) Ollama with `qwen2.5:3b`
 
@@ -155,7 +155,7 @@ cd Examen.WEB && dotnet run
 >
 > Uploaded files are stored in `Examen.WEB/wwwroot/Uploads/` and are git-ignored. The series defect tracking expects a reference file at `wwwroot/Uploads/DefautsDetectes/defauts_detectes.xlsx`.
 
-## 🧰 Tech stack
+## Tech stack
 
 | Layer | Technologies |
 | --- | --- |
@@ -169,7 +169,7 @@ cd Examen.WEB && dotnet run
 | **Tooling** | Visual Studio 2022, Git / GitHub, Postman, draw.io (UML) |
 | **Method** | Agile Scrum — Sprint 0 (analysis) + 4 delivery sprints |
 
-## 🗓️ Delivery (Scrum)
+##  Delivery (Scrum)
 
 | Sprint | Scope |
 | --- | --- |
@@ -179,14 +179,14 @@ cd Examen.WEB && dotnet run
 | **Sprint 3** | Series production: references (Excel import), tracking per reference, hourly tracking, defects, scrap, PPM, Top 5 defects, flash audits |
 | **Sprint 4** | Power BI dashboards and AI assistant |
 
-## 👥 Users & roles
+## Users & roles
 
 - **Administrator** — users, roles, permissions and platform settings.
 - **Quality Engineer** — validates prototypes, assigns staff, defines preventive defects, manages PDCAs, analyses PPM / scrap / Top 5 defects.
 - **Production Technician** — fills SMT steps, declares defects (with photos), PDCAs and deviations, performs flash audits.
 - **Operator** — production data entry on assigned steps.
 
-## 📈 Impact
+## Impact
 
 - Paper-based tracking replaced by a **centralized, historized digital record** for every prototype and board reference.
 - **Root-cause analysis** made possible through step-by-step traceability.
@@ -194,7 +194,7 @@ cd Examen.WEB && dotnet run
 - **Real-time KPIs** (PPM, FPY, scrap) for engineers and quality managers.
 - Audit-ready history for quality compliance.
 
-## 👩‍💻 My role
+## My role
 
 I designed and developed the platform end to end, working with the quality and production teams in Scrum: requirements analysis and UML modelling, database design, backend and Razor UI, Python validation engine, KPI automation, Power BI dashboards and the local AI assistant integration.
 
