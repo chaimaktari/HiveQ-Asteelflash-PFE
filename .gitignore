@@ -23,10 +23,10 @@ appsettings.Local.json
 secrets.json
 
 # Runtime uploads (production data must never be committed)
-Examen.WEB/wwwroot/Uploads/*
-!Examen.WEB/wwwroot/Uploads/DefautsDetectes/
-Examen.WEB/wwwroot/Uploads/DefautsDetectes/*
-!Examen.WEB/wwwroot/Uploads/DefautsDetectes/.gitkeep
+HiveQ.Web/wwwroot/Uploads/*
+!HiveQ.Web/wwwroot/Uploads/DefautsDetectes/
+HiveQ.Web/wwwroot/Uploads/DefautsDetectes/*
+!HiveQ.Web/wwwroot/Uploads/DefautsDetectes/.gitkeep
 
 # Python
 __pycache__/

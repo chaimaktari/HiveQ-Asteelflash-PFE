@@ -1,0 +1,283 @@
+﻿@page "{refProduit?}"
+@using Microsoft.AspNetCore.Authorization
+@model HiveQ.Web.Pages.Proto.ValidationProtoModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [Authorize(Roles = "ADMIN,ING_QUALITE")]
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Validation du Prototype - AsteelFlash</title>
+    <link rel="stylesheet" href="~/css/ValidationProto.css" />
+</head>
+<body>
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test">Accueil</a></li>
+                    <li><a href="/BackOfficeAdmin/GestionNpi">Gestion Npi </a></li>
+
+                    <li><a href="/Proto/HistoriqueProto">Historique Proto </a></li>
+
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="header">
+            <h1> Validation du Prototype</h1>
+            <p class="subtitle">Système de validation AsteelFlash</p>
+        </div>
+
+        <div class="content">
+            <form method="post" enctype="multipart/form-data">
+                <div class="form-section">
+                    <div class="section-title">📋 Informations du Produit</div>
+                    
+                    <div class="form-group">
+                        <label for="RefProduit">Référence Produit</label>
+                        <div class="input-wrapper">
+                            <input asp-for="RefProduit" class="form-control" placeholder="Saisissez la référence..." required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-wrapper">
+                            <input asp-for="Reunion" type="checkbox" id="reunionCheckbox" onchange="toggleCommentaire()" />
+                            <label for="reunionCheckbox"> Réunion</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="commentaireGroup">
+                        <label for="Commentaire"> Commentaire</label>
+                        <textarea asp-for="Commentaire" id="Commentaire" class="form-control" placeholder="Ajoutez vos observations..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">📁 Fichiers Excel</div>
+                    
+                    <div class="form-group">
+                        <label>BOM PLM</label>
+                        <div class="file-input-wrapper">
+                            <input asp-for="fichierPLM" type="file" accept=".xlsx,.xls" class="file-input" required />
+                            <div class="file-input-display">
+                                <div class="file-icon">📊</div>
+                                <div>Cliquez pour sélectionner le fichier BOM PLM</div>
+                                <small style="opacity: 0.7;">Formats acceptés : .xlsx</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>BOM Programme de pose</label>
+                        <div class="file-input-wrapper">
+                            <input asp-for="fichierPRG" type="file" accept=".xlsx,.xls" class="file-input" required />
+                            <div class="file-input-display">
+                                <div class="file-icon">📈</div>
+                                <div>Cliquez pour sélectionner le fichier BOM Programme</div>
+                                <small style="opacity: 0.7;">Formats acceptés : .xlsx</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title"> Dérogation </div>
+                    
+                    <div class="toggle-section">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="toggleDerogation" onchange="toggleDerogationFields()" />
+                            <label for="toggleDerogation">✅ Activer la section dérogation</label>
+                        </div>
+                    </div>
+
+                    <div id="derogationFields" class="derogation-section hidden">
+                        <div class="form-group">
+                            <label for="DerogationReference">Référence de la dérogation</label>
+                            <input asp-for="DerogationReference" id="DerogationReference" class="form-control" placeholder="Référence..." disabled />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="DerogationSujet">Sujet de la dérogation</label>
+                            <input asp-for="DerogationSujet" id="DerogationSujet" class="form-control" placeholder="Description du sujet..." disabled />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Fichier PDF de la dérogation</label>
+                            <div class="file-input-wrapper">
+                                <input asp-for="FichierPdf" id="FichierPdf" type="file" accept=".pdf" class="file-input" disabled />
+                                <div class="file-input-display">
+                                    <div class="file-icon">📄</div>
+                                    <div>Fichier PDF de la dérogation</div>
+                                    <small style="opacity: 0.7;">Format accepté : .pdf</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <a href="/proto/historiqueProto" class="back-link">
+                        ← Retour à l'accueil
+                    </a>
+                    <button type="submit" class="btn">
+                        ✓ Valider le prototype
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="modal-overlay">
+            <div class="modal success">
+                <div class="modal-icon">✅</div>
+                <h3>Validation réussie !</h3>
+                <p>@Model.Message</p>
+                <form method="get">
+                    <button type="submit" class="btn">Fermer</button>
+                </form>
+            </div>
+        </div>
+        <script>setTimeout(() => window.location.href = "/proto/historiqueProto", 4000);</script>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErreurMessage))
+    {
+        <div class="modal-overlay">
+            <div class="modal error">
+                <div class="modal-icon">❌</div>
+                <h3>Erreur de validation</h3>
+
+                <p style="white-space: pre-wrap; font-size: 16px; color: #444;">
+                    @Model.ErreurMessage
+                </p>
+
+                <form method="get">
+                    <button type="submit" class="btn">Fermer</button>
+                </form>
+            </div>
+        </div>
+    }
+
+
+    <script>
+
+       
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = 'Mode Sombre';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Mode Clair';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Appliquer le thème au chargement
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').classList.remove('fa-sun');
+                document.getElementById('theme-icon').classList.add('fa-moon');
+                document.getElementById('theme-text').textContent = 'Mode Sombre';
+            }
+        });
+
+        function toggleCommentaire() {
+            const checkbox = document.getElementById("reunionCheckbox");
+            const commentaireGroup = document.getElementById("commentaireGroup");
+            const commentaireField = document.getElementById("Commentaire");
+
+            if (checkbox.checked) {
+                commentaireGroup.style.display = "none";
+                commentaireField?.removeAttribute("required");
+                commentaireField.value = "";
+            } else {
+                commentaireGroup.style.display = "block";
+                commentaireField?.setAttribute("required", "required");
+            }
+        }
+
+        function toggleDerogationFields() {
+            const checkbox = document.getElementById("toggleDerogation");
+            const section = document.getElementById("derogationFields");
+            const inputs = section.querySelectorAll("input, textarea");
+
+            if (checkbox.checked) {
+                section.classList.remove("hidden");
+                section.classList.add("slide-down");
+                inputs.forEach(input => input.removeAttribute("disabled"));
+            } else {
+                section.classList.add("hidden");
+                section.classList.remove("slide-down");
+                inputs.forEach(input => {
+                    input.value = '';
+                    input.setAttribute("disabled", "disabled");
+                });
+            }
+        }
+
+        // Amélioration des inputs de fichier
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInputs = document.querySelectorAll('.file-input');
+            
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const display = this.parentNode.querySelector('.file-input-display');
+                    const fileName = this.files[0]?.name;
+                    
+                    if (fileName) {
+                        display.innerHTML = `
+                            <div class="file-icon">✓</div>
+                            <div style="color: var(--success-green); font-weight: 600;">${fileName}</div>
+                            <small style="opacity: 0.7;">Fichier sélectionné</small>
+                        `;
+                        display.style.background = '#d4edda';
+                        display.style.borderColor = 'var(--success-green)';
+                    }
+                });
+            });
+
+            // Initialiser l'état au chargement
+            const reunionCheckbox = document.getElementById("reunionCheckbox");
+            if (reunionCheckbox.checked) {
+                document.getElementById("commentaireGroup").style.display = "none";
+            }
+            
+            toggleDerogationFields();
+        });
+
+        fetch(`/a/protos/${refProduit}/validerProto`, {
+            method: 'PUT',
+            credentials: 'include', 
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data) 
+        })
+    </script>
+
+</body>
+</html>

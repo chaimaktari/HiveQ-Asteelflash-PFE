@@ -82,26 +82,25 @@ Layered monolith with clear separation of concerns:
 ### Project structure
 
 ```text
-Asteel.sln
-├── Examen.ApplicationCore/      # Domain & business logic
+HiveQ.sln
+├── HiveQ.Core/                  # Domain & business logic
 │   ├── Domain/Entite/           # Entities (prototypes, SMT steps, series, defects, PDCA…)
 │   ├── IRepository/             # Repository contracts
 │   ├── InterfacesService/       # Service contracts (Auth, Proto, Pre-series, Series)
 │   ├── Services/                # Business services, ScoreCard services (PPM, FPY, audit flash, scrap), dashboard
 │   ├── Record/                  # DTOs
 │   └── PythonScripts/           # comparer_excel.py (PLM ↔ PROG) · kpi_extractor.py (AOI KPIs)
-├── Examen.Infrastructure/       # Data access
+├── HiveQ.Infrastructure/        # Data access
 │   ├── config/                  # EF Core entity configurations
 │   ├── Repository/              # Repository implementations
 │   └── Migrations/              # EF Core migrations
-├── Examen.WEB/                  # Presentation
-│   ├── Pages/Auth/              # Login, sign-up, password reset
-│   ├── Pages/BackOfficeAdmin/   # Users, NPI, PDCA details
-│   ├── Pages/Proto/             # Add / validate prototypes, defects, history
-│   ├── Pages/Production/        # VPP, Laser, DEK, SPI, Machine, Oven, FAI, KPI, AOI, RX, board validation
-│   ├── Pages/Serie/             # Series tracking, hourly tracking, PPM, Top 5 defects, flash audits
-│   └── Controlleur/             # API controllers (prototypes, SMT steps, series, ScoreCard, dashboard)
-└── Examen.Console/
+└── HiveQ.Web/                   # Presentation
+    ├── Pages/Auth/              # Login, sign-up, password reset
+    ├── Pages/BackOfficeAdmin/   # Users, NPI, PDCA details
+    ├── Pages/Proto/             # Add / validate prototypes, defects, history
+    ├── Pages/Production/        # VPP, Laser, DEK, SPI, Machine, Oven, FAI, KPI, AOI, RX, board validation
+    ├── Pages/Serie/             # Series tracking, hourly tracking, PPM, Top 5 defects, flash audits
+    └── Controlleur/             # API controllers (prototypes, SMT steps, series, ScoreCard, dashboard)
 ```
 
 ## Technical highlights
@@ -133,27 +132,27 @@ DirectQuery connection to SQL Server views (e.g. top defective references, produ
 **Prerequisites:** .NET 6 SDK · SQL Server / LocalDB · Python 3.11 with `pandas` and `openpyxl` · (optional) Ollama with `qwen2.5:3b`
 
 ```bash
-git clone https://github.com/chaimaktari/HiveQ.git
-cd HiveQ
+git clone https://github.com/chaimaktari/HiveQ-Asteelflash-PFE.git
+cd HiveQ-Asteelflash-PFE
 
 # 1. Python dependencies (used for PLM/PROG validation and KPI extraction)
 pip install pandas openpyxl
 
 # 2. Secrets — never stored in the repository
-#    Copy Examen.WEB/.env.example to Examen.WEB/.env and fill in your values
+#    Copy HiveQ.Web/.env.example to HiveQ.Web/.env and fill in your values
 #    (loaded at startup with DotNetEnv)
-cp Examen.WEB/.env.example Examen.WEB/.env
+cp HiveQ.Web/.env.example HiveQ.Web/.env
 
 # 3. Database
-dotnet ef database update --project Examen.Infrastructure --startup-project Examen.WEB
+dotnet ef database update --project HiveQ.Infrastructure --startup-project HiveQ.Web
 
 # 4. Run (from the web project so relative paths resolve)
-cd Examen.WEB && dotnet run
+cd HiveQ.Web && dotnet run
 ```
 
 > In production, provide the same settings as environment variables: `Jwt__Key`, `SmtpSettings__SenderEmail`, `SmtpSettings__SenderPassword`, `ConnectionStrings__conn`.
 >
-> Uploaded files are stored in `Examen.WEB/wwwroot/Uploads/` and are git-ignored. The series defect tracking expects a reference file at `wwwroot/Uploads/DefautsDetectes/defauts_detectes.xlsx`.
+> Uploaded files are stored in `HiveQ.Web/wwwroot/Uploads/` and are git-ignored. The series defect tracking expects a reference file at `wwwroot/Uploads/DefautsDetectes/defauts_detectes.xlsx`.
 
 ## Tech stack
 

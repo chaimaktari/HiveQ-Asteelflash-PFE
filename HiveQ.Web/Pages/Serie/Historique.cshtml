@@ -1,0 +1,1282 @@
+﻿@page
+@model HiveQ.Web.Pages.Serie.HistoriqueModel
+@{
+    ViewData["Title"] = "Historique des Références";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historique des Références</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            padding-top: 70px;
+            transition: all 0.3s ease;
+        }
+
+        /* Header moderne */
+        .modern-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #64748b;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 12px;
+                transition: all 0.3s ease;
+            }
+
+                .nav-links a:hover,
+                .nav-links a.active {
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+                }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+            .logout-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+            }
+
+        /* Toggle mode */
+        .theme-toggle {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .theme-toggle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+            }
+
+        /* Mode sombre */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: rgba(30, 41, 59, 0.95);
+        }
+
+            body.dark-mode .modern-header {
+                background: rgba(30, 41, 59, 0.95);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            body.dark-mode .nav-links a {
+                color: #94a3b8;
+            }
+
+                body.dark-mode .nav-links a:hover,
+                body.dark-mode .nav-links a.active {
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                }
+
+            body.dark-mode .theme-toggle {
+                background: linear-gradient(135deg, #64748b, #475569);
+            }
+
+        /* Styles pour la page Historique */
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --border-color: #e2e8f0;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease-in-out;
+            --radius: 0.5rem;
+        }
+
+        .historique-container {
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+            .page-title i {
+                color: var(--primary-color);
+            }
+
+        .filter-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+            .filter-section:hover {
+                box-shadow: var(--shadow-md);
+            }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr repeat(3, auto) auto;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+         @@media (max-width: 1024px) {
+            .filter-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 250px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+            .search-input:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+                outline: none;
+            }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 150px;
+        }
+
+        .filter-label {
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .filter-control {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+            height: 42px;
+        }
+
+            .filter-control:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+                outline: none;
+            }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            height: 42px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow-md);
+            }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--dark-color);
+        }
+
+            .btn-secondary:hover {
+                background-color: #cbd5e1;
+                transform: translateY(-1px);
+            }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+        }
+
+            .btn-pdf:hover {
+                background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+                transform: translateY(-1px);
+                box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+            }
+
+        .result-counter {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .loading-indicator {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin: 1rem 0;
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        @@keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin: 1rem 0;
+        }
+
+            .no-results i {
+                font-size: 2rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+            }
+
+            .no-results p {
+                color: var(--text-muted);
+                font-size: 1.1rem;
+            }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+            .data-table:hover {
+                box-shadow: var(--shadow-md);
+            }
+
+            .data-table th {
+                background-color: #f1f5f9;
+                padding: 1rem;
+                text-align: left;
+                font-weight: 600;
+                color: var(--dark-color);
+                border-bottom: 2px solid var(--border-color);
+            }
+
+            .data-table td {
+                padding: 1rem;
+                border-bottom: 1px solid var(--border-color);
+                vertical-align: middle;
+            }
+
+            .data-table tr:last-child td {
+                border-bottom: none;
+            }
+
+        .table-row {
+            transition: var(--transition);
+        }
+
+            .table-row:hover {
+                background-color: #f8fafc;
+            }
+
+            .table-row.has-defects {
+                background-color: #fff8f8;
+            }
+
+                .table-row.has-defects:hover {
+                    background-color: #fff0f0;
+                }
+
+        .badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .badge-morning {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-afternoon {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-night {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .shift-indicator {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+            .action-btn:hover {
+                background-color: rgba(59, 130, 246, 0.1);
+                transform: translateY(-1px);
+            }
+
+        .details-panel {
+            background-color: #f9fafb;
+            animation: fadeInDetails 0.3s ease-out;
+        }
+
+        @@keyframes fadeInDetails {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+
+            to {
+                opacity: 1;
+                max-height: 1000px;
+            }
+        }
+
+        .details-table {
+            width: 100%;
+            margin-top: 1rem;
+            border-collapse: collapse;
+        }
+
+            .details-table th {
+                background-color: #f1f5f9;
+                padding: 0.75rem;
+                text-align: left;
+                font-size: 0.85rem;
+            }
+
+            .details-table td {
+                padding: 0.75rem;
+                border-bottom: 1px solid #edf2f7;
+                font-size: 0.85rem;
+            }
+
+            .details-table tr:last-child td {
+                border-bottom: none;
+            }
+
+        /* Styles pour l'agrandissement d'image */
+        .defaut-image {
+            cursor: zoom-in;
+            transition: transform 0.2s;
+            max-height: 80px;
+            max-width: 120px;
+            border-radius: 4px;
+        }
+
+            .defaut-image:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+            .close:hover {
+                color: #bbb;
+                transform: scale(1.1);
+            }
+
+        .pdf-progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            display: none;
+            text-align: center;
+        }
+
+        .pdf-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        @@media (max-width: 768px) {
+            .modern-header {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .user-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .historique-container {
+                padding: 1rem;
+            }
+
+            .data-table thead {
+                display: none;
+            }
+
+            .data-table tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius);
+                overflow: hidden;
+            }
+
+            .data-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.75rem 1rem;
+            }
+
+                .data-table td::before {
+                    content: attr(data-label);
+                    font-weight: 600;
+                    margin-right: 1rem;
+                    color: var(--text-muted);
+                    flex: 0 0 120px;
+                }
+
+            .data-table .action-btn {
+                margin-left: auto;
+            }
+
+            .details-panel td {
+                display: block;
+                padding: 0;
+            }
+
+            .details-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+
+            .close {
+                top: 15px;
+                right: 25px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header moderne -->
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo">AsteelFlash</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/FrontOffice/Test"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="/Serie/SuiviProduction/Suivi"><i class="fas fa-clock"></i> Suivi horaire</a></li>
+                    <li><a href="/Serie/Historique" class="active"><i class="fas fa-history"></i> Historique</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+                <a href="/auth/Logout" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="pdf-overlay" id="pdfOverlay"></div>
+    <div class="pdf-progress" id="pdfProgress">
+        <i class="fas fa-file-pdf" style="font-size: 2rem; color: #dc2626; margin-bottom: 1rem;"></i>
+        <h3>Génération du PDF en cours...</h3>
+        <p>Veuillez patienter pendant la création du document.</p>
+        <div class="spinner" style="margin-top: 1rem;">
+            <i class="fas fa-spinner"></i>
+        </div>
+    </div>
+
+    <div class="historique-container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-history"></i> Historique des Références
+            </h1>
+            <button onclick="exportToPDF()" class="btn btn-pdf">
+                <i class="fas fa-file-pdf"></i> Exporter en PDF
+            </button>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-grid">
+                <div class="search-box">
+                    <i class="search-icon fas fa-search"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Rechercher par référence, utilisateur, ligne..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="dateFilter" class="filter-label">Date</label>
+                    <input type="date" id="dateFilter" class="filter-control">
+                </div>
+
+                <div class="filter-group">
+                    <label for="shiftFilter" class="filter-label">Shift</label>
+                    <select id="shiftFilter" class="filter-control">
+                        <option value="all">Tous les shifts</option>
+                        <option value="morning">Matin (06h-14h)</option>
+                        <option value="afternoon">Soir (14h-22h)</option>
+                        <option value="night">Nuit (22h-06h)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="ligneFilter" class="filter-label">Ligne</label>
+                    <select id="ligneFilter" class="filter-control">
+                        <option value="">Toutes</option>
+                        @for (int i = 1; i <= 7; i++)
+                        {
+                            var ligne = $"L{i}";
+                            <option value="@ligne">@ligne</option>
+                        }
+                    </select>
+                </div>
+
+                <button id="resetFilters" class="btn btn-secondary">
+                    <i class="fas fa-undo"></i> Réinitialiser
+                </button>
+            </div>
+        </div>
+
+        <div class="result-counter" id="resultCounter"></div>
+
+        <div class="loading-indicator" id="loadingIndicator">
+            <i class="fas fa-spinner spinner"></i> Chargement des données...
+        </div>
+
+        <div id="noResults" class="no-results">
+            <i class="fas fa-search-minus"></i>
+            <p>Aucun résultat trouvé pour votre recherche.</p>
+        </div>
+
+        <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Modal pour l'image agrandie -->
+    <div id="imageModal" class="image-modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        let allData = []; // Variable globale pour stocker toutes les données
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = 'Mode Sombre';
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Mode Clair';
+            }
+        }
+
+        // Fonction globale pour basculer l'affichage des détails
+        function toggleDetails(id) {
+            const row = document.getElementById(id);
+            if (row) {
+                row.style.display = row.style.display === 'none' ? '' : 'none';
+            }
+        }
+
+        // Fonction pour exporter en PDF
+        async function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            
+            if (!jsPDF) {
+                alert('Erreur : Bibliothèque PDF non chargée');
+                return;
+            }
+
+            // Afficher le progress
+            document.getElementById('pdfOverlay').style.display = 'block';
+            document.getElementById('pdfProgress').style.display = 'block';
+
+            try {
+                const doc = new jsPDF('l', 'mm', 'a4'); // Format paysage
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                
+                // En-tête du document
+                doc.setFontSize(18);
+                doc.setTextColor(51, 51, 51);
+                doc.text('Historique des Références - AsteelFlash', pageWidth / 2, 20, { align: 'center' });
+                
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Généré le ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR')}`, pageWidth / 2, 28, { align: 'center' });
+
+                // Préparer les données pour le tableau principal
+                const visibleRows = document.querySelectorAll('#tableBody tr.table-row:not([style*="display: none"])');
+                const tableData = [];
+                
+                visibleRows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length >= 7) {
+                        const rowData = [
+                            cells[0].textContent.trim(), // Référence
+                            cells[1].textContent.trim(), // Utilisateur
+                            cells[2].querySelector('.badge') ? cells[2].querySelector('.badge').textContent.trim() : cells[2].textContent.trim(), // Début
+                            cells[3].textContent.trim(), // Fin
+                            cells[4].textContent.trim(), // Import
+                            cells[5].textContent.trim(), // Ligne
+                            cells[6].textContent.trim()  // Défauts
+                        ];
+                        tableData.push(rowData);
+                    }
+                });
+
+                // Configuration du tableau principal
+                const tableConfig = {
+                    head: [['Référence', 'Utilisateur', 'Début', 'Fin', 'Import', 'Ligne', 'Défauts']],
+                    body: tableData,
+                    startY: 35,
+                    styles: {
+                        fontSize: 8,
+                        cellPadding: 3,
+                        overflow: 'linebreak',
+                        valign: 'middle'
+                    },
+                    headStyles: {
+                        fillColor: [59, 130, 246],
+                        textColor: [255, 255, 255],
+                        fontStyle: 'bold'
+                    },
+                    alternateRowStyles: {
+                        fillColor: [248, 250, 252]
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 35 }, // Référence
+                        1: { cellWidth: 35 }, // Utilisateur
+                        2: { cellWidth: 25 }, // Début
+                        3: { cellWidth: 25 }, // Fin
+                        4: { cellWidth: 30 }, // Import
+                        5: { cellWidth: 20 }, // Ligne
+                        6: { cellWidth: 20 }  // Défauts
+                    },
+                    didDrawPage: function (data) {
+                        // Pied de page
+                        doc.setFontSize(8);
+                        doc.setTextColor(100, 100, 100);
+                        doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: 'right' });
+                        doc.text('AsteelFlash - Système de Suivi de Production', 20, pageHeight - 10);
+                    }
+                };
+
+                // Générer le tableau principal
+                doc.autoTable(tableConfig);
+
+                // Ajouter une section détails des défauts si nécessaire
+                let yPosition = doc.lastAutoTable.finalY + 15;
+                
+                // Collecter les données de défauts pour les éléments visibles
+                const defectsData = [];
+                visibleRows.forEach((row, index) => {
+                    const defautsCount = parseInt(row.querySelector('td:nth-child(7)').textContent.trim());
+                    if (defautsCount > 0) {
+                        const reference = row.querySelector('td:nth-child(1)').textContent.trim();
+                        const detailsRow = document.getElementById(`details-${Array.from(document.querySelectorAll('#tableBody tr.table-row')).indexOf(row)}`);
+                        
+                        if (detailsRow) {
+                            const defectRows = detailsRow.querySelectorAll('.details-table tbody tr');
+                            defectRows.forEach(defectRow => {
+                                const defectCells = defectRow.querySelectorAll('td');
+                                if (defectCells.length >= 8) { // Maintenant 8 colonnes incluant Image et Intervention
+                                    const imageCell = defectCells[6];
+                                    const hasImage = imageCell.querySelector('img') ? 'Oui' : 'Non';
+                                    
+                                    defectsData.push([
+                                        reference,
+                                        defectCells[0].textContent.trim(), // Ref Composant
+                                        defectCells[1].textContent.trim(), // PartNumber
+                                        defectCells[2].textContent.trim(), // Quantité
+                                        defectCells[3].textContent.trim(), // Typologie
+                                        defectCells[4].textContent.trim(), // Actions Pilote
+                                        defectCells[5].textContent.trim(), // Commentaire
+                                        hasImage, // Image (Oui/Non)
+                                        defectCells[7].textContent.trim()  // Intervention
+                                    ]);
+                                }
+                            });
+                        }
+                    }
+                });
+
+                // Ajouter la section des défauts si elle existe
+                if (defectsData.length > 0 && yPosition < pageHeight - 40) {
+                    doc.setFontSize(14);
+                    doc.setTextColor(51, 51, 51);
+                    doc.text('Détail des Défauts', 20, yPosition);
+                    
+                    const defectsTableConfig = {
+                        head: [['Référence', 'Ref Composant', 'PartNumber', 'Quantité', 'Typologie', 'Actions Pilote', 'Commentaire', 'Image', 'Intervention']],
+                        body: defectsData,
+                        startY: yPosition + 8,
+                        styles: {
+                            fontSize: 7,
+                            cellPadding: 2,
+                            overflow: 'linebreak',
+                            valign: 'middle'
+                        },
+                        headStyles: {
+                            fillColor: [239, 68, 68],
+                            textColor: [255, 255, 255],
+                            fontStyle: 'bold'
+                        },
+                        alternateRowStyles: {
+                            fillColor: [254, 242, 242]
+                        },
+                        columnStyles: {
+                            0: { cellWidth: 25 }, // Référence
+                            1: { cellWidth: 25 }, // Ref Composant
+                            2: { cellWidth: 30 }, // PartNumber
+                            3: { cellWidth: 15 }, // Quantité
+                            4: { cellWidth: 30 }, // Typologie
+                            5: { cellWidth: 35 }, // Actions Pilote
+                            6: { cellWidth: 40 }, // Commentaire
+                            7: { cellWidth: 15 }, // Image
+                            8: { cellWidth: 25 }  // Intervention
+                        }
+                    };
+                    
+                    doc.autoTable(defectsTableConfig);
+                }
+
+                // Statistiques en bas de page
+                const totalRecords = tableData.length;
+                const totalDefects = tableData.reduce((sum, row) => sum + parseInt(row[6] || 0), 0);
+                const recordsWithDefects = tableData.filter(row => parseInt(row[6] || 0) > 0).length;
+
+                if (doc.lastAutoTable && doc.lastAutoTable.finalY < pageHeight - 30) {
+                    yPosition = doc.lastAutoTable.finalY + 10;
+                } else if (yPosition < pageHeight - 30) {
+                    yPosition += 10;
+                } else {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Statistiques: ${totalRecords} références • ${totalDefects} défauts • ${recordsWithDefects} références avec défauts`, 20, yPosition);
+
+                // Télécharger le PDF
+                const fileName = `historique_references_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+
+            } catch (error) {
+                console.error('Erreur lors de la génération du PDF:', error);
+                alert('Erreur lors de la génération du PDF: ' + error.message);
+            } finally {
+                // Masquer le progress
+                document.getElementById('pdfOverlay').style.display = 'none';
+                document.getElementById('pdfProgress').style.display = 'none';
+            }
+        }
+
+        // Fonction pour gérer l'agrandissement des images
+        function setupImageZoom() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeBtn = document.querySelector('.close');
+
+            // Ajouter un clic à toutes les images de défaut
+            document.querySelectorAll('.defaut-image').forEach(img => {
+                img.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = this.src;
+                    document.body.style.overflow = 'hidden'; // Empêcher le défilement
+                });
+            });
+
+            // Fermer le modal
+            closeBtn.addEventListener('click', function () {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            });
+
+            // Fermer en cliquant en dehors de l'image
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            const searchInput = document.getElementById('searchInput');
+            const dateFilter = document.getElementById('dateFilter');
+            const shiftFilter = document.getElementById('shiftFilter');
+            const ligneFilter = document.getElementById('ligneFilter');
+            const resetBtn = document.getElementById('resetFilters');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const noResults = document.getElementById('noResults');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const resultCounter = document.getElementById('resultCounter');
+
+            // Déterminer le shift en fonction de l'heure
+            function getShift(hours, minutes) {
+                const totalMinutes = hours * 60 + minutes;
+                if (totalMinutes >= 360 && totalMinutes < 840) return 'morning';
+                else if (totalMinutes >= 840 && totalMinutes < 1320) return 'afternoon';
+                else return 'night';
+            }
+
+            // Formater la date au format français
+            function formatDate(dateString) {
+                if (!dateString) return '-';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+            }
+
+            // Charger les données depuis l'API
+            async function loadData() {
+                loadingIndicator.style.display = 'block';
+                resultsContainer.innerHTML = '';
+                noResults.style.display = 'none';
+
+                try {
+                    const response = await fetch('/api/suiviref/Getall');
+                    if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
+
+                    const data = await response.json();
+                    allData = data; // Stocker les données globalement pour l'export PDF
+                    
+                    if (!data || data.length === 0) {
+                        showNoResults();
+                    } else {
+                        processData(data);
+                    }
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    showError(error);
+                } finally {
+                    loadingIndicator.style.display = 'none';
+                }
+            }
+
+            // Traiter les données et générer le HTML
+            function processData(data) {
+                let html = `
+                    <table class="data-table" id="mainTable">
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Utilisateur</th>
+                                <th>Début</th>
+                                <th>Fin</th>
+                                <th>Import</th>
+                                <th>Ligne</th>
+                                <th>Défauts</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">`;
+
+                data.forEach((item, index) => {
+                    const start = new Date(`1970-01-01T${item.heureDebut}`);
+                    const end = new Date(`1970-01-01T${item.heureFin}`);
+                    const shift = getShift(start.getHours(), start.getMinutes());
+                    const shiftClass = `badge-${shift}`;
+                    const shiftLabel = shift === "morning" ? "Matin" : shift === "afternoon" ? "Soir" : "Nuit";
+
+                    const defauts = Array.isArray(item.defauts) ? item.defauts.filter(d => d && Object.keys(d).length > 0) : [];
+                    const hasDefauts = defauts.length > 0;
+
+                    html += `
+                        <tr class="table-row ${hasDefauts ? 'has-defects' : ''}">
+                            <td data-label="Référence">${item.referanceCartes || '-'}</td>
+                            <td data-label="Utilisateur">${item.nomComplet || '-'}</td>
+                            <td data-label="Début">
+                                <span class="badge ${shiftClass}">${start.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
+                                <div class="shift-indicator">${shiftLabel}</div>
+                            </td>
+                            <td data-label="Fin">${end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</td>
+                            <td data-label="Import">${formatDate(item.dateImport)}</td>
+                            <td data-label="Ligne">${item.ligne || '-'}</td>
+                            <td data-label="Défauts">${defauts.length}</td>
+                            <td data-label="Actions">
+                                ${hasDefauts ? `<button class="action-btn" onclick="toggleDetails('details-${index}')"><i class="fas fa-file-alt"></i> Détails</button>` : '-'}
+                            </td>
+                        </tr>`;
+
+                    if (hasDefauts) {
+                        html += `
+                            <tr id="details-${index}" class="details-panel" style="display: none;">
+                                <td colspan="8">
+                                    <div class="details-content">
+                                        <h4><i class="fas fa-bug"></i> Liste des défauts</h4>
+                                        <table class="details-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Ref Composant</th>
+                                                    <th>PartNumber</th>
+                                                    <th>Quantité</th>
+                                                    <th>Typologie</th>
+                                                    <th>Actions Pilote</th>
+                                                    <th>Commentaire</th>
+                                                    <th>Image</th>
+                                                    <th>Intervention</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>`;
+
+                        defauts.forEach(d => {
+                            html += `
+                                <tr>
+                                    <td>${d.refComposant || '-'}</td>
+                                    <td>${d.partNumber || '-'}</td>
+                                    <td>${d.quantite || '-'}</td>
+                                    <td>${d.typologie || '-'}</td>
+                                    <td>${d.actionPilote || '-'}</td>
+                                    <td>${d.commentaire || '-'}</td>
+                                    <td>`;
+
+                            if (d.imageBase64) {
+                                html += `<img src="${d.imageBase64}" alt="Image défaut" class="defaut-image" />`;
+                            } else {
+                                html += `<span class="text-muted">Aucune</span>`;
+                            }
+
+                            html += `</td>
+                                    <td>${d.numIntervention || '-'}</td>
+                                </tr>`;
+                        });
+
+                        html += `
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>`;
+                    }
+                });
+
+                html += `</tbody></table>`;
+                resultsContainer.innerHTML = html;
+                applyFilters();
+                setupImageZoom(); // Initialiser le zoom sur les images
+            }
+
+            function showNoResults() {
+                noResults.style.display = 'block';
+                resultCounter.textContent = '0 résultat trouvé';
+            }
+
+            function showError(error) {
+                resultsContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Erreur :</strong> ${error.message}
+                    </div>`;
+            }
+
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const selectedDate = dateFilter.value;
+                const selectedShift = shiftFilter.value;
+                const selectedLigne = ligneFilter.value.toLowerCase();
+                const rows = document.querySelectorAll('#tableBody tr.table-row');
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const dateText = row.querySelector('td:nth-child(5)').textContent;
+                    const shiftText = row.querySelector('.shift-indicator')?.textContent.toLowerCase() || "";
+                    const ligneText = row.querySelector('td:nth-child(6)').textContent.toLowerCase();
+                    const rowText = row.textContent.toLowerCase();
+
+                    const matchSearch = rowText.includes(searchTerm);
+                    const matchDate = !selectedDate || dateText === formatDate(selectedDate);
+                    const matchShift = selectedShift === 'all' ||
+                        (selectedShift === 'morning' && shiftText === 'matin') ||
+                        (selectedShift === 'afternoon' && shiftText === 'soir') ||
+                        (selectedShift === 'night' && shiftText === 'nuit');
+                    const matchLigne = !selectedLigne || ligneText === selectedLigne;
+
+                    if (matchSearch && matchDate && matchShift && matchLigne) {
+                        row.style.display = '';
+                        visibleCount++;
+                        // Masquer le panneau de détails s'il est visible
+                        const next = row.nextElementSibling;
+                        if (next && next.classList.contains('details-panel')) {
+                            next.style.display = 'none';
+                        }
+                    } else {
+                        row.style.display = 'none';
+                        const next = row.nextElementSibling;
+                        if (next && next.classList.contains('details-panel')) {
+                            next.style.display = 'none';
+                        }
+                    }
+                });
+
+                resultCounter.textContent = `${visibleCount} résultat(s) trouvé(s)`;
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            // Événements
+            searchInput.addEventListener('input', applyFilters);
+            dateFilter.addEventListener('change', applyFilters);
+            shiftFilter.addEventListener('change', applyFilters);
+            ligneFilter.addEventListener('change', applyFilters);
+
+            resetBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                dateFilter.value = '';
+                shiftFilter.value = 'all';
+                ligneFilter.value = '';
+                applyFilters();
+            });
+
+            // Chargement initial des données
+            loadData();
+        });
+    </script>
+</body>
+@await Html.PartialAsync("_Pagination")
+</html>
